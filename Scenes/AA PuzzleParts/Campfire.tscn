@@ -1,0 +1,302 @@
+[gd_scene format=3 uid="uid://b6lf0n8i3sbfp"]
+
+[ext_resource type="AudioStream" uid="uid://dbrmsevgvwblq" path="res://Assets/Audio/SFX/campfire.wav" id="1_fnkd2"]
+[ext_resource type="Script" uid="uid://cor1mo4gw3c08" path="res://Scripts/campfire.gd" id="1_pwrne"]
+[ext_resource type="Script" uid="uid://cogy1d8ntwbgg" path="res://Scripts/Campfire/interactable_box.gd" id="2_54tgn"]
+[ext_resource type="AudioStream" uid="uid://b4xyjkqafwnlo" path="res://Assets/Audio/SFX/campfireStart.wav" id="4_7klhg"]
+[ext_resource type="AudioStream" uid="uid://d30dw6r2at612" path="res://Assets/Audio/SFX/Repawn_music.wav" id="4_jcltt"]
+[ext_resource type="PackedScene" uid="uid://ckssmfpk6y44l" path="res://Scenes/AA PuzzleParts/light_zone.tscn" id="6_15qjy"]
+[ext_resource type="PackedScene" uid="uid://v12brespbkxn" path="res://Assets/Models/Campfire.gltf" id="7_lyuev"]
+
+[sub_resource type="Curve" id="Curve_fnkd2"]
+_data = [Vector2(0.018518522, 1), 0.0, 0.0, 0, 0, Vector2(0.39351854, 0.0625), -9.1071415, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_pwrne"]
+curve = SubResource("Curve_fnkd2")
+
+[sub_resource type="Curve" id="Curve_54tgn"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.6346152, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_7klhg"]
+curve = SubResource("Curve_54tgn")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ge52t"]
+spread = 20.0
+initial_velocity_min = 1.0
+initial_velocity_max = 2.0
+gravity = Vector3(0, 2, 0)
+scale_min = 2.0
+scale_max = 6.0
+scale_curve = SubResource("CurveTexture_7klhg")
+color = Color(0.28485027, 0.28485027, 0.28485027, 1)
+emission_curve = SubResource("CurveTexture_pwrne")
+collision_mode = 1
+collision_friction = 0.0
+collision_bounce = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0u10l"]
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_34c8u"]
+material = SubResource("StandardMaterial3D_0u10l")
+radius = 0.055
+height = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8lhfs"]
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_keep_scale = true
+
+[sub_resource type="Gradient" id="Gradient_lyuev"]
+offsets = PackedFloat32Array(0, 0.5218579, 1)
+colors = PackedColorArray(0.889223, 0.09784966, 9.62615e-08, 1, 0.8693552, 0.16950238, 0, 1, 1, 0.91764706, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_xop0s"]
+gradient = SubResource("Gradient_lyuev")
+
+[sub_resource type="Curve" id="Curve_2i1i1"]
+_data = [Vector2(0.018518522, 1), 0.0, 0.0, 0, 0, Vector2(0.39351854, 0.0625), -9.1071415, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_jbl5a"]
+curve = SubResource("Curve_2i1i1")
+
+[sub_resource type="Curve" id="Curve_qaxya"]
+_data = [Vector2(0, 0), 0.0, 3.270187, 0, 0, Vector2(0.49074075, 1), 0.98480254, -1.4555254, 0, 0, Vector2(0.6851852, 0.66964287), -1.5779204, -5.0625033, 0, 0, Vector2(1, 0), -3.6346152, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_qh2ft"]
+curve = SubResource("Curve_qaxya")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jingw"]
+emission_shape_scale = Vector3(0.4, 0.4, 0.4)
+emission_shape = 1
+emission_sphere_radius = 1.0
+spread = 20.0
+initial_velocity_min = 1.0
+initial_velocity_max = 2.0
+angular_velocity_min = -90.000015
+angular_velocity_max = 89.999985
+gravity = Vector3(0, 1, 0)
+scale_min = 0.5
+scale_max = 0.75
+scale_curve = SubResource("CurveTexture_qh2ft")
+color = Color(0.6190815, 0.619082, 0.6190816, 1)
+color_ramp = SubResource("GradientTexture1D_xop0s")
+emission_curve = SubResource("CurveTexture_jbl5a")
+turbulence_noise_scale = 0.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_0u10l"]
+
+[sub_resource type="Gradient" id="Gradient_fnkd2"]
+offsets = PackedFloat32Array(0.019125683, 0.510929, 1)
+colors = PackedColorArray(0.9019608, 0.6745098, 0, 1, 0.9490196, 0.4509804, 0.09411765, 1, 1, 0.26666668, 0.2, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_54tgn"]
+gradient = SubResource("Gradient_fnkd2")
+
+[sub_resource type="Curve" id="Curve_7klhg"]
+_data = [Vector2(0.018518522, 1), 0.0, 0.0, 0, 0, Vector2(0.39351854, 0.0625), -9.1071415, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_jcltt"]
+curve = SubResource("Curve_7klhg")
+
+[sub_resource type="Curve" id="Curve_pwrne"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.6346152, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ge52t"]
+curve = SubResource("Curve_pwrne")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dxoup"]
+particle_flag_align_y = true
+spread = 30.0
+initial_velocity_min = 4.0
+initial_velocity_max = 6.5
+scale_min = 0.14999999
+scale_max = 0.25
+scale_curve = SubResource("CurveTexture_ge52t")
+color_initial_ramp = SubResource("GradientTexture1D_54tgn")
+emission_curve = SubResource("CurveTexture_jcltt")
+collision_mode = 1
+collision_friction = 0.0
+collision_bounce = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jvrp1"]
+vertex_color_use_as_albedo = true
+emission_enabled = true
+emission = Color(1, 0.54834265, 0.23430249, 1)
+emission_energy_multiplier = 5.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fnkd2"]
+material = SubResource("StandardMaterial3D_jvrp1")
+top_radius = 0.1
+bottom_radius = 0.0
+height = 1.0
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g4v7s"]
+blend_mode = 1
+depth_draw_mode = 1
+albedo_color = Color(1.2222813, 0.91920257, 0, 1)
+metallic_specular = 0.0
+emission_enabled = true
+emission = Color(1, 0.6320532, 0.24495909, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fnkd2"]
+blend_mode = 1
+depth_draw_mode = 1
+albedo_color = Color(1.353256, 0.5189479, 0.4044381, 1)
+metallic_specular = 0.0
+emission = Color(1, 0.6320532, 0.24495909, 1)
+
+[sub_resource type="GDScript" id="GDScript_ksgcd"]
+script/source = "extends Area3D
+"
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_pwrne"]
+height = 8.838074
+radius = 8.057617
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_dxoup"]
+height = 0.9460449
+radius = 0.8129883
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
+radius = 1.1469727
+height = 2.4824219
+
+[node name="Campfire" type="Node3D" unique_id=628242048 groups=["campfire_node"]]
+script = ExtResource("1_pwrne")
+
+[node name="FireStuff" type="Node3D" parent="." unique_id=1669757504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07562038, 0)
+
+[node name="Smoke" type="GPUParticles3D" parent="FireStuff" unique_id=247548279]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.017238975, 0.24209474, 0)
+cast_shadow = 0
+visibility_range_end = 45.0
+amount = 5
+lifetime = 3.0
+randomness = 0.8
+trail_lifetime = 3.25
+process_material = SubResource("ParticleProcessMaterial_ge52t")
+draw_pass_1 = SubResource("SphereMesh_34c8u")
+
+[node name="fire" type="GPUParticles3D" parent="FireStuff" unique_id=473526343]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.017238975, -0.10155988, 0)
+material_override = SubResource("StandardMaterial3D_8lhfs")
+cast_shadow = 0
+visibility_range_end = 45.0
+amount = 25
+randomness = 0.8
+trail_lifetime = 3.25
+process_material = SubResource("ParticleProcessMaterial_jingw")
+draw_pass_1 = SubResource("SphereMesh_0u10l")
+
+[node name="Sparks" type="GPUParticles3D" parent="FireStuff" unique_id=2123841145]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.24209476, 0)
+cast_shadow = 0
+visibility_range_end = 20.0
+amount = 4
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_dxoup")
+draw_pass_1 = SubResource("CylinderMesh_fnkd2")
+
+[node name="Fire" type="CSGSphere3D" parent="FireStuff" unique_id=862376402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19830552, 0)
+visible = false
+material = SubResource("StandardMaterial3D_g4v7s")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="FireStuff/Fire" unique_id=937466268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4457335, 0)
+operation = 2
+size = Vector3(1, 0.52075195, 1)
+
+[node name="Fire2" type="CSGSphere3D" parent="FireStuff" unique_id=1449109416]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.15522271, 0)
+visible = false
+material = SubResource("StandardMaterial3D_fnkd2")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="FireStuff/Fire2" unique_id=1930366945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3952945, 0)
+operation = 2
+size = Vector3(1, 0.52075195, 1)
+
+[node name="CampfireLight" type="OmniLight3D" parent="FireStuff" unique_id=2096978176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1339732, 0)
+light_color = Color(0.99957126, 0.751777, 0.5363796, 1)
+light_size = 0.5
+light_specular = 0.0
+shadow_enabled = true
+omni_range = 9.0
+omni_attenuation = 0.5
+
+[node name="UpwardsLight" type="SpotLight3D" parent="FireStuff" unique_id=764803493]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 3.0665712, 0)
+light_color = Color(1, 0.7106087, 0.6443531, 1)
+light_energy = 3.0
+light_volumetric_fog_energy = 0.0
+light_specular = 0.0
+spot_range = 19.297113
+spot_attenuation = 0.5
+spot_angle = 31.189104
+
+[node name="CampfireArea3D" type="Area3D" parent="." unique_id=2100167430 groups=["campfire", "light_sensitive", "light_zone"]]
+script = SubResource("GDScript_ksgcd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CampfireArea3D" unique_id=441188104]
+shape = SubResource("CylinderShape3D_pwrne")
+
+[node name="InteractableBox" type="Area3D" parent="." unique_id=1116854590 groups=["Interact_Campfire"]]
+collision_layer = 64
+collision_mask = 255
+script = ExtResource("2_54tgn")
+
+[node name="Hitbox" type="CollisionShape3D" parent="InteractableBox" unique_id=1922925998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34265137, 0)
+shape = SubResource("CylinderShape3D_dxoup")
+
+[node name="CampfireSFX" type="AudioStreamPlayer3D" parent="." unique_id=1659426917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29659855, 0)
+stream = ExtResource("1_fnkd2")
+volume_db = -12.0
+unit_size = 1.9
+autoplay = true
+bus = &"AmbientReverb"
+
+[node name="CampfireSFX2" type="AudioStreamPlayer3D" parent="." unique_id=325925649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5931971, 0)
+stream = ExtResource("4_7klhg")
+volume_db = 19.0
+unit_size = 1.9
+bus = &"SFX"
+
+[node name="CampfireMUSIC" type="AudioStreamPlayer3D" parent="." unique_id=1794034210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5931971, 0)
+stream = ExtResource("4_jcltt")
+volume_db = -25.0
+max_db = 0.0
+autoplay = true
+max_distance = 30.0
+bus = &"Music"
+
+[node name="LightZone" parent="." unique_id=847567987 instance=ExtResource("6_15qjy")]
+visible = false
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1288178754]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=693361820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2467041, 0)
+shape = SubResource("CapsuleShape3D_g4v7s")
+debug_fill = false
+
+[node name="RespawnPoint" type="Marker3D" parent="." unique_id=871918892]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, -2.5)
+
+[node name="CampfireModel" parent="." unique_id=2099538903 instance=ExtResource("7_lyuev")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -0.026141196, 0.059262216, -0.043242544)

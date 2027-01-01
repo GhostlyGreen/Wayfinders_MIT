@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://by3hiu8ovlexg"]
+
+[ext_resource type="PackedScene" uid="uid://dhsysah3qebct" path="res://Assets/Models/BigPopUpTent.gltf" id="1_0kka5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(0.3322754, 1.9939575, 0.32421875)
+
+[node name="PopUpTent" type="Node3D" unique_id=1216871118]
+
+[node name="PopUpTentModel" parent="." unique_id=706639723 instance=ExtResource("1_0kka5")]
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=145004287]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision" unique_id=523758133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.135, 0.953, -1.5)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Collision" unique_id=429136156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.135, 0.953, 1.5)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Collision" unique_id=383153571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.135, 0.953, -1.5)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Collision" unique_id=36686413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.135, 0.953, 1.5)
+shape = SubResource("BoxShape3D_g4v7s")

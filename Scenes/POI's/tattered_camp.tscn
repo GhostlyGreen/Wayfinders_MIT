@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dq0h4ebm7wgd4"]
+
+[ext_resource type="PackedScene" uid="uid://b6lf0n8i3sbfp" path="res://Scenes/AA PuzzleParts/Campfire.tscn" id="1_htycd"]
+[ext_resource type="PackedScene" uid="uid://cwpp1skr8gyor" path="res://Scenes/Objects/tent.tscn" id="2_ty3t1"]
+
+[node name="Tattered Camp" type="Node3D" unique_id=1685749804]
+
+[node name="Campfire" parent="." unique_id=628242048 instance=ExtResource("1_htycd")]
+lit = false
+plays_Music = false
+
+[node name="Tent" parent="." unique_id=1242495189 instance=ExtResource("2_ty3t1")]
+transform = Transform3D(0.82005256, 0, -0.5722885, 0, 1, 0, 0.5722885, 0, 0.82005256, -5.088047, 4.172325e-07, -3.4853435)

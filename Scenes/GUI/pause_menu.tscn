@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bg70pratpjpos"]
+
+[ext_resource type="Script" uid="uid://bjiimfiqam5l3" path="res://Scripts/Map.gd" id="1_mtqfn"]
+[ext_resource type="Texture2D" uid="uid://crdvooxmu0x0h" path="res://Assets/Sprites/Map.png" id="2_ceptl"]
+
+[node name="pause_menu" type="Control" unique_id=167044185]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mtqfn")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1125952896]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.312
+anchor_bottom = 0.20600002
+offset_right = 0.95996094
+offset_bottom = -0.3280182
+theme_override_font_sizes/normal_font_size = 128
+text = "M A P"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MapTexture" type="TextureRect" parent="." unique_id=1694060692]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 224.0
+offset_right = -1320.0
+offset_bottom = -256.0
+grow_vertical = 0
+texture = ExtResource("2_ceptl")
+stretch_mode = 5
+
+[node name="Background" type="ColorRect" parent="." unique_id=251999813]
+show_behind_parent = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.312
+anchor_bottom = 1.0
+offset_right = 0.95996094
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09320182, 0.086104214, 0.13816993, 0.5)

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://d31k7reawvuqu"]
+
+[ext_resource type="Script" uid="uid://bjiimfiqam5l3" path="res://Scripts/Map.gd" id="1_gcoio"]
+[ext_resource type="Texture2D" uid="uid://crdvooxmu0x0h" path="res://Assets/Sprites/Map.png" id="1_ggtcx"]
+
+[node name="Drawn Map" type="Control" unique_id=167044185]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gcoio")
+
+[node name="MapTexture" type="TextureRect" parent="." unique_id=1694060692]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.333
+anchor_bottom = 1.0
+offset_top = 56.0
+offset_right = 320.64
+offset_bottom = -50.964355
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ggtcx")
+stretch_mode = 5
+
+[node name="Background" type="ColorRect" parent="." unique_id=251999813]
+show_behind_parent = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09320182, 0.086104214, 0.13816993, 0.5)

@@ -1,0 +1,556 @@
+[gd_scene format=3 uid="uid://ba6wc37klj13h"]
+
+[ext_resource type="PackedScene" uid="uid://b6lf0n8i3sbfp" path="res://Scenes/AA PuzzleParts/Campfire.tscn" id="1_em24e"]
+[ext_resource type="PackedScene" uid="uid://cps7cufedu7m5" path="res://Scenes/AA PuzzleParts/floodlight.tscn" id="1_ialxi"]
+[ext_resource type="Material" uid="uid://dl6i3qfk2bjyq" path="res://Assets/Visual/Materials/Rock.tres" id="1_simcm"]
+[ext_resource type="PackedScene" uid="uid://b171q5lndyf8b" path="res://Scenes/Forest/trunk.tscn" id="2_ce5rs"]
+[ext_resource type="PackedScene" uid="uid://b1rch7k28w4tq" path="res://Scenes/AA PuzzleParts/street_light.tscn" id="3_0o3iw"]
+[ext_resource type="Texture2D" uid="uid://bbg3vx8na0g3g" path="res://Assets/Sprites/RockFloor.png" id="5_simcm"]
+[ext_resource type="Texture2D" uid="uid://bfy6rpt4sl61q" path="res://Assets/Visual/Texture/Test.png" id="6_fd0vx"]
+[ext_resource type="PackedScene" uid="uid://k56r5or7sna4" path="res://Scenes/AA PuzzleParts/truck.tscn" id="8_2hdhd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_simcm"]
+diffuse_mode = 3
+albedo_texture = ExtResource("5_simcm")
+metallic_specular = 0.0
+metallic_texture_channel = 4
+uv1_scale = Vector3(0.45, 0.45, 0.45)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(7, 5, 2.9038086)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ialxi"]
+transparency = 1
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_texture = ExtResource("6_fd0vx")
+emission_enabled = true
+emission = Color(0.2, 0.93333334, 1, 1)
+emission_energy_multiplier = 4.0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_2hdhd"]
+colors = PackedColorArray(0.2, 0.93333334, 1, 1, 0, 0.22745098, 0.9019608, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_gsdwb"]
+gradient = SubResource("Gradient_2hdhd")
+
+[sub_resource type="Curve" id="Curve_omept"]
+_data = [Vector2(0.7453704, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.017857194), -12.122453, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_rrmc8"]
+curve = SubResource("Curve_omept")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qx6sq"]
+particle_flag_align_y = true
+emission_shape_scale = Vector3(2, 10, 2)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 1.0
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+gravity = Vector3(0, -0.6, 0)
+linear_accel_min = -2.2351742e-06
+linear_accel_max = 1.9999977
+radial_accel_min = -2.2351742e-06
+radial_accel_max = 0.79999775
+tangential_accel_min = -2.2351742e-06
+tangential_accel_max = 0.79999775
+scale_min = 1.5
+scale_max = 2.5
+scale_curve = SubResource("CurveTexture_rrmc8")
+color_initial_ramp = SubResource("GradientTexture1D_gsdwb")
+hue_variation_min = -1.0
+hue_variation_max = 0.99999994
+
+[sub_resource type="QuadMesh" id="QuadMesh_jhvu1"]
+size = Vector2(0.5, 0.5)
+
+[node name="CAVE" type="Node3D" unique_id=1517388196]
+
+[node name="Floodlight" parent="." unique_id=321896928 instance=ExtResource("1_ialxi")]
+transform = Transform3D(1.3674483, 0, 1.459481, 0, 2, 0, -1.459481, 0, 1.3674483, 6.27607, 0.0797939, -13.706322)
+
+[node name="CAVE FLOOR" type="CSGBox3D" parent="." unique_id=145512665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9262986, -7.5)
+use_collision = true
+collision_layer = 0
+collision_mask = 0
+size = Vector3(60, 2, 68)
+material = SubResource("StandardMaterial3D_simcm")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CAVE FLOOR" unique_id=645466168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.0341797, 0)
+operation = 1
+radius = 23.0
+height = 7.9316406
+sides = 18
+material = ExtResource("1_simcm")
+
+[node name="Blockage1" type="Node3D" parent="." unique_id=1451104851]
+transform = Transform3D(0.9983853, 0, -0.056804188, 0, 1, 0, 0.056804188, 0, 0.9983853, 8.190194, 0, -0.66798854)
+
+[node name="Rock" type="CSGSphere3D" parent="Blockage1" unique_id=1452923461]
+transform = Transform3D(0.57357645, 0, -0.81915206, 0, 1, 0, 0.81915206, 0, 0.57357645, -1.8872366, 0.18312454, 0.7374525)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_simcm")
+
+[node name="Rock2" type="CSGSphere3D" parent="Blockage1" unique_id=1431957098]
+transform = Transform3D(0.57357645, 0, -0.81915206, 0, 1, 0, 0.81915206, 0, 0.57357645, 2.5365257, 0.18312454, 0.08145046)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_simcm")
+
+[node name="Rock3" type="CSGSphere3D" parent="Blockage1" unique_id=866962225]
+transform = Transform3D(0.57357645, 0, -0.81915206, 0, 1, 0, 0.81915206, 0, 0.57357645, -1.0680838, 0.00034177303, 0.16387653)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_simcm")
+
+[node name="Rock4" type="CSGSphere3D" parent="Blockage1" unique_id=600491544]
+transform = Transform3D(0.57357645, 0, -0.81915206, 0, 1, 0, 0.81915206, 0, 0.57357645, 0.0052251816, -0.11687547, 0.9993429)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_simcm")
+
+[node name="Rock5" type="CSGSphere3D" parent="Blockage1" unique_id=1960247876]
+transform = Transform3D(0.57357645, 0, -0.81915206, 0, 1, 0, 0.81915206, 0, 0.57357645, 1.0290813, 0.41059655, -0.32795525)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_simcm")
+
+[node name="Rock6" type="CSGSphere3D" parent="Blockage1" unique_id=395797685]
+transform = Transform3D(0.57357645, 0, -0.81915206, 0, 1, 0, 0.81915206, 0, 0.57357645, 1.1930809, 0.18312454, 0.7779856)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_simcm")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Blockage1" unique_id=899714687]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Blockage1/StaticBody3D" unique_id=735373447]
+transform = Transform3D(1.0000069, 0, 3.7252903e-08, 0, 1, 0, -3.7252903e-08, 0, 1.0000069, 0.5000019, 2, 0.54809576)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="Rock7" type="CSGSphere3D" parent="Blockage1" unique_id=1596593345]
+transform = Transform3D(0.57357645, 0, -0.81915206, 0, 1, 0, 0.81915206, 0, 0.57357645, -1.8872366, 3.1637619, 0.7374525)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_simcm")
+
+[node name="Rock8" type="CSGSphere3D" parent="Blockage1" unique_id=1512787059]
+transform = Transform3D(0.57357645, 0, -0.81915206, 0, 1, 0, 0.81915206, 0, 0.57357645, 2.5365257, 3.1637619, 0.08145046)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_simcm")
+
+[node name="Rock9" type="CSGSphere3D" parent="Blockage1" unique_id=729429848]
+transform = Transform3D(0.57357645, 0, -0.81915206, 0, 1, 0, 0.81915206, 0, 0.57357645, -1.0680838, 3.1637619, 0.16387653)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_simcm")
+
+[node name="Rock10" type="CSGSphere3D" parent="Blockage1" unique_id=1771176005]
+transform = Transform3D(0.57357645, 0, -0.81915206, 0, 1, 0, 0.81915206, 0, 0.57357645, 0.0052251816, 3.4689708, 0.9993429)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_simcm")
+
+[node name="Rock11" type="CSGSphere3D" parent="Blockage1" unique_id=2004271701]
+transform = Transform3D(0.57357645, 0, -0.81915206, 0, 1, 0, 0.81915206, 0, 0.57357645, 1.0290813, 3.863762, -0.32795525)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_simcm")
+
+[node name="Rock12" type="CSGSphere3D" parent="Blockage1" unique_id=702006805]
+transform = Transform3D(0.57357645, 0, -0.81915206, 0, 1, 0, 0.81915206, 0, 0.57357645, 1.1930809, 3.1637619, 0.7779856)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_simcm")
+
+[node name="Rock13" type="CSGSphere3D" parent="Blockage1" unique_id=1356435991]
+transform = Transform3D(0.57357645, 0, -0.81915206, 0, 1, 0, 0.81915206, 0, 0.57357645, -2.120057, 1.6032892, 0.18444753)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_simcm")
+
+[node name="Rock14" type="CSGSphere3D" parent="Blockage1" unique_id=1969538594]
+transform = Transform3D(0.57357645, 0, -0.81915206, 0, 1, 0, 0.81915206, 0, 0.57357645, 2.4176874, 1.4184139, -0.49914908)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_simcm")
+
+[node name="Blockage2" type="Node3D" parent="." unique_id=311932200]
+transform = Transform3D(0.57357645, 0, 0.81915206, 0, 1, 0, -0.81915206, 0, 0.57357645, 0.679078, 0, -18.116486)
+
+[node name="Rock" type="CSGSphere3D" parent="Blockage2" unique_id=1599580898]
+transform = Transform3D(0.57357645, 0, -0.81915206, 0, 1, 0, 0.81915206, 0, 0.57357645, -1.8872366, 0.18312454, 0.7374525)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_simcm")
+
+[node name="Rock2" type="CSGSphere3D" parent="Blockage2" unique_id=302637417]
+transform = Transform3D(0.57357645, 0, -0.81915206, 0, 1, 0, 0.81915206, 0, 0.57357645, 2.5365257, 0.18312454, 0.08145046)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_simcm")
+
+[node name="Rock3" type="CSGSphere3D" parent="Blockage2" unique_id=1149284208]
+transform = Transform3D(0.57357645, 0, -0.81915206, 0, 1, 0, 0.81915206, 0, 0.57357645, -1.0680838, 0.00034177303, 0.16387653)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_simcm")
+
+[node name="Rock4" type="CSGSphere3D" parent="Blockage2" unique_id=1575460241]
+transform = Transform3D(0.57357645, 0, -0.81915206, 0, 1, 0, 0.81915206, 0, 0.57357645, 0.0052251816, -0.11687547, 0.9993429)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_simcm")
+
+[node name="Rock5" type="CSGSphere3D" parent="Blockage2" unique_id=1497503628]
+transform = Transform3D(0.57357645, 0, -0.81915206, 0, 1, 0, 0.81915206, 0, 0.57357645, 1.0290813, 0.41059655, -0.32795525)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_simcm")
+
+[node name="Rock6" type="CSGSphere3D" parent="Blockage2" unique_id=469636473]
+transform = Transform3D(0.57357645, 0, -0.81915206, 0, 1, 0, 0.81915206, 0, 0.57357645, 1.1930809, 0.18312454, 0.7779856)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_simcm")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Blockage2" unique_id=73676573]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Blockage2/StaticBody3D" unique_id=902551103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 2, 1.5)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="Rock7" type="CSGSphere3D" parent="Blockage2" unique_id=608170015]
+transform = Transform3D(0.57357645, 0, -0.81915206, 0, 1, 0, 0.81915206, 0, 0.57357645, -1.8872366, 3.1637619, 0.7374525)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_simcm")
+
+[node name="Rock8" type="CSGSphere3D" parent="Blockage2" unique_id=1043326044]
+transform = Transform3D(0.57357645, 0, -0.81915206, 0, 1, 0, 0.81915206, 0, 0.57357645, 2.5365257, 3.1637619, 0.08145046)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_simcm")
+
+[node name="Rock9" type="CSGSphere3D" parent="Blockage2" unique_id=1992308045]
+transform = Transform3D(0.57357645, 0, -0.81915206, 0, 1, 0, 0.81915206, 0, 0.57357645, -1.0680838, 3.1637619, 0.16387653)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_simcm")
+
+[node name="Rock10" type="CSGSphere3D" parent="Blockage2" unique_id=1852346717]
+transform = Transform3D(0.57357645, 0, -0.81915206, 0, 1, 0, 0.81915206, 0, 0.57357645, 0.0052251816, 3.4689708, 0.9993429)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_simcm")
+
+[node name="Rock11" type="CSGSphere3D" parent="Blockage2" unique_id=39656102]
+transform = Transform3D(0.57357645, 0, -0.81915206, 0, 1, 0, 0.81915206, 0, 0.57357645, 1.0290813, 3.863762, -0.32795525)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_simcm")
+
+[node name="Rock12" type="CSGSphere3D" parent="Blockage2" unique_id=731685938]
+transform = Transform3D(0.57357645, 0, -0.81915206, 0, 1, 0, 0.81915206, 0, 0.57357645, 1.1930809, 3.1637619, 0.7779856)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_simcm")
+
+[node name="Rock13" type="CSGSphere3D" parent="Blockage2" unique_id=1227312451]
+transform = Transform3D(0.57357645, 0, -0.81915206, 0, 1, 0, 0.81915206, 0, 0.57357645, -2.120057, 1.6032892, 0.18444753)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_simcm")
+
+[node name="Rock14" type="CSGSphere3D" parent="Blockage2" unique_id=324123411]
+transform = Transform3D(0.57357645, 0, -0.81915206, 0, 1, 0, 0.81915206, 0, 0.57357645, 2.4176874, 1.4184139, -0.49914908)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_simcm")
+
+[node name="CAVEMODEL" type="CSGCombiner3D" parent="." unique_id=921715361]
+autosmooth = true
+smoothing_angle = 25.6
+use_collision = true
+
+[node name="Main" type="CSGSphere3D" parent="CAVEMODEL" unique_id=180298585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+radius = 15.0
+radial_segments = 24
+rings = 16
+smooth_faces = false
+material = ExtResource("1_simcm")
+
+[node name="Main2" type="CSGSphere3D" parent="CAVEMODEL" unique_id=821578810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -14)
+radius = 15.0
+radial_segments = 24
+rings = 16
+smooth_faces = false
+material = ExtResource("1_simcm")
+
+[node name="Hole" type="CSGSphere3D" parent="CAVEMODEL" unique_id=1676458708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36291492, -10)
+operation = 2
+radius = 4.0
+radial_segments = 24
+rings = 16
+smooth_faces = false
+material = ExtResource("1_simcm")
+
+[node name="Campfire" parent="CAVEMODEL/Hole" unique_id=628242048 instance=ExtResource("1_em24e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.36291492, 2)
+plays_Music = false
+
+[node name="Tunnel" type="CSGCylinder3D" parent="CAVEMODEL" unique_id=76268616]
+transform = Transform3D(1, 0, 0, 0, 0, 1.0000001, 0, -1.0000001, 0, 0, 0.8, 11.5)
+operation = 2
+radius = 2.6166992
+height = 9.0
+smooth_faces = false
+material = ExtResource("1_simcm")
+
+[node name="Hole2" type="CSGSphere3D" parent="CAVEMODEL" unique_id=1512558929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.3629149, 9)
+operation = 2
+radius = 3.0
+radial_segments = 24
+rings = 16
+smooth_faces = false
+material = ExtResource("1_simcm")
+
+[node name="Tunnel2" type="CSGCylinder3D" parent="CAVEMODEL" unique_id=370168224]
+transform = Transform3D(0.49999997, -0.86602557, 0, 0, 0, 1.0000001, -0.86602545, -0.5, 0, -4, 0.8, 5.5)
+operation = 2
+radius = 1.5058594
+height = 9.0
+smooth_faces = false
+material = ExtResource("1_simcm")
+
+[node name="Tunnel3" type="CSGCylinder3D" parent="CAVEMODEL" unique_id=1207509365]
+transform = Transform3D(-0.64278775, -0.7660446, 0, 0, 0, 1.0000001, -0.7660445, 0.64278775, 0, 1.9933772, 0.8, 9.1676655)
+operation = 2
+radius = 1.5058594
+height = 3.5
+smooth_faces = false
+material = ExtResource("1_simcm")
+
+[node name="Tunnel4" type="CSGCylinder3D" parent="CAVEMODEL" unique_id=554486830]
+transform = Transform3D(1.0000001, 2.9802322e-08, 0, 0, 0, 1.0000001, 2.9802322e-08, -1.0000001, 0, 3.9999998, 0.8, 4.25)
+operation = 2
+radius = 2.0
+height = 7.5
+smooth_faces = false
+material = ExtResource("1_simcm")
+
+[node name="Tunnel5" type="CSGCylinder3D" parent="CAVEMODEL" unique_id=940101174]
+transform = Transform3D(-0.5000001, 0.8660255, 0, 0, 0, 1.0000001, 0.8660255, 0.5000001, 0, 0.21650638, 0.8, -0.37499997)
+operation = 2
+radius = 1.5058594
+height = 9.5
+smooth_faces = false
+material = ExtResource("1_simcm")
+
+[node name="Tunnel6" type="CSGCylinder3D" parent="CAVEMODEL" unique_id=337681822]
+transform = Transform3D(-0.25881904, -0.965926, 0, 0, 0, 1, -0.965926, 0.25881904, 0, -5.862383, 0.8, -8.550014)
+operation = 2
+radius = 1.5058594
+height = 6.375
+smooth_faces = false
+material = ExtResource("1_simcm")
+
+[node name="Hole3" type="CSGSphere3D" parent="CAVEMODEL" unique_id=1992049807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.7629149, -3.9999998)
+operation = 2
+radius = 3.4
+radial_segments = 24
+rings = 16
+smooth_faces = false
+material = ExtResource("1_simcm")
+
+[node name="Tunnel7" type="CSGCylinder3D" parent="CAVEMODEL" unique_id=1720091077]
+transform = Transform3D(0.86602545, -0.5000001, 0, 0, 0, 1.0000001, -0.5000001, -0.86602545, 0, -9, 0.8, 0)
+operation = 2
+radius = 1.5058594
+height = 9.0
+smooth_faces = false
+material = ExtResource("1_simcm")
+
+[node name="Tunnel8" type="CSGCylinder3D" parent="CAVEMODEL" unique_id=1559692194]
+transform = Transform3D(-0.8660254, -0.50000006, 0, 0, 0, 1, -0.50000006, 0.8660254, 0, -9.962383, 0.8, -6.2500134)
+operation = 2
+radius = 1.5058594
+height = 6.375
+smooth_faces = false
+material = ExtResource("1_simcm")
+
+[node name="Hole4" type="CSGSphere3D" parent="CAVEMODEL" unique_id=924609077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.362915, -7)
+operation = 2
+radius = 4.0
+radial_segments = 24
+rings = 16
+smooth_faces = false
+material = ExtResource("1_simcm")
+
+[node name="Hole6" type="CSGSphere3D" parent="CAVEMODEL" unique_id=1580807786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.128283, 0.72727513, 4.0684886)
+operation = 2
+radius = 3.1102529
+radial_segments = 24
+rings = 16
+smooth_faces = false
+material = ExtResource("1_simcm")
+
+[node name="Hole7" type="CSGSphere3D" parent="CAVEMODEL" unique_id=2117862121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.4481585, 7)
+operation = 2
+radius = 3.0
+radial_segments = 24
+rings = 16
+smooth_faces = false
+material = ExtResource("1_simcm")
+
+[node name="Hole5" type="CSGSphere3D" parent="CAVEMODEL" unique_id=162001965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.805705, 0, -15.240991)
+operation = 2
+radius = 5.5363803
+radial_segments = 24
+rings = 16
+smooth_faces = false
+material = ExtResource("1_simcm")
+
+[node name="Tunnel10" type="CSGCylinder3D" parent="CAVEMODEL" unique_id=1045608797]
+transform = Transform3D(0.42261833, -0.90630776, 0, 0, 0, 1, -0.90630776, -0.42261833, 0, -2.1423745, 1, -19.733034)
+operation = 2
+radius = 3.0
+height = 17.01831
+smooth_faces = false
+material = ExtResource("1_simcm")
+
+[node name="Tunnel11" type="CSGCylinder3D" parent="CAVEMODEL" unique_id=96142979]
+transform = Transform3D(0.9986076, 0.052753508, 0, 0, 0, 1, 0.052753508, -0.9986076, 0, 8.745841, 1, -2.10199)
+operation = 2
+radius = 2.647461
+height = 14.951035
+smooth_faces = false
+material = ExtResource("1_simcm")
+
+[node name="Hole8" type="CSGSphere3D" parent="CAVEMODEL" unique_id=1363081264]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.200516, 0, -13.117779)
+operation = 2
+radius = 5.1983414
+radial_segments = 24
+rings = 16
+smooth_faces = false
+material = ExtResource("1_simcm")
+
+[node name="Outside" type="Node3D" parent="." unique_id=520529647]
+
+[node name="Trunk" parent="Outside" unique_id=1964418855 instance=ExtResource("2_ce5rs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 17)
+
+[node name="Trunk2" parent="Outside" unique_id=2012351700 instance=ExtResource("2_ce5rs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 16)
+
+[node name="Trunk3" parent="Outside" unique_id=229407480 instance=ExtResource("2_ce5rs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, 16)
+
+[node name="Trunk4" parent="Outside" unique_id=569534591 instance=ExtResource("2_ce5rs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 13)
+
+[node name="Trunk5" parent="Outside" unique_id=212541804 instance=ExtResource("2_ce5rs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 19)
+
+[node name="Trunk6" parent="Outside" unique_id=500018411 instance=ExtResource("2_ce5rs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 11)
+
+[node name="Trunk7" parent="Outside" unique_id=1450712891 instance=ExtResource("2_ce5rs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 7)
+
+[node name="Trunk8" parent="Outside" unique_id=1138517478 instance=ExtResource("2_ce5rs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 8)
+
+[node name="Trunk9" parent="Outside" unique_id=1194363255 instance=ExtResource("2_ce5rs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 22)
+
+[node name="StreetLight" parent="Outside" unique_id=288438652 instance=ExtResource("3_0o3iw")]
+transform = Transform3D(-0.25881904, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25881904, 1, 0, 17)
+On_For_Time = 5
+Off_For_Time = 1
+
+[node name="LightClue" type="Node3D" parent="." unique_id=450210375]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 1, -7.323789, -0.030470848, -22.340082)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="LightClue" unique_id=2031669586]
+transform = Transform3D(0.627366, -0.5550602, 0.5461871, 0, 0.70138663, 0.7127811, -0.77872455, -0.4471746, 0.44002607, 3.3040915, 3.773264, 4.0333767)
+light_color = Color(0.22484979, 0.5504673, 1, 1)
+light_energy = 2.0
+light_volumetric_fog_energy = 6.0
+light_bake_mode = 1
+shadow_enabled = true
+spot_range = 33.459152
+spot_attenuation = 0.25
+spot_angle = 38.07
+spot_angle_attenuation = 1.2745609
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="LightClue" unique_id=48837717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.177545, 4.7023335, 2.3157463)
+material_override = SubResource("StandardMaterial3D_ialxi")
+cast_shadow = 0
+visibility_range_end = 35.0
+visibility_range_end_margin = 5.0
+visibility_range_fade_mode = 1
+amount = 3
+lifetime = 3.0
+randomness = 0.95
+process_material = SubResource("ParticleProcessMaterial_qx6sq")
+draw_pass_1 = SubResource("QuadMesh_jhvu1")
+
+[node name="Truck" parent="." unique_id=1479347269 instance=ExtResource("8_2hdhd")]
+transform = Transform3D(0.23127338, 0, 0.9728888, 0, 1, 0, -0.9728888, 0, 0.23127338, -2.413561, 0, 26.603382)
+
+[node name="Floodlight2" parent="." unique_id=1814956588 instance=ExtResource("1_ialxi")]
+transform = Transform3D(1.9902247, 0, -0.19749811, 0, 2, 0, 0.19749811, 0, 1.9902247, -0.55206084, 0, 24.617168)
+active = true

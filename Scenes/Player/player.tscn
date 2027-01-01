@@ -1,0 +1,269 @@
+[gd_scene format=3 uid="uid://dj4bt0e26xg5h"]
+
+[ext_resource type="Script" uid="uid://k1c8f6obw6w3" path="res://Scripts/Player/player.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://cfh4le41yo8yx" path="res://Scripts/Player/stats.gd" id="2_a3d8c"]
+[ext_resource type="Script" uid="uid://ccfmpmfhcourm" path="res://Scenes/Player/camera_3d.gd" id="3_oikmp"]
+[ext_resource type="Script" uid="uid://d0gpam0o25tiw" path="res://Scenes/Player/zone_detector.gd" id="5_htcer"]
+[ext_resource type="Script" uid="uid://c6nv2jkl2j43p" path="res://Scenes/Player/audio.gd" id="6_0u5uq"]
+[ext_resource type="Script" uid="uid://csgrj0w3wrwno" path="res://Scripts/cryptid_timer.gd" id="6_dd0ac"]
+[ext_resource type="PackedScene" uid="uid://c1b8u8f7jfu8k" path="res://Scenes/GUI/lanturn_settings_gui.tscn" id="7_0u5uq"]
+[ext_resource type="Script" uid="uid://cejiaqsbqdslf" path="res://Scripts/Player/ambient.gd" id="7_jhyir"]
+[ext_resource type="Script" uid="uid://ipc7rbiy783f" path="res://Scripts/Player/UI.gd" id="7_jlvik"]
+[ext_resource type="Script" uid="uid://dbfni72okc0n4" path="res://Scenes/Player/music.gd" id="8_06tpx"]
+[ext_resource type="Script" uid="uid://dxlvg6fu6mrty" path="res://Scenes/Player/cryptid_visual.gd" id="9_dey5f"]
+[ext_resource type="PackedScene" uid="uid://bryjh5lrt2xf5" path="res://Scenes/GUI/interact.tscn" id="9_gk6dx"]
+[ext_resource type="Texture2D" uid="uid://ba2axcva1eybo" path="res://Assets/Sprites/eye.png" id="10_r5xpd"]
+[ext_resource type="PackedScene" uid="uid://d31k7reawvuqu" path="res://Scenes/GUI/drawn_map.tscn" id="11_74mp2"]
+[ext_resource type="Shader" uid="uid://b3voqqpley0c2" path="res://Scenes/Player/player.gdshader" id="12_oikmp"]
+[ext_resource type="PackedScene" uid="uid://b5wnbqx6fjr0f" path="res://Scenes/GUI/prompt.tscn" id="14_ks1b7"]
+[ext_resource type="PackedScene" uid="uid://cdqiau40gq3hn" path="res://Scenes/GUI/settings.tscn" id="15_r5xpd"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_atpf3"]
+height = 1.6779664
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gk6dx"]
+albedo_color = Color(0.21518514, 0.35386023, 1.4439226e-07, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_sh265"]
+material = SubResource("StandardMaterial3D_gk6dx")
+radius = 0.21435547
+height = 1.5073242
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ks1b7"]
+noise_type = 0
+fractal_octaves = 4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yf5fn"]
+size = Vector3(1.5019531, 1, 1.5041504)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_jlvik"]
+
+[sub_resource type="Shader" id="Shader_oikmp"]
+code = "shader_type canvas_item;
+
+uniform sampler2D SCREEN_TEXTURE: hint_screen_texture, filter_linear_mipmap;
+uniform float blur_amount : hint_range (0.0, 5.0) = 1.5;
+
+void fragment() {
+vec3 result = textureLod(SCREEN_TEXTURE, SCREEN_UV, blur_amount).rgb;
+COLOR.rgb = result;
+}
+
+//void light() {
+//	// Called for every pixel for every light affecting the CanvasItem.
+//	// Uncomment to replace the default light processing function with this one.
+//}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_06tpx"]
+shader = SubResource("Shader_oikmp")
+shader_parameter/blur_amount = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_74mp2"]
+shader = ExtResource("12_oikmp")
+shader_parameter/color = Color(0, 0, 0, 1)
+shader_parameter/multiplier = 1.0
+shader_parameter/softness = 5.0
+
+[node name="Player" type="CharacterBody3D" unique_id=931815953]
+collision_layer = 32769
+script = ExtResource("1_4flbx")
+
+[node name="Stats" type="Node3D" parent="." unique_id=508197355]
+unique_name_in_owner = true
+script = ExtResource("2_a3d8c")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1766900401]
+
+[node name="Collider" type="CollisionShape3D" parent="." unique_id=1169061381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8371276, 0)
+shape = SubResource("CapsuleShape3D_atpf3")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=668877391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("CapsuleMesh_sh265")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=167952940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1772062, -0.5273674)
+
+[node name="Camera3D" type="Camera3D" parent="Node3D" unique_id=1077812286]
+current = true
+fov = 90.0
+far = 1000.0
+script = ExtResource("3_oikmp")
+max_x = 5.0
+max_y = 5.0
+max_z = 2.5
+noise = SubResource("FastNoiseLite_ks1b7")
+
+[node name="Detector" type="RayCast3D" parent="Node3D/Camera3D" unique_id=1072345947]
+unique_name_in_owner = true
+transform = Transform3D(1.9106855e-15, 4.371139e-08, 1, 1, -4.371139e-08, 0, 4.371139e-08, 1, -4.371139e-08, 0, 0, -0.3145814)
+target_position = Vector3(0, -2, 0)
+collision_mask = 192
+collide_with_areas = true
+
+[node name="CoyoteTime" type="Timer" parent="." unique_id=67978927]
+wait_time = 0.2
+one_shot = true
+
+[node name="AutoJump" type="Timer" parent="." unique_id=1430995168]
+wait_time = 0.25
+one_shot = true
+
+[node name="cryptid_timer" type="Timer" parent="." unique_id=514903220]
+one_shot = true
+script = ExtResource("6_dd0ac")
+
+[node name="Zone Detector" type="Area3D" parent="." unique_id=13107571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+collision_layer = 32768
+script = ExtResource("5_htcer")
+TIMER_SCAN_TIME_ENERGY = 0.1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zone Detector" unique_id=1500756257]
+shape = SubResource("BoxShape3D_yf5fn")
+
+[node name="Lunge_Reset_Timer" type="Timer" parent="Zone Detector" unique_id=1920609474]
+one_shot = true
+
+[node name="ZoneDetectionTimer" type="Timer" parent="Zone Detector" unique_id=434839171]
+
+[node name="Audio" type="Node3D" parent="." unique_id=561005980]
+script = ExtResource("6_0u5uq")
+
+[node name="FootstepCooldown" type="Timer" parent="Audio" unique_id=1275697081]
+one_shot = true
+
+[node name="AudioListener3D" type="AudioListener3D" parent="Audio" unique_id=935987838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5028999, 0)
+
+[node name="Ambient" type="AudioStreamPlayer3D" parent="Audio" unique_id=718980386]
+bus = &"AmbientReverb"
+script = ExtResource("7_jhyir")
+
+[node name="Cooldown" type="Timer" parent="Audio/Ambient" unique_id=572075998]
+one_shot = true
+
+[node name="Footsteps" type="AudioStreamPlayer3D" parent="Audio" unique_id=1059357334]
+bus = &"AmbientReverb"
+
+[node name="Cryptid" type="AudioStreamPlayer3D" parent="Audio" unique_id=1462310877]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5028999, 0)
+bus = &"SFX"
+
+[node name="Swelling" type="AudioStreamPlayer3D" parent="Audio" unique_id=1438913343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0057998, 0)
+volume_db = 12.0
+max_db = 0.0
+bus = &"SFX"
+
+[node name="Map" type="AudioStreamPlayer3D" parent="Audio" unique_id=2114730310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0057998, 0)
+volume_db = 12.0
+max_db = 0.0
+bus = &"SFX"
+
+[node name="Music" type="AudioStreamPlayer" parent="Audio" unique_id=1703860461]
+unique_name_in_owner = true
+bus = &"Music"
+script = ExtResource("8_06tpx")
+
+[node name="CryptidVisual" type="Node3D" parent="." unique_id=2021676911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.673691)
+top_level = true
+script = ExtResource("9_dey5f")
+
+[node name="Sprite3D" type="Sprite3D" parent="CryptidVisual" unique_id=1161201398]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+gi_mode = 0
+billboard = 1
+texture_filter = 0
+texture = ExtResource("10_r5xpd")
+
+[node name="Timer" type="Timer" parent="CryptidVisual" unique_id=1341297929]
+one_shot = true
+
+[node name="UI" type="Control" parent="." unique_id=1977580412]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("7_jlvik")
+
+[node name="lanturn_settings_GUI" parent="UI" unique_id=1101832698 instance=ExtResource("7_0u5uq")]
+visible = false
+material = SubResource("CanvasItemMaterial_jlvik")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 1
+
+[node name="Interact" parent="UI" unique_id=1544192164 instance=ExtResource("9_gk6dx")]
+custom_minimum_size = Vector2(400, 50)
+custom_maximum_size = Vector2(-1, 50)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.37500003
+anchor_top = 0.546
+anchor_right = 0.583
+anchor_bottom = 0.59300005
+offset_left = 31.999939
+offset_top = -141.68
+offset_right = 32.640015
+offset_bottom = -142.44006
+grow_vertical = 0
+mouse_filter = 1
+
+[node name="Prompt" parent="UI" unique_id=640243349 instance=ExtResource("14_ks1b7")]
+layout_mode = 1
+mouse_filter = 1
+
+[node name="Drawn Map" parent="UI" unique_id=167044185 instance=ExtResource("11_74mp2")]
+layout_mode = 1
+mouse_filter = 1
+
+[node name="Settings" parent="UI" unique_id=1691027521 instance=ExtResource("15_r5xpd")]
+layout_mode = 1
+offset_left = 0.0
+mouse_filter = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="UI" unique_id=957561516]
+
+[node name="Blur" type="ColorRect" parent="UI/CanvasLayer" unique_id=2013028693]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_06tpx")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/CanvasLayer" unique_id=559562613]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_74mp2")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[connection signal="timeout" from="CoyoteTime" to="." method="_on_coyote_time_timeout"]
+[connection signal="timeout" from="AutoJump" to="." method="_on_auto_jump_timeout"]
+[connection signal="timeout" from="cryptid_timer" to="cryptid_timer" method="_on_timeout"]
+[connection signal="player_entered_dark" from="Zone Detector" to="cryptid_timer" method="_on_zone_detector_player_entered_dark"]
+[connection signal="player_entered_light" from="Zone Detector" to="cryptid_timer" method="_on_zone_detector_player_entered_light"]
+[connection signal="timeout" from="Zone Detector/Lunge_Reset_Timer" to="Zone Detector" method="_on_timer_timeout"]
+[connection signal="timeout" from="Zone Detector/ZoneDetectionTimer" to="Zone Detector" method="_on_zone_detection_timer_timeout"]
+[connection signal="timeout" from="Audio/FootstepCooldown" to="Audio" method="_on_footstep_cooldown_timeout"]
+[connection signal="timeout" from="Audio/Ambient/Cooldown" to="Audio/Ambient" method="_on_cooldown_timeout"]
+[connection signal="timeout" from="CryptidVisual/Timer" to="CryptidVisual" method="_on_timer_timeout"]

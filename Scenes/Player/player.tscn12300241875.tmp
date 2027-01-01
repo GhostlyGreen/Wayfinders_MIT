@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://dj4bt0e26xg5h"]
+
+[ext_resource type="Script" uid="uid://k1c8f6obw6w3" path="res://Scripts/Player/player.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://cfh4le41yo8yx" path="res://Scripts/Player/stats.gd" id="2_a3d8c"]
+[ext_resource type="PackedScene" uid="uid://brm4yui7cboos" path="res://Scenes/Player/lantern.tscn" id="3_xpcdj"]
+[ext_resource type="Script" uid="uid://d0gpam0o25tiw" path="res://Scenes/Player/zone_detector.gd" id="5_htcer"]
+[ext_resource type="Script" uid="uid://c6nv2jkl2j43p" path="res://Scenes/Player/audio.gd" id="6_0u5uq"]
+[ext_resource type="Script" uid="uid://csgrj0w3wrwno" path="res://Scripts/cryptid_timer.gd" id="6_dd0ac"]
+[ext_resource type="PackedScene" uid="uid://c1b8u8f7jfu8k" path="res://Scenes/GUI/lanturn_settings_gui.tscn" id="7_0u5uq"]
+[ext_resource type="Script" uid="uid://ipc7rbiy783f" path="res://Scripts/Player/UI.gd" id="7_jlvik"]
+[ext_resource type="PackedScene" uid="uid://bryjh5lrt2xf5" path="res://Scenes/GUI/interact.tscn" id="9_gk6dx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_sh265"]
+height = 1.5073242
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yf5fn"]
+size = Vector3(1.5019531, 1, 1.5041504)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_jlvik"]
+
+[node name="Player" type="CharacterBody3D" unique_id=931815953]
+script = ExtResource("1_4flbx")
+
+[node name="Stats" type="Node3D" parent="." unique_id=508197355]
+unique_name_in_owner = true
+script = ExtResource("2_a3d8c")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1766900401]
+
+[node name="Collider" type="CollisionShape3D" parent="." unique_id=1169061381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=668877391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("CapsuleMesh_sh265")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=167952940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1772062, -0.5273674)
+
+[node name="Camera3D" type="Camera3D" parent="Node3D" unique_id=1077812286]
+fov = 90.0
+
+[node name="Detector" type="RayCast3D" parent="Node3D/Camera3D" unique_id=1072345947]
+unique_name_in_owner = true
+transform = Transform3D(1.9106855e-15, 4.371139e-08, 1, 1, -4.371139e-08, 0, 4.371139e-08, 1, -4.371139e-08, 0, 0, -0.3145814)
+target_position = Vector3(0, -2, 0)
+collision_mask = 64
+collide_with_areas = true
+
+[node name="CoyoteTime" type="Timer" parent="." unique_id=67978927]
+wait_time = 0.2
+one_shot = true
+
+[node name="AutoJump" type="Timer" parent="." unique_id=1430995168]
+wait_time = 0.25
+one_shot = true
+
+[node name="Lantern" parent="." unique_id=1984866298 instance=ExtResource("3_xpcdj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+
+[node name="cryptid_timer" type="Timer" parent="." unique_id=514903220 node_paths=PackedStringArray("the_timer")]
+wait_time = 4.0
+one_shot = true
+script = ExtResource("6_dd0ac")
+the_timer = NodePath(".")
+time_in_dark_before_death = 2
+
+[node name="Zone Detector" type="Area3D" parent="." unique_id=13107571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+script = ExtResource("5_htcer")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zone Detector" unique_id=1500756257]
+shape = SubResource("BoxShape3D_yf5fn")
+
+[node name="Lunge_Reset_Timer" type="Timer" parent="Zone Detector" unique_id=1920609474]
+one_shot = true
+
+[node name="Audio" type="Node3D" parent="." unique_id=561005980]
+script = ExtResource("6_0u5uq")
+
+[node name="AudioListener3D" type="AudioListener3D" parent="Audio" unique_id=935987838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5028999, 0)
+current = true
+
+[node name="Footsteps" type="AudioStreamPlayer3D" parent="Audio" unique_id=1059357334]
+
+[node name="Cryptid" type="AudioStreamPlayer3D" parent="Audio" unique_id=1462310877]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5028999, 0)
+
+[node name="FootstepCooldown" type="Timer" parent="Audio" unique_id=1275697081]
+one_shot = true
+
+[node name="UI" type="Control" parent="." unique_id=1977580412]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+script = ExtResource("7_jlvik")
+
+[node name="lanturn_settings_GUI" parent="UI" unique_id=1101832698 instance=ExtResource("7_0u5uq")]
+material = SubResource("CanvasItemMaterial_jlvik")
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 118.78482
+offset_top = 102.0
+offset_right = 520.557
+offset_bottom = 447.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="Interact" parent="UI" unique_id=1544192164 instance=ExtResource("9_gk6dx")]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.65
+anchor_bottom = 0.65
+offset_bottom = 0.0
+grow_vertical = 0
+
+[connection signal="timeout" from="CoyoteTime" to="." method="_on_coyote_time_timeout"]
+[connection signal="timeout" from="AutoJump" to="." method="_on_auto_jump_timeout"]
+[connection signal="toggle_lanturn" from="Lantern" to="Zone Detector" method="_on_lantern_toggle_lanturn"]
+[connection signal="darkness_consumed_player" from="cryptid_timer" to="." method="_on_creature_feature_darkness_consumed_player"]
+[connection signal="timeout" from="cryptid_timer" to="cryptid_timer" method="_on_timeout"]
+[connection signal="area_entered" from="Zone Detector" to="Zone Detector" method="_on_area_entered"]
+[connection signal="area_exited" from="Zone Detector" to="Zone Detector" method="_on_area_exited"]
+[connection signal="player_entered_dark" from="Zone Detector" to="cryptid_timer" method="_on_zone_detector_player_entered_dark"]
+[connection signal="player_entered_light" from="Zone Detector" to="cryptid_timer" method="_on_zone_detector_player_entered_light"]
+[connection signal="timeout" from="Zone Detector/Lunge_Reset_Timer" to="Zone Detector" method="_on_timer_timeout"]
+[connection signal="timeout" from="Audio/FootstepCooldown" to="Audio" method="_on_footstep_cooldown_timeout"]

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://k8c1wr3g0jph"]
+
+[ext_resource type="FontFile" uid="uid://r2hrb51n2u4" path="res://RumRaisin-Regular.ttf" id="1_uvts0"]
+[ext_resource type="Texture2D" uid="uid://bjlckgcrqhxi4" path="res://Assets/Sprites/Interact_Mouse.tres" id="1_xj28u"]
+
+[node name="LanternPrompt" type="Control" unique_id=206096767]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=314220609]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer" unique_id=1153134476]
+layout_mode = 2
+
+[node name="prompt" type="Label" parent="CenterContainer/HBoxContainer" unique_id=337663617]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_uvts0")
+theme_override_font_sizes/font_size = 50
+text = "Click"
+
+[node name="TextureRect" type="TextureRect" parent="CenterContainer/HBoxContainer" unique_id=1166614277]
+texture_filter = 1
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+texture = ExtResource("1_xj28u")
+
+[node name="prompt2" type="Label" parent="CenterContainer/HBoxContainer" unique_id=637603232]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_uvts0")
+theme_override_font_sizes/font_size = 50
+text = "to light Lantern"

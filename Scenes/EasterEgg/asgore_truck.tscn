@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://dfhtto42n54rm"]
+
+[ext_resource type="Script" uid="uid://bvpoyku7qrvan" path="res://Scripts/truck.gd" id="1_r2y5e"]
+[ext_resource type="PackedScene" uid="uid://b7l8xfvyyxl7f" path="res://Assets/Models/ASGORETruck.gltf" id="1_smx5a"]
+[ext_resource type="Texture2D" uid="uid://d178nuyl41cwa" path="res://Assets/Sprites/Asgore.png" id="2_dnmx4"]
+[ext_resource type="AudioStream" uid="uid://75ih5lccge4d" path="res://Assets/Audio/SFX/Machines/Generator.mp3" id="5_g1t81"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ht2h3"]
+size = Vector3(4.9, 2.3, 1.9)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_mm8ob"]
+height = 0.27353477
+radius = 3.3
+
+[node name="AsgoreTruck" type="Node3D" unique_id=1756853742]
+script = ExtResource("1_r2y5e")
+engine_State = 1
+
+[node name="Model" parent="." unique_id=318121107 instance=ExtResource("1_smx5a")]
+
+[node name="Asgore" type="Sprite3D" parent="Model" unique_id=1204159832]
+transform = Transform3D(-0.578, 0, -8.727557e-08, 0, 0.578, 0, 8.727557e-08, 0, -0.578, 0.21791348, 1.7026148, -0.9026489)
+flip_h = true
+modulate = Color(0.63375676, 0.6337568, 0.63375676, 1)
+shaded = true
+texture_filter = 2
+texture = ExtResource("2_dnmx4")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=322675483]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1143160801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25000012, 1.0500001, 0)
+shape = SubResource("BoxShape3D_ht2h3")
+
+[node name="MainLight" type="Node3D" parent="." unique_id=621334058]
+visible = false
+
+[node name="HeadlightL" type="SpotLight3D" parent="MainLight" unique_id=996327653]
+transform = Transform3D(-4.371139e-08, 0.190809, -0.98162717, 0, 0.98162717, 0.190809, 1, 8.3405265e-09, -4.2908287e-08, 2.3, 0.90000004, -0.7)
+light_color = Color(0.9035372, 0.8734513, 0.7260717, 1)
+light_energy = 4.0
+light_size = 3.0
+shadow_enabled = true
+spot_range = 32.0
+spot_attenuation = 0.0
+spot_angle = 12.0
+
+[node name="HeadlightR" type="SpotLight3D" parent="MainLight" unique_id=2038047694]
+transform = Transform3D(-4.371139e-08, 0.190809, -0.98162717, 0, 0.98162717, 0.190809, 1, 8.3405265e-09, -4.2908287e-08, 2.3, 0.90000004, 0.7)
+light_color = Color(0.9035372, 0.8734513, 0.7260717, 1)
+light_energy = 4.0
+light_size = 3.0
+shadow_enabled = true
+spot_range = 32.0
+spot_attenuation = 0.0
+spot_angle = 12.0
+
+[node name="HeadlightL2" type="SpotLight3D" parent="MainLight" unique_id=64705263]
+transform = Transform3D(-4.371139e-08, 0.25881904, -0.9659258, 0, 0.9659258, 0.25881904, 1, 1.131334e-08, -4.222196e-08, 2.3, 0.90000004, -0.7)
+light_color = Color(0.9035372, 0.8734513, 0.7260717, 1)
+light_energy = 4.0
+light_size = 3.0
+shadow_enabled = true
+spot_range = 5.792
+spot_attenuation = 0.0
+spot_angle = 32.32
+
+[node name="HeadlightR2" type="SpotLight3D" parent="MainLight" unique_id=934408356]
+transform = Transform3D(-4.371139e-08, 0.25881904, -0.9659258, 0, 0.9659258, 0.25881904, 1, 1.131334e-08, -4.222196e-08, 2.3, 0.90000004, 0.7)
+light_color = Color(0.9035372, 0.8734513, 0.7260717, 1)
+light_energy = 4.0
+light_size = 3.0
+shadow_enabled = true
+spot_range = 5.792
+spot_attenuation = 0.0
+spot_angle = 32.32
+
+[node name="SubLight" type="Node3D" parent="." unique_id=1667698255]
+visible = false
+
+[node name="Back" type="OmniLight3D" parent="SubLight" unique_id=811128242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6000001, 1.1, -0.7)
+light_color = Color(0.9866434, 0.45914793, 0.37419266, 1)
+light_energy = 4.0
+shadow_enabled = true
+omni_range = 2.0
+
+[node name="OmniLightL" type="OmniLight3D" parent="SubLight" unique_id=448567645]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.8, -1)
+light_color = Color(0.88798094, 0.81481075, 0.43088675, 1)
+light_energy = 3.0
+shadow_enabled = true
+omni_range = 2.0
+
+[node name="OmniLightR" type="OmniLight3D" parent="SubLight" unique_id=36210637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.8, 1)
+light_color = Color(0.88798094, 0.81481075, 0.43088675, 1)
+light_energy = 3.0
+shadow_enabled = true
+omni_range = 2.0
+
+[node name="LightZone" type="Area3D" parent="." unique_id=1888128740 groups=["light_zone"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LightZone" unique_id=1395669912]
+transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 1.9106855e-15, 1, -1, 4.371139e-08, -4.371139e-08, 2.3117666, 6.7042345e-07, 7.442184e-07)
+shape = SubResource("CylinderShape3D_mm8ob")
+
+[node name="Engine" type="AudioStreamPlayer3D" parent="." unique_id=365589535]
+stream = ExtResource("5_g1t81")
+volume_db = -31.0
+max_db = 0.0

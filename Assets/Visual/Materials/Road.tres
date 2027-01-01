@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dphdyjsy53mmu"]
+
+[ext_resource type="Texture2D" uid="uid://c5df2m34pl84e" path="res://Assets/Sprites/Road.png" id="1_ew52x"]
+
+[resource]
+albedo_texture = ExtResource("1_ew52x")
+metallic_specular = 0.0
+uv1_scale = Vector3(0.45, 0.45, 0.45)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0

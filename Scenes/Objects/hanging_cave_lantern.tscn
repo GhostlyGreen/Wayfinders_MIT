@@ -1,0 +1,209 @@
+[gd_scene format=3 uid="uid://cxpa4e82x16la"]
+
+[ext_resource type="PackedScene" uid="uid://dc4loywrournf" path="res://Scenes/HangingLantern (DontUse)/hanging_lantern.tscn" id="1_mjyf3"]
+[ext_resource type="PackedScene" uid="uid://cud4rjyr4fo5h" path="res://Assets/Models/CaveLanternBase.gltf" id="2_qg3rf"]
+[ext_resource type="PackedScene" uid="uid://djyfdd6at3dge" path="res://Scenes/HangingLantern (DontUse)/rope_part.tscn" id="3_s43f1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6a2ta"]
+size = Vector3(0.24243164, 0.12408447, 0.23535156)
+
+[node name="HangingCaveLantern" type="Node3D" unique_id=862597374]
+
+[node name="HangingLantern" parent="." unique_id=1631573846 instance=ExtResource("1_mjyf3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.1810136, 0)
+can_sleep = true
+linear_velocity = Vector3(0.1, 0, 0)
+
+[node name="Base" type="StaticBody3D" parent="." unique_id=1874887957]
+
+[node name="Collider" type="CollisionShape3D" parent="Base" unique_id=569865884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1031189, 0)
+shape = SubResource("BoxShape3D_6a2ta")
+
+[node name="BaseModel" parent="Base" unique_id=1998738934 instance=ExtResource("2_qg3rf")]
+
+[node name="PinJoint3D" type="PinJoint3D" parent="Base" unique_id=37067830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03815651, 0)
+node_a = NodePath("..")
+node_b = NodePath("../../RopePart")
+params/bias = 0.99
+params/damping = 0.01
+
+[node name="RopePart" parent="." unique_id=1069157899 instance=ExtResource("3_s43f1")]
+
+[node name="PinJoint3D" type="PinJoint3D" parent="RopePart" unique_id=356883097]
+node_a = NodePath("..")
+node_b = NodePath("../../RopePart2")
+params/bias = 0.99
+params/damping = 0.01
+
+[node name="PinJoint3D2" type="PinJoint3D" parent="RopePart" unique_id=274862692]
+node_a = NodePath("..")
+node_b = NodePath("../../RopePart2")
+params/bias = 0.99
+params/damping = 0.01
+
+[node name="RopePart2" parent="." unique_id=535618583 instance=ExtResource("3_s43f1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.19, 0)
+
+[node name="PinJoint3D" type="PinJoint3D" parent="RopePart2" unique_id=1504383104]
+node_a = NodePath("..")
+node_b = NodePath("../../RopePart3")
+params/bias = 0.99
+params/damping = 8.0
+
+[node name="PinJoint3D2" type="PinJoint3D" parent="RopePart2" unique_id=23131181]
+node_a = NodePath("..")
+node_b = NodePath("../../RopePart3")
+params/bias = 0.99
+params/damping = 8.0
+
+[node name="RopePart3" parent="." unique_id=173902023 instance=ExtResource("3_s43f1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.38, 0)
+
+[node name="PinJoint3D" type="PinJoint3D" parent="RopePart3" unique_id=1171627739]
+node_a = NodePath("..")
+node_b = NodePath("../../RopePart4")
+params/bias = 0.99
+params/damping = 8.0
+
+[node name="PinJoint3D2" type="PinJoint3D" parent="RopePart3" unique_id=1419545081]
+node_a = NodePath("..")
+node_b = NodePath("../../RopePart4")
+params/bias = 0.99
+params/damping = 8.0
+
+[node name="RopePart4" parent="." unique_id=1380531291 instance=ExtResource("3_s43f1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.57, 0)
+
+[node name="PinJoint3D" type="PinJoint3D" parent="RopePart4" unique_id=1459844698]
+node_a = NodePath("..")
+node_b = NodePath("../../RopePart5")
+params/bias = 0.99
+params/damping = 8.0
+
+[node name="PinJoint3D2" type="PinJoint3D" parent="RopePart4" unique_id=221194763]
+node_a = NodePath("..")
+node_b = NodePath("../../RopePart5")
+params/bias = 0.99
+params/damping = 8.0
+
+[node name="RopePart5" parent="." unique_id=1884192277 instance=ExtResource("3_s43f1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.76, 0)
+
+[node name="PinJoint3D" type="PinJoint3D" parent="RopePart5" unique_id=1453412676]
+node_a = NodePath("..")
+node_b = NodePath("../../RopePart6")
+params/bias = 0.99
+params/damping = 8.0
+
+[node name="PinJoint3D2" type="PinJoint3D" parent="RopePart5" unique_id=121624834]
+node_a = NodePath("..")
+node_b = NodePath("../../RopePart6")
+params/bias = 0.99
+params/damping = 8.0
+
+[node name="RopePart6" parent="." unique_id=1387564800 instance=ExtResource("3_s43f1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.95, 0)
+
+[node name="PinJoint3D" type="PinJoint3D" parent="RopePart6" unique_id=1771693510]
+node_a = NodePath("..")
+node_b = NodePath("../../RopePart7")
+params/bias = 0.99
+params/damping = 8.0
+
+[node name="PinJoint3D2" type="PinJoint3D" parent="RopePart6" unique_id=2118208650]
+node_a = NodePath("..")
+node_b = NodePath("../../RopePart7")
+params/bias = 0.99
+params/damping = 8.0
+
+[node name="RopePart7" parent="." unique_id=263688918 instance=ExtResource("3_s43f1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1378455, 0)
+
+[node name="PinJoint3D" type="PinJoint3D" parent="RopePart7" unique_id=309003389]
+node_a = NodePath("..")
+node_b = NodePath("../../RopePart8")
+params/bias = 0.99
+params/damping = 8.0
+
+[node name="PinJoint3D2" type="PinJoint3D" parent="RopePart7" unique_id=1739853774]
+node_a = NodePath("..")
+node_b = NodePath("../../RopePart8")
+params/bias = 0.99
+params/damping = 8.0
+
+[node name="RopePart8" parent="." unique_id=1349674938 instance=ExtResource("3_s43f1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.327811, 0)
+
+[node name="PinJoint3D" type="PinJoint3D" parent="RopePart8" unique_id=1464003708]
+node_a = NodePath("..")
+node_b = NodePath("../../RopePart9")
+params/bias = 0.99
+params/damping = 8.0
+
+[node name="PinJoint3D2" type="PinJoint3D" parent="RopePart8" unique_id=1261031413]
+node_a = NodePath("..")
+node_b = NodePath("../../RopePart9")
+params/bias = 0.99
+params/damping = 8.0
+
+[node name="RopePart9" parent="." unique_id=226515220 instance=ExtResource("3_s43f1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5156409, 0)
+
+[node name="PinJoint3D" type="PinJoint3D" parent="RopePart9" unique_id=1529213622]
+node_a = NodePath("..")
+node_b = NodePath("../../RopePart10")
+params/bias = 0.99
+params/damping = 8.0
+
+[node name="PinJoint3D2" type="PinJoint3D" parent="RopePart9" unique_id=845030803]
+node_a = NodePath("..")
+node_b = NodePath("../../RopePart10")
+params/bias = 0.99
+params/damping = 8.0
+
+[node name="RopePart10" parent="." unique_id=462175166 instance=ExtResource("3_s43f1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.7030389, 0)
+
+[node name="PinJoint3D" type="PinJoint3D" parent="RopePart10" unique_id=172725731]
+node_a = NodePath("..")
+node_b = NodePath("../../RopePart11")
+params/bias = 0.99
+params/damping = 8.0
+
+[node name="PinJoint3D2" type="PinJoint3D" parent="RopePart10" unique_id=1012757020]
+node_a = NodePath("..")
+node_b = NodePath("../../RopePart11")
+params/bias = 0.99
+params/damping = 8.0
+
+[node name="RopePart11" parent="." unique_id=821817849 instance=ExtResource("3_s43f1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.889704, 0)
+
+[node name="PinJoint3D" type="PinJoint3D" parent="RopePart11" unique_id=1921915853]
+node_a = NodePath("..")
+node_b = NodePath("../../RopePart12")
+params/bias = 0.99
+params/damping = 8.0
+
+[node name="PinJoint3D2" type="PinJoint3D" parent="RopePart11" unique_id=365824518]
+node_a = NodePath("..")
+node_b = NodePath("../../RopePart12")
+params/bias = 0.99
+params/damping = 8.0
+
+[node name="RopePart12" parent="." unique_id=1166107553 instance=ExtResource("3_s43f1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.0828226, 0)
+
+[node name="PinJoint3D" type="PinJoint3D" parent="RopePart12" unique_id=1176299865]
+node_a = NodePath("..")
+node_b = NodePath("../../HangingLantern")
+params/bias = 0.99
+params/damping = 8.0
+
+[node name="PinJoint3D2" type="PinJoint3D" parent="RopePart12" unique_id=80022767]
+node_a = NodePath("..")
+node_b = NodePath("../../HangingLantern")
+params/bias = 0.99
+params/damping = 8.0

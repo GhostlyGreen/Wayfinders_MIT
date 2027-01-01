@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://djyfdd6at3dge"]
+
+[ext_resource type="PackedScene" uid="uid://bukmbvexgv682" path="res://Assets/Models/Rope.gltf" id="1_hs134"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(0.061523438, 0.19262695, 0.07055664)
+
+[node name="RopePart" type="RigidBody3D" unique_id=1069157899]
+collision_layer = 0
+collision_mask = 0
+mass = 0.1
+angular_damp = 1.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=976033397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09460449, 0)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="Model" parent="." unique_id=1716248837 instance=ExtResource("1_hs134")]

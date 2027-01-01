@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://c77682npejcvs"]
+
+[ext_resource type="PackedScene" uid="uid://b6lf0n8i3sbfp" path="res://Scenes/AA PuzzleParts/Campfire.tscn" id="1_1ou3p"]
+[ext_resource type="PackedScene" uid="uid://cp1nveqkchvm2" path="res://Scenes/Objects/sleeping_bag.tscn" id="3_r7avo"]
+[ext_resource type="PackedScene" uid="uid://cwpp1skr8gyor" path="res://Scenes/Objects/tent.tscn" id="4_kagai"]
+[ext_resource type="PackedScene" uid="uid://dapr1yoi1llmu" path="res://Scenes/Forest/felled_tree.tscn" id="4_r7avo"]
+
+[node name="Grove Camp" type="Node3D" unique_id=1329337314]
+
+[node name="Campfire" parent="." unique_id=628242048 instance=ExtResource("1_1ou3p")]
+lit = false
+plays_Music = false
+
+[node name="SleepingBag" parent="." unique_id=1909504727 instance=ExtResource("3_r7avo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, 0, 2)
+
+[node name="SleepingBag2" parent="." unique_id=502061638 instance=ExtResource("3_r7avo")]
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, -6, 0, 3)
+
+[node name="SleepingBag3" parent="." unique_id=1957939110 instance=ExtResource("3_r7avo")]
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 3, 0, 2)
+
+[node name="SleepingBag4" parent="." unique_id=1044783338 instance=ExtResource("3_r7avo")]
+transform = Transform3D(-0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.17364822, 8, 0, 2)
+
+[node name="SleepingBag5" parent="." unique_id=363622404 instance=ExtResource("3_r7avo")]
+transform = Transform3D(-0.34202012, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, -0.34202012, -9, 0, 3)
+
+[node name="Tent" parent="." unique_id=1242495189 instance=ExtResource("4_kagai")]
+transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, -4, 0, -7)
+
+[node name="Tent2" parent="." unique_id=1501588241 instance=ExtResource("4_kagai")]
+transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, -7, 0, -3)
+
+[node name="Tent3" parent="." unique_id=1958350527 instance=ExtResource("4_kagai")]
+transform = Transform3D(-0.86602545, 0, -0.49999994, 0, 1, 0, 0.49999994, 0, -0.86602545, 7, 0, -5)
+
+[node name="Fallen Tree" parent="." unique_id=712665824 instance=ExtResource("4_r7avo")]
+transform = Transform3D(0, 0, -1.0000001, -0.087155744, 0.9961947, 0, 0.99619484, 0.08715574, 0, 0, -1.4, 14)

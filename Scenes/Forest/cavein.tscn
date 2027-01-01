@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://dydafrkm2rsso"]
+
+[ext_resource type="Material" uid="uid://dl6i3qfk2bjyq" path="res://Assets/Visual/Materials/Rock.tres" id="1_becr7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a2r4n"]
+size = Vector3(7, 5, 3.465088)
+
+[node name="Cavein" type="Node3D" unique_id=251564725]
+
+[node name="Rock" type="CSGSphere3D" parent="." unique_id=1966058111]
+transform = Transform3D(0.030426979, 0, -0.999537, 0, 1, 0, 0.999537, 0, 0.030426979, -3.1007595, 0.18312454, -0.03892976)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_becr7")
+
+[node name="Rock2" type="CSGSphere3D" parent="." unique_id=1341242280]
+transform = Transform3D(0.030426979, 0, -0.999537, 0, 1, 0, 0.999537, 0, 0.030426979, 1.3531237, 0.18312454, -0.4425843)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_becr7")
+
+[node name="Rock3" type="CSGSphere3D" parent="." unique_id=201906501]
+transform = Transform3D(0.030426979, 0, -0.999537, 0, 1, 0, 0.999537, 0, 0.030426979, -2.2503476, 0.00034177303, -0.5650482)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_becr7")
+
+[node name="Rock4" type="CSGSphere3D" parent="." unique_id=922844108]
+transform = Transform3D(0.030426979, 0, -0.999537, 0, 1, 0, 0.999537, 0, 0.030426979, -1.2262297, -0.11687547, 0.3300376)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_becr7")
+
+[node name="Rock5" type="CSGSphere3D" parent="." unique_id=1111707269]
+transform = Transform3D(0.030426979, 0, -0.999537, 0, 1, 0, 0.999537, 0, 0.030426979, -0.12863064, 0.41059655, -0.9369581)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_becr7")
+
+[node name="Rock6" type="CSGSphere3D" parent="." unique_id=1956229394]
+transform = Transform3D(0.030426979, 0, -0.999537, 0, 1, 0, 0.999537, 0, 0.030426979, -0.02771759, 0.18312454, 0.17651278)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_becr7")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=66542493]
+transform = Transform3D(0.9983853, 0, -0.05680418, 0, 1, 0, 0.05680418, 0, 0.9983853, -1.1746798, 0, -0.66798854)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=361941691]
+transform = Transform3D(1.0000088, 0, 8.195639e-08, 0, 1, 0, -8.195639e-08, 0, 1.0000088, 0.5000019, 2, 0.26745424)
+shape = SubResource("BoxShape3D_a2r4n")
+
+[node name="Rock7" type="CSGSphere3D" parent="." unique_id=1009581153]
+transform = Transform3D(0.030426979, 0, -0.999537, 0, 1, 0, 0.999537, 0, 0.030426979, -3.1007595, 3.1637619, -0.03892976)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_becr7")
+
+[node name="Rock8" type="CSGSphere3D" parent="." unique_id=1975948516]
+transform = Transform3D(0.030426979, 0, -0.999537, 0, 1, 0, 0.999537, 0, 0.030426979, 1.3531237, 3.1637619, -0.4425843)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_becr7")
+
+[node name="Rock9" type="CSGSphere3D" parent="." unique_id=1546531473]
+transform = Transform3D(0.030426979, 0, -0.999537, 0, 1, 0, 0.999537, 0, 0.030426979, -2.2503476, 3.1637619, -0.5650482)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_becr7")
+
+[node name="Rock10" type="CSGSphere3D" parent="." unique_id=284592801]
+transform = Transform3D(0.030426979, 0, -0.999537, 0, 1, 0, 0.999537, 0, 0.030426979, -1.2262297, 3.4689708, 0.3300376)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_becr7")
+
+[node name="Rock11" type="CSGSphere3D" parent="." unique_id=188313392]
+transform = Transform3D(0.030426979, 0, -0.999537, 0, 1, 0, 0.999537, 0, 0.030426979, -0.12863064, 3.863762, -0.9369581)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_becr7")
+
+[node name="Rock12" type="CSGSphere3D" parent="." unique_id=1004212296]
+transform = Transform3D(0.030426979, 0, -0.999537, 0, 1, 0, 0.999537, 0, 0.030426979, -0.02771759, 3.1637619, 0.17651278)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_becr7")
+
+[node name="Rock13" type="CSGSphere3D" parent="." unique_id=979569490]
+transform = Transform3D(0.030426979, 0, -0.999537, 0, 1, 0, 0.999537, 0, 0.030426979, -3.3017912, 1.6032892, -0.60426694)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_becr7")
+
+[node name="Rock14" type="CSGSphere3D" parent="." unique_id=947277763]
+transform = Transform3D(0.030426979, 0, -0.999537, 0, 1, 0, 0.999537, 0, 0.030426979, 1.267458, 1.4184139, -1.028997)
+radius = 1.0
+radial_segments = 5
+rings = 5
+material = ExtResource("1_becr7")

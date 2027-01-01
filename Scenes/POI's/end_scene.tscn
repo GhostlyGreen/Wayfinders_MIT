@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://qu7l8oty27ka"]
+
+[ext_resource type="Script" uid="uid://bfxcv4ve0pva4" path="res://Scenes/POI's/end_scene.gd" id="1_rxyuc"]
+[ext_resource type="Material" uid="uid://drb3icyynj7fc" path="res://Assets/Visual/Materials/Sand.tres" id="1_xsxx7"]
+[ext_resource type="Material" uid="uid://ci8fvadx8qr1l" path="res://Assets/Visual/Materials/Water.tres" id="2_mdg5e"]
+[ext_resource type="PackedScene" uid="uid://c16wiskadsoq3" path="res://Scenes/Features/star_field_Ending.tscn" id="3_dqa53"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(42, 24, 194)
+
+[node name="EndScene" type="Node3D" unique_id=640456642]
+script = ExtResource("1_rxyuc")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=38088839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25, -128.6)
+light_color = Color(0.049844474, 0.1821579, 0.32750553, 1)
+light_energy = 6.0
+light_volumetric_fog_energy = 10.0
+omni_range = 225.0
+omni_attenuation = 0.371
+
+[node name="StarField" parent="." unique_id=1764285459 instance=ExtResource("3_dqa53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -121.69)
+
+[node name="Lake" type="CSGCombiner3D" parent="." unique_id=288265777]
+use_collision = true
+
+[node name="Beach" type="CSGTorus3D" parent="Lake" unique_id=940673012]
+transform = Transform3D(5.9088464, 0, 0.6945927, 0, 2, 0, -1.0418891, 0, 3.939231, 28, -6.16, -112.305)
+inner_radius = 26.297
+outer_radius = 33.091
+sides = 17
+ring_sides = 10
+material = ExtResource("1_xsxx7")
+
+[node name="Water" type="CSGCombiner3D" parent="." unique_id=147510491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -28)
+
+[node name="Water" type="CSGBox3D" parent="Water" unique_id=1670589866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.5, -3.5, -85)
+size = Vector3(348, 1, 235)
+material = ExtResource("2_mdg5e")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=977532674 groups=["light_zone"]]
+collision_layer = 37
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=353492590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -76)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://djepby3e00smi"]
+
+[ext_resource type="PackedScene" uid="uid://b1oe8bhnx22yg" path="res://Scenes/Objects/sign.tscn" id="1_bteiy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bteiy"]
+size = Vector3(1.2424316, 1.0424805, 0.45922852)
+
+[node name="RestStopSign" type="Node3D" unique_id=196318229]
+
+[node name="Sign" parent="." unique_id=1912934950 instance=ExtResource("1_bteiy")]
+
+[node name="Prompt Detection" type="StaticBody3D" parent="." unique_id=1683415452 groups=["Prompt_Reststop"]]
+collision_layer = 128
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Prompt Detection" unique_id=887722219]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.97875977, 0)
+shape = SubResource("BoxShape3D_bteiy")

@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://ckssmfpk6y44l"]
+
+[ext_resource type="Texture2D" uid="uid://bfy6rpt4sl61q" path="res://Assets/Visual/Texture/Test.png" id="1_gsdwb"]
+[ext_resource type="Script" uid="uid://dx31eujkecy44" path="res://Scripts/branches.gd" id="2_i74ev"]
+[ext_resource type="Material" uid="uid://jf32fqnh2qoj" path="res://Assets/Visual/Materials/Tree_Branches.tres" id="3_jotyj"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_g4v7s"]
+height = 8.838074
+radius = 2.849121
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xrsbx"]
+transparency = 1
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_texture = ExtResource("1_gsdwb")
+emission_enabled = true
+emission = Color(0.2, 0.93333334, 1, 1)
+emission_energy_multiplier = 4.0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_k2e7m"]
+colors = PackedColorArray(0.2, 0.93333334, 1, 1, 0, 0.22745098, 0.9019608, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_gsdwb"]
+gradient = SubResource("Gradient_k2e7m")
+
+[sub_resource type="Curve" id="Curve_k2e7m"]
+_data = [Vector2(0.7453704, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.017857194), -12.122453, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_rrmc8"]
+curve = SubResource("Curve_k2e7m")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_34c8u"]
+particle_flag_align_y = true
+emission_shape_scale = Vector3(2, 10, 2)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 1.0
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+gravity = Vector3(0, -0.6, 0)
+linear_accel_min = -2.2351742e-06
+linear_accel_max = 1.9999977
+radial_accel_min = -2.2351742e-06
+radial_accel_max = 0.79999775
+tangential_accel_min = -2.2351742e-06
+tangential_accel_max = 0.79999775
+scale_min = 1.5
+scale_max = 2.5
+scale_curve = SubResource("CurveTexture_rrmc8")
+color_initial_ramp = SubResource("GradientTexture1D_gsdwb")
+hue_variation_min = -1.0
+hue_variation_max = 0.99999994
+
+[sub_resource type="QuadMesh" id="QuadMesh_k2e7m"]
+size = Vector2(0.5, 0.5)
+
+[node name="LightZone" type="Node3D" unique_id=847567987]
+
+[node name="LightZoneArea3D" type="Area3D" parent="." unique_id=873593022 groups=["light_zone"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LightZoneArea3D" unique_id=660571409]
+shape = SubResource("CylinderShape3D_g4v7s")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1308931953]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.076, 24.27275, 0)
+light_color = Color(0.22484979, 0.5504673, 1, 1)
+light_volumetric_fog_energy = 16.0
+light_bake_mode = 1
+shadow_enabled = true
+spot_range = 33.459152
+spot_attenuation = 0.25
+spot_angle = 6.722242
+spot_angle_attenuation = 1.2745609
+
+[node name="TEST" type="CSGBox3D" parent="." unique_id=1096729240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.968439, 0)
+size = Vector3(7.6152344, 1.0742188, 7.073242)
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=255168911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.702334, 0)
+material_override = SubResource("StandardMaterial3D_xrsbx")
+cast_shadow = 0
+visibility_range_end = 35.0
+visibility_range_end_margin = 5.0
+visibility_range_fade_mode = 1
+amount = 3
+lifetime = 3.0
+randomness = 0.95
+process_material = SubResource("ParticleProcessMaterial_34c8u")
+draw_pass_1 = SubResource("QuadMesh_k2e7m")
+
+[node name="Branches" type="Node3D" parent="." unique_id=111477025]
+visible = false
+script = ExtResource("2_i74ev")
+
+[node name="Branches" type="CSGBox3D" parent="Branches" unique_id=407401076]
+transform = Transform3D(0.6618249, 0, -0.7496585, 0, 1, 0, 0.7496585, 0, 0.6618249, 0.6776231, 8.956057, 0.77648675)
+visibility_range_end = 30.0
+calculate_tangents = false
+size = Vector3(18.780273, 0.001, 21.742188)
+material = ExtResource("3_jotyj")
+
+[node name="Branches2" type="CSGBox3D" parent="Branches" unique_id=1341449735]
+transform = Transform3D(-1.4099191, 0, -0.015091614, 0, 1.41, 0, 0.015091614, 0, -1.4099191, -0.010702133, 10.376339, -0.003189087)
+visibility_range_end = 30.0
+calculate_tangents = false
+size = Vector3(4.0546875, 0.001, 4.1311035)
+material = ExtResource("3_jotyj")
+
+[node name="Branches3" type="CSGBox3D" parent="Branches" unique_id=449993959]
+transform = Transform3D(0.49877268, 0, -0.8667329, 0, 1, 0, 0.8667329, 0, 0.49877268, -0.010702133, 10.291813, -0.003189087)
+visibility_range_end = 30.0
+calculate_tangents = false
+size = Vector3(18.780273, 0.001, 21.742188)
+material = ExtResource("3_jotyj")
+
+[node name="Branches4" type="CSGBox3D" parent="Branches" unique_id=2008766936]
+transform = Transform3D(-0.6975129, 0, -0.7165721, 0, 1, 0, 0.7165721, 0, -0.6975129, -0.010702133, 10.558622, -0.003189087)
+visibility_range_end = 30.0
+calculate_tangents = false
+size = Vector3(18.780273, 0.001, 21.742188)
+material = ExtResource("3_jotyj")
+
+[node name="Branches5" type="CSGBox3D" parent="Branches" unique_id=2035470093]
+transform = Transform3D(1.41, 0, 0, 0, 1.41, 0, 0, 0, 1.41, -0.010702133, 11.9285965, -0.003189087)
+visibility_range_end = 30.0
+calculate_tangents = false
+size = Vector3(18.780273, 0.001, 21.742188)
+material = ExtResource("3_jotyj")
+
+[node name="Branches6" type="CSGBox3D" parent="Branches" unique_id=1306252943]
+transform = Transform3D(-0.8292188, 0, 0.55892414, 0, 1, 0, -0.55892414, 0, -0.8292188, -0.010702133, 11.115871, -0.003189087)
+visibility_range_end = 30.0
+calculate_tangents = false
+size = Vector3(18.780273, 0.001, 21.742188)
+material = ExtResource("3_jotyj")
+
+[node name="Branches7" type="CSGBox3D" parent="Branches" unique_id=343269118]
+transform = Transform3D(0.64127696, 0, 0.7673095, 0, 1, 0, -0.7673095, 0, 0.64127696, -0.010702133, 11.354006, -0.003189087)
+visibility_range_end = 30.0
+calculate_tangents = false
+size = Vector3(18.780273, 0.001, 21.742188)
+material = ExtResource("3_jotyj")
+
+[node name="Branches8" type="CSGBox3D" parent="Branches" unique_id=1688183887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010702133, 11.5408325, -0.003189087)
+visibility_range_end = 30.0
+calculate_tangents = false
+size = Vector3(18.780273, 0.001, 21.742188)
+material = ExtResource("3_jotyj")
+
+[node name="Branches9" type="CSGBox3D" parent="Branches" unique_id=1091490401]
+transform = Transform3D(-0.5267629, 0, 1.307907, 0, 1.41, 0, -1.307907, 0, -0.5267629, -0.010702133, 12.979973, -0.003189087)
+visibility_range_end = 30.0
+calculate_tangents = false
+size = Vector3(18.780273, 0.001, 21.742188)
+material = ExtResource("3_jotyj")

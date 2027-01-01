@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bsng1oedd4e8a"]
+
+[ext_resource type="PackedScene" uid="uid://dxu6a1o8p7vg2" path="res://Assets/Models/Lantern.gltf" id="1_t8pnm"]
+
+[node name="blockbench_export" unique_id=681899972 instance=ExtResource("1_t8pnm")]
+
+[node name="Lamp" parent="Lantern" parent_id_path=PackedInt32Array(954401130) index="0" unique_id=1093520437]
+cast_shadow = 0
+
+[node name="Hitch" parent="Lantern" parent_id_path=PackedInt32Array(954401130) index="1" unique_id=319692629]
+visible = false
+cast_shadow = 0
+
+[node name="Handle" parent="." index="1" unique_id=896080719]
+visible = false
+cast_shadow = 0

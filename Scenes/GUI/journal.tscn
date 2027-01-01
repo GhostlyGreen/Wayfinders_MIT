@@ -1,0 +1,250 @@
+[gd_scene format=3 uid="uid://bunfgg5afgcuc"]
+
+[ext_resource type="Script" uid="uid://dehemkjtt6l0e" path="res://Scripts/World/Journal/journal.gd" id="1_impji"]
+[ext_resource type="Texture2D" uid="uid://bxo4447hyi5mj" path="res://Assets/Sprites/Journal.png" id="1_qg4a2"]
+[ext_resource type="Texture2D" uid="uid://wc0ibisj1hof" path="res://Assets/Sprites/Wayfinderlog.png" id="2_kj86t"]
+[ext_resource type="Script" uid="uid://doe4b2rk076p" path="res://Scripts/journal_sprite.gd" id="3_haqdi"]
+[ext_resource type="FontFile" uid="uid://c0lsejqrqltw8" path="res://Assets/Visual/CamperFont.otf" id="4_haqdi"]
+[ext_resource type="FontFile" uid="uid://cfc172i0lhvn" path="res://Assets/Visual/BeauRivage-Regular.ttf" id="6_haqdi"]
+
+[sub_resource type="FontFile" id="FontFile_3lb45"]
+subpixel_positioning = 0
+msdf_pixel_range = 14
+msdf_size = 128
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/17/0/ascent = 0.0
+cache/0/17/0/descent = 0.0
+cache/0/17/0/underline_position = 0.0
+cache/0/17/0/underline_thickness = 0.0
+cache/0/17/0/scale = 1.0
+cache/0/14/0/ascent = 0.0
+cache/0/14/0/descent = 0.0
+cache/0/14/0/underline_position = 0.0
+cache/0/14/0/underline_thickness = 0.0
+cache/0/14/0/scale = 1.0
+cache/0/22/0/ascent = 0.0
+cache/0/22/0/descent = 0.0
+cache/0/22/0/underline_position = 0.0
+cache/0/22/0/underline_thickness = 0.0
+cache/0/22/0/scale = 1.0
+
+[sub_resource type="Theme" id="Theme_kj86t"]
+default_font = SubResource("FontFile_3lb45")
+
+[node name="Journal" type="Control" unique_id=1867658987]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_impji")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=813158157]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 1352.175
+grow_vertical = 2
+scale = Vector2(0.9992947, 1.001421)
+
+[node name="journalSprite" type="TextureRect" parent="CenterContainer" unique_id=613495990]
+texture_filter = 1
+custom_minimum_size = Vector2(1352.175, 754.025)
+clip_contents = true
+layout_mode = 2
+texture = ExtResource("1_qg4a2")
+script = ExtResource("3_haqdi")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CenterContainer/journalSprite" unique_id=1819256490]
+modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 768.7419
+offset_top = 26.731827
+offset_right = -119.10571
+offset_bottom = -183.06653
+grow_vertical = 2
+theme = SubResource("Theme_kj86t")
+theme_override_fonts/normal_font = ExtResource("4_haqdi")
+theme_override_font_sizes/normal_font_size = 22
+bbcode_enabled = true
+text = "[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]"
+scroll_active = false
+autowrap_mode = 2
+tab_size = 1
+
+[node name="journalSprite2" type="TextureRect" parent="CenterContainer" unique_id=2143001325]
+visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(510, 660)
+clip_contents = true
+layout_mode = 2
+texture = ExtResource("2_kj86t")
+stretch_mode = 4
+script = ExtResource("3_haqdi")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CenterContainer/journalSprite2" unique_id=404734221]
+self_modulate = Color(0.019607844, 0.09803922, 0.11764706, 1)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 13.0
+offset_top = 62.0
+offset_right = -55.0
+offset_bottom = -95.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.1001285, 1.0952396)
+theme_override_fonts/normal_font = ExtResource("6_haqdi")
+bbcode_enabled = true
+text = "[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]
+[DEBUG]"
+tab_size = 1
+
+[node name="fade" type="ColorRect" parent="." unique_id=904151459]
+visible = false
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.39215687)

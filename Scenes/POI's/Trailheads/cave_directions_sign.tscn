@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://db1xntyb67r2s"]
+
+[ext_resource type="PackedScene" uid="uid://6nhffgscwkwo" path="res://Scenes/Objects/trailhead.tscn" id="1_n8ym5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h7k4u"]
+size = Vector3(1.2424316, 0.5, 0.45922852)
+
+[node name="Cave_Directions_Sign" type="Node3D" unique_id=305625265]
+
+[node name="Trailhead" parent="." unique_id=1307920170 instance=ExtResource("1_n8ym5")]
+
+[node name="Prompt Detection" type="StaticBody3D" parent="." unique_id=399050128 groups=["Prompt_Cave_Directions_1"]]
+collision_layer = 128
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Prompt Detection" unique_id=1010452515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("BoxShape3D_h7k4u")
+
+[node name="Prompt Detection2" type="StaticBody3D" parent="." unique_id=634917327 groups=["Prompt_Cave_Directions_2"]]
+collision_layer = 128
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Prompt Detection2" unique_id=906460528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6787598, 0)
+shape = SubResource("BoxShape3D_h7k4u")

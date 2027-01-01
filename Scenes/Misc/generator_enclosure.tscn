@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cmwtltex68wih"]
+
+[ext_resource type="PackedScene" uid="uid://dkvd1dy1vomh0" path="res://Scenes/Objects/fence.tscn" id="1_iote5"]
+
+[node name="Generator Enclosure" type="Node3D" unique_id=1777990216]
+
+[node name="Fence" parent="." unique_id=1607589738 instance=ExtResource("1_iote5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.074, 0, 2)
+
+[node name="Fence2" parent="." unique_id=1390335391 instance=ExtResource("1_iote5")]
+transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.9659258, -1.8904915, 0, 2)
+
+[node name="Fence3" parent="." unique_id=1895234216 instance=ExtResource("1_iote5")]
+transform = Transform3D(0.25881907, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, 0.25881907, -3.7904916, 0, 1.4)
+
+[node name="Fence4" parent="." unique_id=1679398293 instance=ExtResource("1_iote5")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.2904916, 0, -0.5)
+
+[node name="Fence5" parent="." unique_id=1905445519 instance=ExtResource("1_iote5")]
+transform = Transform3D(-0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, -0.9396926, -4.290492, 0, -2.6000001)
+
+[node name="Fence6" parent="." unique_id=1895946488 instance=ExtResource("1_iote5")]
+transform = Transform3D(-0.99619466, 0, -0.08715573, 0, 1, 0, 0.08715573, 0, -0.99619466, -2.4352295, 0, -3.3208485)
+
+[node name="Fence7" parent="." unique_id=877806701 instance=ExtResource("1_iote5")]
+transform = Transform3D(-0.9063077, 0, 0.42261827, 0, 1, 0, -0.42261827, 0, -0.9063077, -0.44436234, 0, -3.5300221)
+
+[node name="Fence8" parent="." unique_id=2855867 instance=ExtResource("1_iote5")]
+transform = Transform3D(-0.9063077, 0, 0.42261827, 0, 1, 0, -0.42261827, 0, -0.9063077, 1.3307761, 0, -2.7157383)
+
+[node name="Fence9" parent="." unique_id=890173375 instance=ExtResource("1_iote5")]
+transform = Transform3D(-0.34202012, 0.24321035, 0.9076733, 0, 0.9659258, -0.258819, -0.93969256, -0.088521324, -0.33036602, 3.1059146, 0, -1.9014544)
+
+[node name="Fence10" parent="." unique_id=1346273915 instance=ExtResource("1_iote5")]
+transform = Transform3D(0.5566704, -0.1121757, 0.82312495, 0.50000006, 0.8365163, -0.22414389, -0.6634139, 0.5363368, 0.52175176, 4.3488083, 0, -0.14633358)

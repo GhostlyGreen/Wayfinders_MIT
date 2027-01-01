@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://bryjh5lrt2xf5"]
+
+[ext_resource type="Texture2D" uid="uid://dw20euvichg3c" path="res://Assets/Sprites/Interact.png" id="1_w0rq8"]
+[ext_resource type="FontFile" uid="uid://r2hrb51n2u4" path="res://RumRaisin-Regular.ttf" id="1_ygu40"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_b08bf"]
+
+[node name="Interact" type="Control" unique_id=1544192164]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="InteractText" type="Control" parent="." unique_id=1599253376]
+custom_minimum_size = Vector2(400, 50)
+custom_maximum_size = Vector2(-1, 50)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 840.0
+offset_top = 740.0
+offset_right = -680.0
+offset_bottom = -290.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Prompt" type="PanelContainer" parent="InteractText" unique_id=2112428659]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -55.0
+offset_right = 163.0
+offset_bottom = 1.3333435
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_b08bf")
+
+[node name="MarginContainer" type="MarginContainer" parent="InteractText/Prompt" unique_id=765234329]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="InteractText/Prompt/MarginContainer" unique_id=909597667]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="InteractText/Prompt/MarginContainer/HBoxContainer" unique_id=1470145042]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_ygu40")
+theme_override_font_sizes/font_size = 50
+text = "Press"
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="InteractText/Prompt/MarginContainer/HBoxContainer" unique_id=784162379]
+texture_filter = 1
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+texture = ExtResource("1_w0rq8")
+
+[node name="Label2" type="Label" parent="InteractText/Prompt/MarginContainer/HBoxContainer" unique_id=1633894469]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_ygu40")
+theme_override_font_sizes/font_size = 50
+text = "to "
+vertical_alignment = 1
+
+[node name="CHANGETHIS" type="Label" parent="InteractText/Prompt/MarginContainer/HBoxContainer" unique_id=122100145]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_ygu40")
+theme_override_font_sizes/font_size = 50
+text = "T E S T"
+vertical_alignment = 1

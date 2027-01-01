@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ci8fvadx8qr1l"]
+
+[ext_resource type="Texture2D" uid="uid://dvac0ii8xoxi7" path="res://Assets/Visual/Materials/Animated_Water.tres" id="1_vivda"]
+
+[resource]
+albedo_texture = ExtResource("1_vivda")
+metallic_specular = 0.55
+roughness = 0.76
+uv1_scale = Vector3(0.45, 0.45, 0.45)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0

@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://drb3icyynj7fc"]
+
+[ext_resource type="Texture2D" uid="uid://b4dpvv4o4it4k" path="res://Assets/Sprites/Sand.png" id="1_7o3kc"]
+
+[resource]
+albedo_texture = ExtResource("1_7o3kc")
+metallic_specular = 0.0
+uv1_scale = Vector3(0.45, 0.45, 0.45)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0

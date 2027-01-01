@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://dbqvy3yuon1ij"]
+
+[ext_resource type="AudioStream" uid="uid://c04opeblbfx7r" path="res://Assets/Audio/SFX/Machines/PowerOn.mp3" id="2_gts0o"]
+[ext_resource type="PackedScene" uid="uid://clrggbkjvah7a" path="res://Assets/Models/Bridge Support.gltf" id="3_m0tvy"]
+[ext_resource type="Texture2D" uid="uid://crcx5jp44cam6" path="res://Assets/Visual/Texture/Circle.png" id="4_1pdql"]
+[ext_resource type="PackedScene" uid="uid://cxpa4e82x16la" path="res://Scenes/Objects/hanging_cave_lantern.tscn" id="4_j2olh"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_vk7vu"]
+height = 8.838074
+radius = 5.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dxoup"]
+size = Vector3(1, 6.209091, 1)
+
+[sub_resource type="Gradient" id="Gradient_qmg0a"]
+colors = PackedColorArray(0.7058824, 1, 0.98039216, 1, 0.6182535, 0.99999994, 0.9769036, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_831th"]
+gradient = SubResource("Gradient_qmg0a")
+
+[sub_resource type="Curve" id="Curve_qmg0a"]
+_data = [Vector2(0.032407403, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.6832314, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_tn2x0"]
+curve = SubResource("Curve_qmg0a")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yf2hq"]
+emission_shape_scale = Vector3(1, 4, 3)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+spread = 60.0
+initial_velocity_max = 1.0
+gravity = Vector3(0, -0.1, 0)
+radial_accel_min = -2.2351742e-06
+radial_accel_max = 0.44999775
+tangential_accel_min = -2.2351742e-06
+tangential_accel_max = 0.19999775
+damping_max = 0.1
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_tn2x0")
+color_initial_ramp = SubResource("GradientTexture1D_831th")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_itkp7"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_1pdql")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_i0nt1"]
+material = SubResource("StandardMaterial3D_itkp7")
+
+[node name="BridgeLight" type="Node3D" unique_id=288438652]
+
+[node name="Model" parent="." unique_id=589885960 instance=ExtResource("3_m0tvy")]
+
+[node name="LightZoneArea3D" type="Area3D" parent="." unique_id=1526111 groups=["light_sensitive", "light_zone"]]
+visible = false
+collision_layer = 5
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LightZoneArea3D" unique_id=1148737415]
+shape = SubResource("CylinderShape3D_vk7vu")
+
+[node name="TimerUntilLightOn" type="Timer" parent="." unique_id=49170057]
+wait_time = 2.0
+one_shot = true
+
+[node name="TimerUntilLightOff" type="Timer" parent="." unique_id=1013473630]
+wait_time = 3.0
+one_shot = true
+
+[node name="DelayTimer" type="Timer" parent="." unique_id=953250486]
+one_shot = true
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=952805085]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=896046287]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0012817383, 3.108574, 1.5005903)
+shape = SubResource("BoxShape3D_dxoup")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=81772851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+stream = ExtResource("2_gts0o")
+volume_db = -14.0
+max_distance = 45.0
+bus = &"AmbientReverb"
+attenuation_filter_db = -36.0
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=733099691]
+transform = Transform3D(-8.742278e-08, 4.3711392e-08, -1, -1, 4.371139e-08, 8.742278e-08, 4.3711392e-08, 1, 4.371139e-08, 0, 4.5566473, 0)
+amount = 24
+lifetime = 5.0
+randomness = 0.4
+process_material = SubResource("ParticleProcessMaterial_yf2hq")
+draw_pass_1 = SubResource("QuadMesh_i0nt1")
+
+[node name="HangingCaveLantern" parent="." unique_id=862597374 instance=ExtResource("4_j2olh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.9, 0)
+
+[connection signal="timeout" from="TimerUntilLightOn" to="." method="_on_timer_to_light_on_timeout"]
+[connection signal="timeout" from="TimerUntilLightOff" to="." method="_on_timer_to_light_off_timeout"]
+[connection signal="timeout" from="DelayTimer" to="." method="_on_delay_timer_timeout"]

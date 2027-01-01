@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://cps7cufedu7m5"]
+
+[ext_resource type="Script" uid="uid://bf8wg78irdsla" path="res://Scripts/floodlight.gd" id="1_u8tet"]
+[ext_resource type="AudioStream" uid="uid://c04opeblbfx7r" path="res://Assets/Audio/SFX/Machines/PowerOn.mp3" id="3_m3dbw"]
+[ext_resource type="PackedScene" uid="uid://bp5n1tq05n8fi" path="res://Assets/Models/FloodLight (Flez).gltf" id="3_wtflj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(11.2491455, 3.6220703, 11.536133)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_dxoup"]
+height = 1.4040527
+radius = 1.3725586
+
+[sub_resource type="Gradient" id="Gradient_u8tet"]
+offsets = PackedFloat32Array(0.0027322404, 0.9972678)
+colors = PackedColorArray(0.56078434, 0.95686275, 1, 1, 0, 0.26666668, 0.9411765, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_66g1y"]
+gradient = SubResource("Gradient_u8tet")
+
+[sub_resource type="Curve" id="Curve_olvik"]
+_data = [Vector2(0.7453704, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.017857194), -12.122453, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_m3dbw"]
+curve = SubResource("Curve_olvik")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fdiiu"]
+particle_flag_align_y = true
+emission_shape = 1
+emission_sphere_radius = 1.0
+gravity = Vector3(0, 0, 0)
+linear_accel_min = -2.2351742e-06
+linear_accel_max = -2.2351742e-06
+scale_min = 0.099999994
+scale_max = 0.099999994
+scale_curve = SubResource("CurveTexture_m3dbw")
+color_initial_ramp = SubResource("GradientTexture1D_66g1y")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0ktdy"]
+vertex_color_use_as_albedo = true
+emission_enabled = true
+emission = Color(0.24313726, 0.6117647, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_0r4hm"]
+material = SubResource("StandardMaterial3D_0ktdy")
+height = 0.85
+
+[node name="Floodlight" type="Node3D" unique_id=321896928]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+script = ExtResource("1_u8tet")
+
+[node name="LightZone" type="Area3D" parent="." unique_id=1094123943 groups=["light_zone"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LightZone" unique_id=1307337056]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -0.16188705, 1.3110352, -7.8807125)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="AreaDetector" type="Area3D" parent="." unique_id=532669216]
+collision_layer = 0
+collision_mask = 32
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AreaDetector" unique_id=1219234012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.67614746, 0)
+shape = SubResource("CylinderShape3D_dxoup")
+
+[node name="GPUParticlesAttractorSphere3D" type="GPUParticlesAttractorSphere3D" parent="." unique_id=678482088]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.10443461, 0.26852193, 0.104232304)
+strength = 2.0
+radius = 2.0
+
+[node name="GPUParticles3D2" type="GPUParticles3D" parent="." unique_id=1823819176]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.10116066, 0.27540994, 0.10663589)
+cast_shadow = 0
+emitting = false
+amount = 32
+lifetime = 1.5
+explosiveness = 0.5
+process_material = SubResource("ParticleProcessMaterial_fdiiu")
+draw_pass_1 = SubResource("SphereMesh_0r4hm")
+
+[node name="FloodLight" parent="." unique_id=155889466 instance=ExtResource("3_wtflj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.007, 0.011503562, -0.099)
+
+[node name="EmergencyLight" type="OmniLight3D" parent="." unique_id=906729622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.103235565, 0.27415213, 0.10443525)
+light_color = Color(0.80784315, 0, 0.09803922, 1)
+light_energy = 0.5
+shadow_enabled = true
+shadow_caster_mask = 4294967294
+
+[node name="LIGHT" type="SpotLight3D" parent="." unique_id=1776287266]
+transform = Transform3D(1, 0, 0, 0, 0.8301578, 0.5575285, 0, -0.5575285, 0.8301578, 0, 0.14771646, -0.09416939)
+light_color = Color(0.8156863, 0.972549, 1, 1)
+light_energy = 1.5
+light_volumetric_fog_energy = 4.0
+light_size = 0.5
+shadow_enabled = true
+spot_range = 25.0
+spot_attenuation = 0.4
+spot_angle = 49.572777
+spot_angle_attenuation = 0.21112067
+
+[node name="ScreenLight" type="AreaLight3D" parent="." unique_id=112662370]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, 0.15447104, -0.017824903)
+light_color = Color(0, 0.80784315, 0.70980394, 1)
+light_energy = 2.0
+area_range = 0.05
+area_size = Vector2(0.41208425, 0.22048843)
+
+[node name="TEST" type="CSGBox3D" parent="." unique_id=429209071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3942218, -12.738)
+visible = false
+size = Vector3(38.6604, 1, 45.992188)
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1756643076]
+stream = ExtResource("3_m3dbw")
+volume_db = -12.0
+bus = &"AmbientReverb"
+
+[connection signal="area_entered" from="AreaDetector" to="." method="_on_area_detector_area_entered"]
+[connection signal="area_exited" from="AreaDetector" to="." method="_on_area_detector_area_exited"]

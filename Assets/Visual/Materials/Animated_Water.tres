@@ -1,0 +1,17 @@
+[gd_resource type="AnimatedTexture" format=3 uid="uid://dvac0ii8xoxi7"]
+
+[ext_resource type="Texture2D" uid="uid://cy65vual3qfno" path="res://Assets/Sprites/Water1.png" id="1_28dak"]
+[ext_resource type="Texture2D" uid="uid://bgkyx6iwvmui0" path="res://Assets/Sprites/Water2.png" id="2_celrv"]
+[ext_resource type="Texture2D" uid="uid://bv4esqsuqpiki" path="res://Assets/Sprites/Water3.png" id="3_5f1i0"]
+[ext_resource type="Texture2D" uid="uid://bxr6h4trnh2d4" path="res://Assets/Sprites/Water4.png" id="4_j8efi"]
+
+[resource]
+frames = 4
+frame_0/texture = ExtResource("1_28dak")
+frame_0/duration = 0.4
+frame_1/texture = ExtResource("2_celrv")
+frame_1/duration = 0.4
+frame_2/texture = ExtResource("3_5f1i0")
+frame_2/duration = 0.4
+frame_3/texture = ExtResource("4_j8efi")
+frame_3/duration = 0.4

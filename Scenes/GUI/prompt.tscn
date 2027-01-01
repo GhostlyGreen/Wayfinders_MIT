@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://b5wnbqx6fjr0f"]
+
+[ext_resource type="FontFile" uid="uid://r2hrb51n2u4" path="res://RumRaisin-Regular.ttf" id="1_1uh5b"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_b08bf"]
+
+[node name="Prompt" type="Control" unique_id=1544192164]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PromptText" type="Control" parent="." unique_id=762042039]
+custom_minimum_size = Vector2(400, 50)
+custom_maximum_size = Vector2(-1, 50)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 813.0
+offset_top = 544.0
+offset_right = -707.0
+offset_bottom = -486.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Text" type="PanelContainer" parent="PromptText" unique_id=1008386993]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.128
+anchor_top = -0.26000002
+anchor_right = 1.0
+anchor_bottom = 1.0400001
+offset_left = 0.19997025
+offset_right = -3.0517578e-05
+offset_bottom = 152.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_b08bf")
+
+[node name="MarginContainer" type="MarginContainer" parent="PromptText/Text" unique_id=277613069]
+custom_minimum_size = Vector2(0, 80)
+custom_maximum_size = Vector2(-1, 80)
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Text" type="Label" parent="PromptText/Text/MarginContainer" unique_id=670828970]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_1uh5b")
+theme_override_font_sizes/font_size = 50
+horizontal_alignment = 1
+vertical_alignment = 1

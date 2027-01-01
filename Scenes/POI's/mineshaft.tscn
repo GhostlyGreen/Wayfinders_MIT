@@ -1,0 +1,1198 @@
+[gd_scene format=3 uid="uid://c8hw46csb3ocq"]
+
+[ext_resource type="Script" uid="uid://b1rdalg423ox2" path="res://Scenes/POI's/mineshaft.gd" id="1_4hi4h"]
+[ext_resource type="PackedScene" uid="uid://k56r5or7sna4" path="res://Scenes/AA PuzzleParts/truck.tscn" id="1_oiwof"]
+[ext_resource type="Texture2D" uid="uid://bbg3vx8na0g3g" path="res://Assets/Sprites/RockFloor.png" id="1_twv5c"]
+[ext_resource type="Material" uid="uid://dl6i3qfk2bjyq" path="res://Assets/Visual/Materials/Rock.tres" id="2_2i1d3"]
+[ext_resource type="PackedScene" uid="uid://b1rch7k28w4tq" path="res://Scenes/AA PuzzleParts/street_light.tscn" id="3_lbv2w"]
+[ext_resource type="PackedScene" uid="uid://b171q5lndyf8b" path="res://Scenes/Forest/trunk.tscn" id="3_nhury"]
+[ext_resource type="PackedScene" uid="uid://b6lf0n8i3sbfp" path="res://Scenes/AA PuzzleParts/Campfire.tscn" id="6_twv5c"]
+[ext_resource type="PackedScene" uid="uid://c5vlhv12cyo4l" path="res://Scenes/Forest/bush.tscn" id="7_2i1d3"]
+[ext_resource type="PackedScene" uid="uid://cb67qelu8k0m" path="res://Scenes/AA PuzzleParts/firefly.tscn" id="7_mfq1r"]
+[ext_resource type="PackedScene" uid="uid://dfhtto42n54rm" path="res://Scenes/EasterEgg/asgore_truck.tscn" id="8_trffa"]
+[ext_resource type="PackedScene" uid="uid://db1xntyb67r2s" path="res://Scenes/POI's/Trailheads/cave_directions_sign.tscn" id="9_0582m"]
+[ext_resource type="AudioStream" uid="uid://c0jvlvfu5epm2" path="res://Assets/Audio/DontLook/Oh no.wav" id="9_ha8pu"]
+[ext_resource type="Script" uid="uid://bryerxk7epx7p" path="res://Scripts/easter_egg_door_trigger.gd" id="10_bowns"]
+[ext_resource type="Material" uid="uid://jf32fqnh2qoj" path="res://Assets/Visual/Materials/Tree_Branches.tres" id="10_ha8pu"]
+[ext_resource type="PackedScene" uid="uid://dydafrkm2rsso" path="res://Scenes/Forest/cavein.tscn" id="10_y4hqu"]
+[ext_resource type="PackedScene" uid="uid://cps7cufedu7m5" path="res://Scenes/AA PuzzleParts/floodlight.tscn" id="11_57h7b"]
+[ext_resource type="PackedScene" uid="uid://cthbu7ce2skfo" path="res://Scenes/AA PuzzleParts/generator.tscn" id="11_ib453"]
+[ext_resource type="PackedScene" uid="uid://dqb1elkbo8icn" path="res://Scenes/EasterEgg/marshmello_can.tscn" id="11_t8ffk"]
+[ext_resource type="PackedScene" uid="uid://bfwmcdkadod7s" path="res://Scenes/AA PuzzleParts/VineWall.tscn" id="14_3x0sg"]
+[ext_resource type="PackedScene" uid="uid://drn6cxmqml0ek" path="res://Scenes/Objects/journal.tscn" id="14_gc7cc"]
+[ext_resource type="PackedScene" uid="uid://cwjw6i52hbcxu" path="res://Scenes/Objects/corpse.tscn" id="15_4hi4h"]
+[ext_resource type="PackedScene" uid="uid://cxpa4e82x16la" path="res://Scenes/Objects/hanging_cave_lantern.tscn" id="15_p2cjr"]
+[ext_resource type="PackedScene" uid="uid://cp1nveqkchvm2" path="res://Scenes/Objects/sleeping_bag.tscn" id="16_y4hqu"]
+[ext_resource type="Script" uid="uid://cqjn4syu2qrkq" path="res://Scenes/Objects/EasterEggDoorLight.gd" id="20_x7qx3"]
+[ext_resource type="PackedScene" uid="uid://bsys66i3qe4lp" path="res://Scenes/Objects/table.tscn" id="22_l06du"]
+[ext_resource type="PackedScene" uid="uid://cdqwapp1ogj0v" path="res://Scenes/Objects/chair.tscn" id="23_klwmd"]
+[ext_resource type="PackedScene" uid="uid://dkvd1dy1vomh0" path="res://Scenes/Objects/fence.tscn" id="27_hxu2d"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trffa"]
+diffuse_mode = 3
+albedo_texture = ExtResource("1_twv5c")
+metallic_specular = 0.0
+metallic_texture_channel = 4
+uv1_scale = Vector3(0.45, 0.45, 0.45)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_bowns"]
+height = 31.567505
+radius = 21.270996
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_dxoup"]
+height = 31.567505
+radius = 21.270996
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ib453"]
+height = 31.567505
+radius = 13.074219
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(2.362793, 6.781494, 5.560791)
+
+[node name="Mineshaft" type="Node3D" unique_id=1755103504]
+script = ExtResource("1_4hi4h")
+
+[node name="Outside" type="Node3D" parent="." unique_id=2077116337]
+transform = Transform3D(0.79092646, 0, 0.6119112, 0, 1, 0, -0.6119112, 0, 0.79092646, 0, 0, 0)
+
+[node name="Trunk" parent="Outside" unique_id=1964418855 instance=ExtResource("3_nhury")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 17)
+
+[node name="Trunk2" parent="Outside" unique_id=2087948116 instance=ExtResource("3_nhury")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 16)
+
+[node name="Trunk3" parent="Outside" unique_id=1707493718 instance=ExtResource("3_nhury")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, 16)
+
+[node name="Trunk4" parent="Outside" unique_id=1809634258 instance=ExtResource("3_nhury")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 13)
+
+[node name="Trunk5" parent="Outside" unique_id=230112994 instance=ExtResource("3_nhury")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 19)
+
+[node name="Trunk6" parent="Outside" unique_id=477114965 instance=ExtResource("3_nhury")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 11)
+
+[node name="Trunk7" parent="Outside" unique_id=441021701 instance=ExtResource("3_nhury")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 7)
+
+[node name="Trunk8" parent="Outside" unique_id=1512022256 instance=ExtResource("3_nhury")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 8)
+
+[node name="Trunk9" parent="Outside" unique_id=1522849276 instance=ExtResource("3_nhury")]
+transform = Transform3D(1.0000001, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, 1.0000001, -12.051039, 0, 22.15754)
+
+[node name="Truck" parent="Outside" unique_id=1479347269 instance=ExtResource("1_oiwof")]
+transform = Transform3D(0.009267092, 0, 0.99995714, 0, 1, 0, -0.99995714, 0, 0.009267092, 0.174, 0.3, 27.695)
+light_State = 1
+engine_State = 1
+
+[node name="CaveFloor" type="CSGCombiner3D" parent="." unique_id=648458898]
+visibility_range_end = 100.0
+
+[node name="CAVE FLOOR" type="CSGBox3D" parent="CaveFloor" unique_id=196526544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.06903, -0.9262986, 20.551285)
+use_collision = true
+collision_layer = 0
+collision_mask = 0
+size = Vector3(138.54065, 2, 122.367096)
+material = SubResource("StandardMaterial3D_trffa")
+
+[node name="Actual Floor" type="CSGCylinder3D" parent="CaveFloor" unique_id=1725326463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.0132422, -2.9604783, -5.530161)
+operation = 1
+radius = 27.04834
+height = 7.9316406
+sides = 18
+material = ExtResource("2_2i1d3")
+
+[node name="FloorPart" type="CSGCylinder3D" parent="CaveFloor/Actual Floor" unique_id=1841647512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.894318, 0, 62.578102)
+radius = 23.0
+height = 7.9316406
+sides = 18
+material = ExtResource("2_2i1d3")
+
+[node name="FloorPart2" type="CSGCylinder3D" parent="CaveFloor/Actual Floor" unique_id=1430092215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.660686, 0, -9.621206)
+radius = 23.0
+height = 7.9316406
+sides = 18
+material = ExtResource("2_2i1d3")
+
+[node name="FloorPart3" type="CSGCylinder3D" parent="CaveFloor/Actual Floor" unique_id=467105726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.18393, 3.8146973e-06, 31.531448)
+radius = 23.0
+height = 7.9316406
+sides = 18
+material = ExtResource("2_2i1d3")
+
+[node name="FloorPart4" type="CSGCylinder3D" parent="CaveFloor/Actual Floor" unique_id=1162782526]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -82.20608, 3.8146973e-06, -8.118723)
+radius = 23.0
+height = 7.9316406
+sides = 18
+material = ExtResource("2_2i1d3")
+
+[node name="FloorPart5" type="CSGCylinder3D" parent="CaveFloor/Actual Floor" unique_id=1034449201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.340548, 3.8146973e-06, 28.17513)
+radius = 23.0
+height = 7.9316406
+sides = 18
+material = ExtResource("2_2i1d3")
+
+[node name="FloorPart6" type="CSGCylinder3D" parent="CaveFloor/Actual Floor" unique_id=1963700877]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.026264, 3.8146973e-06, 3.8330383)
+radius = 23.0
+height = 7.9316406
+sides = 18
+material = ExtResource("2_2i1d3")
+
+[node name="FloorPart7" type="CSGCylinder3D" parent="CaveFloor/Actual Floor" unique_id=1097260615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -81.73218, 3.8146973e-06, 62.945137)
+radius = 23.0
+height = 7.9316406
+sides = 18
+material = ExtResource("2_2i1d3")
+
+[node name="Cave" type="CSGCombiner3D" parent="." unique_id=3027526]
+gi_lightmap_texel_scale = 0.1
+visibility_range_end = 100.0
+use_collision = true
+
+[node name="Detector" type="Area3D" parent="Cave" unique_id=1084449804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.625297, 13.513088, -4.862977)
+collision_layer = 0
+collision_mask = 32768
+reverb_bus_enabled = true
+reverb_bus_amount = 1.0
+reverb_bus_uniformity = 0.7
+
+[node name="Colision" type="CollisionShape3D" parent="Cave/Detector" unique_id=1207340853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7868042, 0)
+shape = SubResource("CylinderShape3D_bowns")
+
+[node name="Colision2" type="CollisionShape3D" parent="Cave/Detector" unique_id=119751296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.930248, 0, 26.384407)
+shape = SubResource("CylinderShape3D_dxoup")
+
+[node name="Colision3" type="CollisionShape3D" parent="Cave/Detector" unique_id=1390139340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.895267, -0.7868042, -11.196998)
+shape = SubResource("CylinderShape3D_dxoup")
+
+[node name="Colision4" type="CollisionShape3D" parent="Cave/Detector" unique_id=116594035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.469837, -0.7868042, 62.174282)
+shape = SubResource("CylinderShape3D_dxoup")
+
+[node name="Colision5" type="CollisionShape3D" parent="Cave/Detector" unique_id=2041399226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.69169, -0.78679657, 9.274082)
+shape = SubResource("CylinderShape3D_ib453")
+
+[node name="Colision6" type="CollisionShape3D" parent="Cave/Detector" unique_id=1990649658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.02799, -0.7868042, 30.029087)
+shape = SubResource("CylinderShape3D_dxoup")
+
+[node name="Colision7" type="CollisionShape3D" parent="Cave/Detector" unique_id=123702210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.91091, -0.7868042, 3.0769014)
+shape = SubResource("CylinderShape3D_dxoup")
+
+[node name="Colision8" type="CollisionShape3D" parent="Cave/Detector" unique_id=626469999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64.17522, -0.7868042, 44.69755)
+shape = SubResource("CylinderShape3D_dxoup")
+
+[node name="MAIN" type="CSGCylinder3D" parent="Cave" unique_id=487446682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.625297, 7.379421, -4.862977)
+radius = 21.396973
+height = 17.732666
+sides = 20
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="MAIN2" type="CSGCylinder3D" parent="Cave" unique_id=1138176198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.421642, 8.419725, 21.7341)
+radius = 21.396973
+height = 19.234863
+sides = 20
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="MAIN3" type="CSGCylinder3D" parent="Cave" unique_id=472674694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.30762, 9.123644, -15.712518)
+radius = 21.396973
+height = 20.6427
+sides = 20
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="MAIN4" type="CSGCylinder3D" parent="Cave" unique_id=1317446968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.083035, 9.518606, 57.293877)
+radius = 21.396973
+height = 21.432617
+sides = 20
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="MAIN8" type="CSGCylinder3D" parent="Cave" unique_id=1967279648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -87.737564, 13.802298, 57.472027)
+radius = 21.396973
+height = 30.0
+sides = 20
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="MAIN5" type="CSGCylinder3D" parent="Cave" unique_id=2108362590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.97355, 11.829149, 27.959993)
+radius = 25.060547
+height = 26.05371
+sides = 20
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="MAIN6" type="CSGCylinder3D" parent="Cave" unique_id=974094064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -88.55485, 8.888479, -12.835763)
+radius = 21.396973
+height = 20.172363
+sides = 20
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="MAIN7" type="CSGCylinder3D" parent="Cave" unique_id=1461476344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.30831, 11.232473, -1.9416571)
+radius = 21.396973
+height = 24.860352
+sides = 20
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="EXIT" type="CSGCylinder3D" parent="Cave" unique_id=1214845810]
+transform = Transform3D(0.87356913, -0.48670012, 2.1274339e-08, 0, -4.371139e-08, -1, 0.48670012, 0.87356913, -3.818492e-08, -82.60656, 1.4760672, -23.921268)
+visibility_range_end = 40.0
+operation = 2
+radius = 3.6811523
+height = 21.37268
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="EXIT2" type="CSGCylinder3D" parent="Cave" unique_id=889148601]
+transform = Transform3D(0.87356913, -0.4826385, 0.06274619, 0, -0.12892166, -0.9916548, 0.48670012, 0.866279, -0.11262198, -80.50492, 3.1324701, -27.69346)
+visibility_range_end = 40.0
+operation = 2
+radius = 2.7631836
+height = 12.663727
+sides = 9
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="ENTRANCE" type="CSGCylinder3D" parent="Cave" unique_id=2016289603]
+transform = Transform3D(0.7933533, 0.6087614, -2.6609808e-08, 0, -4.371139e-08, -1, -0.6087614, 0.7933533, -3.4678575e-08, 2.5858657, 1.4760672, 2.978272)
+visibility_range_end = 40.0
+operation = 2
+radius = 2.8598633
+height = 20.7585
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel2" type="CSGCylinder3D" parent="Cave" unique_id=1715718254]
+transform = Transform3D(0.74099326, -0.6715125, -3.69977e-08, -4.304637e-08, 7.59572e-09, -1, 0.6715125, 0.74099326, -2.3277794e-08, 5.5832224, 1.4760677, -0.11203426)
+visibility_range_end = 40.0
+operation = 2
+radius = 2.0
+height = 4.9027405
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel3" type="CSGCylinder3D" parent="Cave" unique_id=338563946]
+transform = Transform3D(0.552704, 0.8333777, -1.746179e-08, -4.304637e-08, 7.595721e-09, -1, -0.8333777, 0.552704, 4.0072074e-08, -14.291619, 1.4760667, 7.2443633)
+visibility_range_end = 40.0
+operation = 2
+radius = 2.1416016
+height = 7.591614
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Cavern" type="CSGSphere3D" parent="Cave" unique_id=435971160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.04148, 2.50181, -26.162252)
+visibility_range_end = 40.0
+operation = 2
+radius = 5.2417912
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Cavern5" type="CSGSphere3D" parent="Cave" unique_id=2084774140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -98.37168, 1.0124488, 61.386024)
+visibility_range_end = 40.0
+operation = 2
+radius = 6.268938
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel" type="CSGCylinder3D" parent="Cave" unique_id=755274745]
+transform = Transform3D(0.7933533, 0.6087614, -2.6609808e-08, 0, -4.371139e-08, -1, -0.6087614, 0.7933533, -3.4678575e-08, 2.3989208, 1.4760672, 2.7346404)
+visibility_range_end = 40.0
+operation = 2
+radius = 2.5117188
+height = 21.37268
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel4" type="CSGCylinder3D" parent="Cave" unique_id=1708966860]
+transform = Transform3D(-0.6134881, 0.789704, -3.451906e-08, 0, -4.371139e-08, -1, -0.789704, -0.6134881, 2.6816418e-08, -13.160825, 1.4760675, -0.8467863)
+visibility_range_end = 40.0
+operation = 2
+radius = 3.4643555
+height = 33.01337
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel5" type="CSGCylinder3D" parent="Cave" unique_id=1657744872]
+transform = Transform3D(0.413737, -0.9103966, -2.4725e-08, -4.304637e-08, 7.595719e-09, -1, 0.9103966, 0.413737, -3.604662e-08, 5.4643292, 1.4760677, -7.4514728)
+visibility_range_end = 40.0
+operation = 2
+radius = 2.0
+height = 9.545877
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel7" type="CSGCylinder3D" parent="Cave" unique_id=680068615]
+transform = Transform3D(-0.44771153, 0.89417815, 2.6064294e-08, -4.3046363e-08, 7.595722e-09, -1, -0.89417815, -0.44771153, 3.5090416e-08, -6.044442, 1.4760667, 6.4265842)
+visibility_range_end = 40.0
+operation = 2
+radius = 2.0
+height = 15.177973
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel9" type="CSGCylinder3D" parent="Cave" unique_id=516723567]
+transform = Transform3D(-0.80873805, -0.5881692, 2.57097e-08, 3.672587e-15, -4.3711392e-08, -1, 0.5881692, -0.80873805, 3.535107e-08, -1.6855277, 1.4760656, -12.956343)
+visibility_range_end = 40.0
+operation = 2
+radius = 2.0
+height = 14.912712
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel10" type="CSGCylinder3D" parent="Cave" unique_id=1975083779]
+transform = Transform3D(0.13590407, 0.9907223, -4.3305835e-08, -3.2446577e-15, -4.371139e-08, -1, -0.9907223, 0.13590407, -5.940552e-09, -88.22945, 1.4760671, 63.567352)
+visibility_range_end = 40.0
+operation = 2
+radius = 2.5634766
+height = 10.567511
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel27" type="CSGCylinder3D" parent="Cave" unique_id=1874158721]
+transform = Transform3D(-0.94536936, 0.32600218, -1.4250005e-08, 1.4226899e-15, -4.3711385e-08, -1, -0.32600218, -0.94536936, 4.1323396e-08, -79.229454, 1.4963402, 15.351284)
+visibility_range_end = 40.0
+operation = 2
+radius = 5.3461914
+height = 14.818392
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel26" type="CSGCylinder3D" parent="Cave" unique_id=392971622]
+transform = Transform3D(-0.9692422, -0.2461094, 1.0757782e-08, -3.2446577e-15, -4.371139e-08, -1, 0.2461094, -0.9692422, 4.2366914e-08, -80.0404, 1.4963393, 25.270525)
+visibility_range_end = 40.0
+operation = 2
+radius = 5.0
+height = 11.33356
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel12" type="CSGCylinder3D" parent="Cave" unique_id=445734811]
+transform = Transform3D(-0.8481438, 0.5297666, -2.3156826e-08, -1.9448162e-15, -4.371139e-08, -1, -0.5297666, -0.8481438, 3.7073534e-08, -81.94273, 1.4760661, 59.43644)
+visibility_range_end = 40.0
+operation = 2
+radius = 2.5634766
+height = 12.141878
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel38" type="CSGCylinder3D" parent="Cave" unique_id=61758702]
+transform = Transform3D(-0.99956584, -0.029473424, 1.2883294e-09, -4.3821017e-16, -4.371139e-08, -1, 0.029473424, -0.99956584, 4.36924e-08, -72.976234, 1.4760661, 46.639397)
+visibility_range_end = 40.0
+operation = 2
+radius = 2.5634766
+height = 8.36188
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Cavern2" type="CSGSphere3D" parent="Cave" unique_id=1829315068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.886345, 2.5018091, 5.887382)
+visibility_range_end = 40.0
+operation = 2
+radius = 7.186657
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Cavern10" type="CSGSphere3D" parent="Cave" unique_id=689402446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.89378, 0.42467356, 53.658283)
+visibility_range_end = 40.0
+operation = 2
+radius = 4.0
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Cavern11" type="CSGSphere3D" parent="Cave" unique_id=51334591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72.8745, 0.43068928, 52.86845)
+visibility_range_end = 40.0
+operation = 2
+radius = 3.0
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Cavern6" type="CSGSphere3D" parent="Cave" unique_id=1421919272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -91.595055, 1.8627713, -8.9229145)
+visibility_range_end = 40.0
+operation = 2
+radius = 4.0197554
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel13" type="CSGCylinder3D" parent="Cave" unique_id=31757622]
+transform = Transform3D(-0.07428664, -0.99723697, 4.3590624e-08, 3.672587e-15, -4.3711392e-08, -1, 0.99723697, -0.07428664, 3.2471732e-09, -13.223977, 1.4760654, -18.273623)
+visibility_range_end = 40.0
+operation = 2
+radius = 2.0
+height = 15.939195
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel14" type="CSGCylinder3D" parent="Cave" unique_id=1994967884]
+transform = Transform3D(-0.64860374, -0.76112616, 3.3269888e-08, 4.157937e-15, -4.371139e-08, -1, 0.76112616, -0.64860374, 2.8351378e-08, -24.18208, 1.4760653, -21.889818)
+visibility_range_end = 40.0
+operation = 2
+radius = 2.0
+height = 11.113152
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel15" type="CSGCylinder3D" parent="Cave" unique_id=1390316167]
+transform = Transform3D(0.9931617, 0.11674759, -3.7376935e-08, -3.9767286e-08, 1.814518e-08, -1, -0.11674759, 0.9931617, 2.2663844e-08, 7.164438, 1.3837558, -11.720543)
+visibility_range_end = 40.0
+operation = 2
+radius = 2.0
+height = 7.1463165
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Cavern3" type="CSGSphere3D" parent="Cave" unique_id=1037408571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.171228, 2.3601377, -16.595766)
+visibility_range_end = 40.0
+operation = 2
+radius = 3.9598172
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Cavern7" type="CSGSphere3D" parent="Cave" unique_id=601557999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.86056, 2.5018072, -2.3593917)
+visibility_range_end = 40.0
+operation = 2
+radius = 6.059338
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Cavern9" type="CSGSphere3D" parent="Cave" unique_id=1852572676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.993103, 0.7740524, -5.7462993)
+visibility_range_end = 40.0
+operation = 2
+radius = 3.9790835
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Cavern8" type="CSGSphere3D" parent="Cave" unique_id=1132069115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.85273, 2.5018063, 25.79343)
+visibility_range_end = 40.0
+operation = 2
+radius = 4.080831
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Cavern12" type="CSGSphere3D" parent="Cave" unique_id=1103338921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.205814, 1.6372962, 28.885464)
+visibility_range_end = 40.0
+operation = 2
+radius = 2.8468144
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Cavern13" type="CSGSphere3D" parent="Cave" unique_id=2013835769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.741783, 1.6372962, 44.459095)
+visibility_range_end = 40.0
+operation = 2
+radius = 2.3452535
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Cavern14" type="CSGSphere3D" parent="Cave" unique_id=1043364524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.790394, 1.6372962, 59.052376)
+visibility_range_end = 40.0
+operation = 2
+radius = 4.7956123
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Cavern15" type="CSGSphere3D" parent="Cave" unique_id=1378001486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.75667, 1.6372962, 48.721283)
+visibility_range_end = 40.0
+operation = 2
+radius = 4.7956123
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Cavern16" type="CSGSphere3D" parent="Cave" unique_id=1064834272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.530888, 1.6372976, 18.140089)
+visibility_range_end = 40.0
+operation = 2
+radius = 3.6609128
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Firefly" parent="Cave" unique_id=1484448078 instance=ExtResource("7_mfq1r")]
+transform = Transform3D(0.8070424, 0, 0.59049344, 0, 1, 0, -0.59049344, 0, 0.8070424, 6.073314, 0, -16.727272)
+
+[node name="Marshmello_Can5" parent="Cave/Firefly" unique_id=1941315578 instance=ExtResource("11_t8ffk")]
+transform = Transform3D(0.9999998, 0, -2.9802322e-08, 0, 0.99999994, 0, -2.9802322e-08, 0, 0.9999999, 0.20021915, 0.7736094, 0.45500946)
+
+[node name="Firefly2" parent="Cave" unique_id=1793485550 instance=ExtResource("7_mfq1r")]
+transform = Transform3D(0.16319725, 0, 0.9865934, 0, 1, 0, -0.9865934, 0, 0.16319725, -45.194366, -9.536743e-07, -22.475647)
+
+[node name="Tunnel6" type="CSGCylinder3D" parent="Cave" unique_id=352523508]
+transform = Transform3D(0.7940175, 0.607895, -4.204629e-08, -2.6121326e-08, -3.5047993e-08, -1, -0.607895, 0.7940175, -1.1949697e-08, -23.213844, 1.4760687, -1.2900199)
+visibility_range_end = 40.0
+operation = 2
+radius = 3.4643555
+height = 9.096116
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel8" type="CSGCylinder3D" parent="Cave" unique_id=139412925]
+transform = Transform3D(0.2808825, 0.9597421, -4.195166e-08, 0, -4.371139e-08, -1, -0.9597421, 0.2808825, -1.2277765e-08, -28.868801, 1.4691136, 5.918695)
+visibility_range_end = 40.0
+operation = 2
+radius = 1.9970703
+height = 5.5144706
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel11" type="CSGCylinder3D" parent="Cave" unique_id=1853034466]
+transform = Transform3D(-0.9988777, 0.047365442, -2.0704058e-09, 3.3183876e-16, -4.371139e-08, -1, -0.047365442, -0.9988777, 4.3662336e-08, -23.633091, 1.4760681, 12.830289)
+visibility_range_end = 40.0
+operation = 2
+radius = 2.7573242
+height = 7.5182242
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Cave_Directions_Sign" parent="Cave" unique_id=305625265 instance=ExtResource("9_0582m")]
+transform = Transform3D(-0.58628047, 0, 0.8101081, 0, 1, 0, -0.8101081, 0, -0.58628047, -26.138866, -2.3841858e-07, 9.336115)
+
+[node name="Tunnel17" type="CSGCylinder3D" parent="Cave" unique_id=3280977]
+transform = Transform3D(0.8176434, 0.57572526, -2.5165747e-08, -2.5842946e-15, -4.371139e-08, -1, -0.57572526, 0.8176434, -3.5740328e-08, -34.538815, 1.4691131, 1.6864058)
+visibility_range_end = 35.0
+operation = 2
+radius = 3.2729492
+height = 11.5133705
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel20" type="CSGCylinder3D" parent="Cave" unique_id=897683786]
+transform = Transform3D(-0.8183674, 0.57469577, -2.5120753e-08, -5.1057575e-15, -4.371139e-08, -1, -0.57469577, -0.8183674, 3.5771976e-08, -37.965073, 1.469113, 5.690527)
+visibility_range_end = 35.0
+operation = 2
+radius = 2.553711
+height = 7.794222
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel21" type="CSGCylinder3D" parent="Cave" unique_id=1712748404]
+transform = Transform3D(0.6316749, 0.7752337, -3.3886547e-08, -5.1057575e-15, -4.371139e-08, -1, -0.7752337, 0.6316749, -2.7611389e-08, -44.520046, 1.4691132, 2.564552)
+visibility_range_end = 35.0
+operation = 2
+radius = 2.553711
+height = 11.106339
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel28" type="CSGCylinder3D" parent="Cave" unique_id=1907469672]
+transform = Transform3D(0.61213315, 0.7907549, -2.5165747e-08, 1.2857047e-08, -4.1777767e-08, -1, -0.7907549, 0.61213315, -3.5740328e-08, -45.085484, 1.4691117, -8.48441)
+visibility_range_end = 35.0
+operation = 2
+radius = 3.2729492
+height = 21.044174
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel32" type="CSGCylinder3D" parent="Cave" unique_id=409900704]
+transform = Transform3D(0.35695997, -0.93411994, 4.361489e-08, 1.2857052e-08, -4.177777e-08, -1, 0.93411994, 0.35695997, -2.9029588e-09, -63.1692, 1.4691119, 3.0744214)
+visibility_range_end = 35.0
+operation = 2
+radius = 2.7441406
+height = 15.139419
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel40" type="CSGCylinder3D" parent="Cave" unique_id=1023295339]
+transform = Transform3D(-0.73780906, -0.6750097, 1.871434e-08, 1.2857053e-08, -4.177776e-08, -1, 0.6750097, -0.73780906, 3.9502645e-08, -67.9197, 1.2735988, 13.599701)
+visibility_range_end = 35.0
+operation = 2
+radius = 1.6772461
+height = 9.026085
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel41" type="CSGCylinder3D" parent="Cave" unique_id=972318850]
+transform = Transform3D(-0.09293823, -0.9956719, 4.0402032e-08, 1.2857057e-08, -4.1777763e-08, -1, 0.9956719, -0.09293823, 1.6684162e-08, -57.956676, 1.3336422, 17.115381)
+visibility_range_end = 35.0
+operation = 2
+radius = 1.7387695
+height = 15.833702
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel31" type="CSGCylinder3D" parent="Cave" unique_id=1368833556]
+transform = Transform3D(0.7843797, 0.6202812, -1.5829157e-08, 1.2857045e-08, -4.177776e-08, -1, -0.6202812, 0.7843797, -4.0744617e-08, -83.185715, 1.4691118, 0.021580696)
+visibility_range_end = 35.0
+operation = 2
+radius = 3.2729492
+height = 27.92706
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel29" type="CSGCylinder3D" parent="Cave" unique_id=1231002252]
+transform = Transform3D(0.8599284, -0.5104151, 3.238014e-08, 1.2857051e-08, -4.177777e-08, -1, 0.5104151, 0.8599284, -2.9363456e-08, -89.147125, 2.0810876, -11.785959)
+visibility_range_end = 35.0
+operation = 2
+radius = 3.6015625
+height = 7.5986614
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel30" type="CSGCylinder3D" parent="Cave" unique_id=869706130]
+transform = Transform3D(0.93453723, -0.35586593, 2.6882669e-08, 1.2857047e-08, -4.1777763e-08, -1, 0.35586593, 0.93453723, -3.446749e-08, -49.773052, 1.4691114, -17.108242)
+visibility_range_end = 35.0
+operation = 2
+radius = 2.6484375
+height = 8.188584
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel18" type="CSGCylinder3D" parent="Cave" unique_id=1164052986]
+transform = Transform3D(-0.98184454, 0.1896877, -8.29151e-09, 5.001146e-16, -4.3711385e-08, -1, -0.1896877, -0.98184454, 4.291779e-08, -24.326107, 1.4760686, 18.603565)
+visibility_range_end = 35.0
+operation = 2
+radius = 3.4643555
+height = 6.608053
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel19" type="CSGCylinder3D" parent="Cave" unique_id=933361334]
+transform = Transform3D(-0.33239043, 0.94314194, -4.122605e-08, -2.9285974e-15, -4.371139e-08, -1, -0.94314194, -0.33239043, 1.4529251e-08, -31.220377, 1.4760689, 22.22121)
+visibility_range_end = 35.0
+operation = 2
+radius = 2.3793945
+height = 11.836679
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel35" type="CSGCylinder3D" parent="Cave" unique_id=1218197310]
+transform = Transform3D(-0.33239043, 0.94314194, -4.122605e-08, -2.9285974e-15, -4.371139e-08, -1, -0.94314194, -0.33239043, 1.4529251e-08, -52.958298, 1.8721063, 33.331665)
+visibility_range_end = 35.0
+operation = 2
+radius = 2.3793945
+height = 14.524018
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel33" type="CSGCylinder3D" parent="Cave" unique_id=2136227841]
+transform = Transform3D(-0.999743, 0.022668049, -9.908483e-10, -4.1094854e-15, -4.3711385e-08, -1, -0.022668049, -0.999743, 4.370016e-08, -41.47125, 1.3820609, 39.163216)
+visibility_range_end = 35.0
+operation = 2
+radius = 1.6713867
+height = 8.197846
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel34" type="CSGCylinder3D" parent="Cave" unique_id=1008853384]
+transform = Transform3D(-0.52637213, 0.8502543, -3.71658e-08, -4.2204793e-15, -4.3711385e-08, -1, -0.8502543, -0.52637213, 2.3008464e-08, -43.299633, 1.4760685, 42.78646)
+visibility_range_end = 35.0
+operation = 2
+radius = 1.6713867
+height = 4.669724
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel36" type="CSGCylinder3D" parent="Cave" unique_id=388051510]
+transform = Transform3D(-0.9479053, -0.31855232, 1.3924367e-08, -4.2204793e-15, -4.3711385e-08, -1, 0.31855232, -0.9479053, 4.1434262e-08, -44.117916, 1.4760686, 50.685867)
+visibility_range_end = 35.0
+operation = 2
+radius = 1.7958984
+height = 10.521629
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel44" type="CSGCylinder3D" parent="Cave" unique_id=1991158014]
+transform = Transform3D(0.9592004, -0.28272712, 1.2358393e-08, -4.2204793e-15, -4.3711385e-08, -1, 0.28272712, 0.9592004, -4.1927986e-08, -43.343727, 1.4760678, 65.28533)
+visibility_range_end = 35.0
+operation = 2
+radius = 1.8828125
+height = 6.261791
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel45" type="CSGCylinder3D" parent="Cave" unique_id=1425448030]
+transform = Transform3D(-0.33364558, -0.94269854, 2.475224e-08, -4.222196e-08, -1.13133325e-08, -1, 0.94269854, -0.33364558, -3.602794e-08, -47.88389, 1.3527635, 64.88061)
+visibility_range_end = 35.0
+operation = 2
+radius = 1.871582
+height = 8.078035
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel46" type="CSGCylinder3D" parent="Cave" unique_id=815673817]
+transform = Transform3D(0.9578403, -0.28730083, -3.7191572e-08, -4.222196e-08, -1.13133325e-08, -1, 0.28730083, 0.9578403, -2.2966773e-08, -50.92283, 1.3527635, 67.511604)
+visibility_range_end = 35.0
+operation = 2
+radius = 1.8305664
+height = 8.078035
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel47" type="CSGCylinder3D" parent="Cave" unique_id=1161426830]
+transform = Transform3D(0.27110147, 0.9625509, -2.2336089e-08, -4.2221963e-08, -1.1313332e-08, -1, -0.9625509, 0.27110147, 3.7573734e-08, -55.201004, 1.3527635, 68.44696)
+visibility_range_end = 35.0
+operation = 2
+radius = 1.6713867
+height = 8.078035
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel48" type="CSGCylinder3D" parent="Cave" unique_id=825381119]
+transform = Transform3D(-0.9597363, 0.28090292, 3.734401e-08, -4.2221963e-08, -1.1313332e-08, -1, -0.28090292, -0.9597363, 2.2718082e-08, -56.187393, 1.3527635, 63.75975)
+visibility_range_end = 35.0
+operation = 2
+radius = 1.6713867
+height = 9.656471
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel49" type="CSGCylinder3D" parent="Cave" unique_id=1059433085]
+transform = Transform3D(-0.2430796, -0.97000635, 2.1237296e-08, -4.2221963e-08, -1.1313333e-08, -1, 0.97000635, -0.2430796, -3.8205542e-08, -60.528305, 1.3527635, 59.428116)
+visibility_range_end = 35.0
+operation = 2
+radius = 1.6713867
+height = 11.007923
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel50" type="CSGCylinder3D" parent="Cave" unique_id=303455180]
+transform = Transform3D(0.7837783, -0.6210407, -2.6066633e-08, -4.2221963e-08, -1.1313333e-08, -1, 0.6210407, 0.7837783, -3.50887e-08, -62.51568, 1.3527635, 55.28901)
+visibility_range_end = 35.0
+operation = 2
+radius = 1.6713867
+height = 9.656471
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel37" type="CSGCylinder3D" parent="Cave" unique_id=1167438766]
+transform = Transform3D(-0.7737328, -0.63351214, 2.76917e-08, -4.2204793e-15, -4.3711385e-08, -1, 0.63351214, -0.7737328, 3.3820942e-08, -60.20463, 1.4760686, 48.396214)
+visibility_range_end = 35.0
+operation = 2
+radius = 4.0
+height = 11.044499
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel39" type="CSGCylinder3D" parent="Cave" unique_id=1047563545]
+transform = Transform3D(-0.7350575, -0.678005, 2.9636542e-08, -4.2204793e-15, -4.3711385e-08, -1, 0.678005, -0.7350575, 3.2130387e-08, -45.24437, 1.4760697, 21.045473)
+visibility_range_end = 35.0
+operation = 2
+radius = 2.0390625
+height = 3.632289
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="MINE" type="CSGCylinder3D" parent="Cave" unique_id=1148637849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.259895, 3.243353, 29.85339)
+visibility_range_end = 35.0
+operation = 2
+radius = 5.8901367
+height = 14.023815
+sides = 16
+material = ExtResource("2_2i1d3")
+
+[node name="MINE2" type="CSGCylinder3D" parent="Cave" unique_id=1509931744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -76.145424, 3.073721, 37.489845)
+visibility_range_end = 35.0
+operation = 2
+radius = 7.989258
+height = 13.684555
+sides = 16
+material = ExtResource("2_2i1d3")
+
+[node name="MINE3" type="CSGCylinder3D" parent="Cave" unique_id=1942184313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66.46504, 3.0930119, 38.74797)
+visibility_range_end = 35.0
+operation = 2
+radius = 7.989258
+height = 13.723137
+sides = 16
+material = ExtResource("2_2i1d3")
+
+[node name="Cavern4" type="CSGSphere3D" parent="Cave" unique_id=1738900425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.03638, 2.501813, 24.938002)
+visibility_range_end = 35.0
+operation = 2
+radius = 4.749253
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel16" type="CSGCylinder3D" parent="Cave" unique_id=1699141749]
+transform = Transform3D(-0.80873793, -0.58816916, 1.2340651e-08, 0, -4.371139e-08, -0.48, 0.58816916, -0.80873793, 1.6968507e-08, 2.117828, 1.7931284, -13.468991)
+visibility_range_end = 35.0
+operation = 2
+radius = 2.1586914
+height = 3.7844524
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel22" type="CSGCylinder3D" parent="Cave" unique_id=2144819139]
+transform = Transform3D(0.45864952, 0, -0.8886173, 0, 1, 0, 0.8886173, 0, 0.45864952, -98.45614, 9.373218, 61.451866)
+visibility_range_end = 35.0
+operation = 2
+radius = 1.6264648
+height = 5.9691925
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel23" type="CSGCylinder3D" parent="Cave" unique_id=1243950284]
+transform = Transform3D(-0.68398505, 0.72949594, -3.1887293e-08, 5.5252e-15, -4.371139e-08, -1, -0.72949594, -0.68398505, 2.9897937e-08, -21.667095, 1.4760655, -5.452317)
+visibility_range_end = 35.0
+operation = 2
+radius = 2.0
+height = 4.348507
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel24" type="CSGCylinder3D" parent="Cave" unique_id=504525709]
+transform = Transform3D(-0.45632386, -0.8898138, 3.889501e-08, 7.1053257e-15, -4.3711395e-08, -1, 0.8898138, -0.45632386, 1.9946555e-08, -33.73928, 1.476065, -15.34724)
+visibility_range_end = 35.0
+operation = 2
+radius = 2.4858398
+height = 37.10901
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Tunnel25" type="CSGCylinder3D" parent="Cave" unique_id=1568172611]
+transform = Transform3D(-0.8818542, 0.47152245, -2.0610909e-08, 7.1053257e-15, -4.3711395e-08, -1, -0.47152245, -0.8818542, 3.8547068e-08, -34.22558, 1.4760649, -20.590668)
+visibility_range_end = 40.0
+operation = 2
+radius = 2.9794922
+height = 6.464903
+smooth_faces = false
+material = ExtResource("2_2i1d3")
+
+[node name="Campfire" parent="Cave" unique_id=628242048 instance=ExtResource("6_twv5c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.18623, 0, 58.864655)
+lit = false
+
+[node name="Firefly3" parent="Cave" unique_id=325455090 instance=ExtResource("7_mfq1r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.634804, 0, 18.508234)
+
+[node name="EasterEggCampfire" parent="." unique_id=466565841 instance=ExtResource("6_twv5c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -98.62546, 0, 61.49015)
+lit = false
+plays_Music = false
+plays_Music_On_Death = false
+
+[node name="EasterEggDoorTrigger" type="Area3D" parent="EasterEggCampfire" unique_id=4350700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.954361, 0, 1.5952034)
+script = ExtResource("10_bowns")
+connected_Nodes = Array[NodePath]([NodePath("../HangingCaveLantern10")])
+
+[node name="Shape" type="CollisionShape3D" parent="EasterEggCampfire/EasterEggDoorTrigger" unique_id=616771075]
+transform = Transform3D(0.99219173, 0, -0.124721766, 0, 1, 0, 0.124721766, 0, 0.99219173, 0, 0, 0)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="HangingCaveLantern10" parent="EasterEggCampfire" unique_id=1213155780 instance=ExtResource("15_p2cjr")]
+transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 19.405817, 3.636335, -5.728392)
+script = ExtResource("20_x7qx3")
+
+[node name="Marshmello_Can" parent="." unique_id=862347703 instance=ExtResource("11_t8ffk")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -98.53651, 0.17031687, 63.981697)
+
+[node name="Marshmello_Can2" parent="." unique_id=1097806244 instance=ExtResource("11_t8ffk")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -98.9289, 0.1904211, 59.652287)
+
+[node name="Marshmello_Can3" parent="." unique_id=108968502 instance=ExtResource("11_t8ffk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100.112915, 0.05908948, 62.50599)
+
+[node name="Marshmello_Can4" parent="." unique_id=2130778866 instance=ExtResource("11_t8ffk")]
+transform = Transform3D(0.27392903, -0.18279289, -0.9442191, 0.4081198, 0.9110856, -0.057978168, 0.87086225, -0.3694726, 0.32417417, -98.32894, 0.059089303, 62.558846)
+
+[node name="Marshmello_Can5" parent="." unique_id=422486235 instance=ExtResource("11_t8ffk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -97.1207, 0.05908948, 61.141243)
+
+[node name="Marshmello_Can6" parent="." unique_id=341294942 instance=ExtResource("11_t8ffk")]
+transform = Transform3D(-3.383699e-08, 0.77410007, 0.63306326, -1, -4.371139e-08, 0, 2.7672074e-08, -0.63306326, 0.77410007, -95.47864, 0.15813917, 62.7683)
+
+[node name="Bush" parent="." unique_id=799695980 instance=ExtResource("7_2i1d3")]
+transform = Transform3D(-0.24984017, 0, -0.9682871, 0, 1, 0, 0.9682871, 0, -0.24984017, -98.60234, 10.680668, 58.54792)
+
+[node name="AsgoreTruck" parent="." unique_id=1756853742 instance=ExtResource("8_trffa")]
+transform = Transform3D(0.0850241, 0.8759991, -0.47475958, -0.5053582, 0.44856337, 0.7371593, 0.8587106, 0.17724726, 0.48083222, -100.28954, 8.273527, 60.659706)
+light_State = 1
+
+[node name="AsgoreSong" type="AudioStreamPlayer3D" parent="AsgoreTruck" unique_id=1923133676]
+stream = ExtResource("9_ha8pu")
+max_db = 2.0
+autoplay = true
+max_distance = 16.0
+bus = &"Music"
+
+[node name="Branches" type="CSGBox3D" parent="AsgoreTruck" unique_id=1051305067]
+transform = Transform3D(0.5029002, 0.4709783, -0.7247569, 0.46194768, 0.5622509, 0.68591464, 0.7305453, -0.6797464, 0.06518917, 2.0580986, 0.64715606, -1.6305357)
+visibility_range_end = 35.0
+calculate_tangents = false
+size = Vector3(4, 0.001, 4)
+material = ExtResource("10_ha8pu")
+
+[node name="Branches2" type="CSGBox3D" parent="AsgoreTruck" unique_id=568751270]
+transform = Transform3D(-0.11252046, 0.47097832, -0.8749402, 0.80255604, 0.56225103, 0.1994462, 0.58587015, -0.67974645, -0.44125038, 1.461203, -0.8654533, -1.1257741)
+visibility_range_end = 35.0
+calculate_tangents = false
+size = Vector3(4, 0.001, 4)
+material = ExtResource("10_ha8pu")
+
+[node name="Branches3" type="CSGBox3D" parent="AsgoreTruck" unique_id=2062960189]
+transform = Transform3D(0.41628087, 0.7401686, -0.5280739, 1.7881393e-07, 0.5807885, 0.81405544, 0.9092363, -0.33887577, 0.24177095, 1.7298043, -1.2172858, -1.7821409)
+visibility_range_end = 35.0
+calculate_tangents = false
+size = Vector3(4, 0.001, 4)
+material = ExtResource("10_ha8pu")
+
+[node name="Bush2" parent="." unique_id=364123610 instance=ExtResource("7_2i1d3")]
+transform = Transform3D(-0.24984017, 0, -0.9682871, 0, 1, 0, 0.9682871, 0, -0.24984017, -96.57022, 9.494385, 62.270447)
+
+[node name="Campfire" parent="." unique_id=585906528 instance=ExtResource("6_twv5c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.293493, 0, -26.225471)
+lit = false
+
+[node name="Journal" parent="Campfire" unique_id=1260968502 instance=ExtResource("14_gc7cc")]
+transform = Transform3D(-0.9014954, 0, 0.43278864, 0, 1, 0, -0.43278864, 0, -0.9014954, -2.2819233, 0, -0.5828686)
+id = "wilmers_fate"
+
+[node name="Corpse" parent="Campfire" unique_id=1501454031 instance=ExtResource("15_4hi4h")]
+transform = Transform3D(-0.49573356, 0, 0.8684747, 0, 1, 0, -0.8684747, 0, -0.49573356, -1.8902531, 0.14716315, -2.8047485)
+
+[node name="SleepingBag" parent="Campfire" unique_id=1909504727 instance=ExtResource("16_y4hqu")]
+transform = Transform3D(-0.89703774, 0, -0.44195396, 0, 1, 0, 0.44195396, 0, -0.89703774, -1.7605724, -2.3841858e-07, -2.6352577)
+
+[node name="Campfire2" parent="." unique_id=1371924021 instance=ExtResource("6_twv5c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.9862, -9.536743e-07, 6.230821)
+lit = false
+
+[node name="Ostros_Campfire" parent="." unique_id=1871328365 instance=ExtResource("6_twv5c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.769665, -9.536743e-07, -3.877962)
+
+[node name="VineWall3" parent="." unique_id=1983163143 instance=ExtResource("14_3x0sg")]
+transform = Transform3D(0.9998457, 0, -0.01756975, 0, 1, 0, 0.01756975, 0, 0.9998457, -23.555769, -9.536743e-07, 13.423167)
+sizex = 6.7
+sizey = 8.065
+
+[node name="HangingCaveLantern" parent="." unique_id=862597374 instance=ExtResource("15_p2cjr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.710266, 4.2919955, 49.57135)
+
+[node name="HangingCaveLantern8" parent="." unique_id=128079878 instance=ExtResource("15_p2cjr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.546663, 3.3154716, -5.570808)
+
+[node name="HangingCaveLantern2" parent="." unique_id=1599504396 instance=ExtResource("15_p2cjr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.007962, 4.2527227, -3.4776068)
+
+[node name="HangingCaveLantern9" parent="." unique_id=1108335862 instance=ExtResource("15_p2cjr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.201212, 4.0275054, 5.203896)
+
+[node name="HangingCaveLantern12" parent="." unique_id=348857249 instance=ExtResource("15_p2cjr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.09504, 3.5394292, 22.674797)
+
+[node name="HangingCaveLantern15" parent="." unique_id=164025707 instance=ExtResource("15_p2cjr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.645107, 3.6733751, 35.55683)
+
+[node name="HangingCaveLantern19" parent="." unique_id=1685401474 instance=ExtResource("15_p2cjr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.222183, 3.6733751, -7.7946444)
+
+[node name="HangingCaveLantern17" parent="." unique_id=2119386863 instance=ExtResource("15_p2cjr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66.69273, 9.84245, 39.323864)
+
+[node name="HangingCaveLantern18" parent="." unique_id=456306253 instance=ExtResource("15_p2cjr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78.783134, 9.813093, 42.033897)
+
+[node name="HangingCaveLantern3" parent="." unique_id=940990980 instance=ExtResource("15_p2cjr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5717267, 4.1609817, 1.6347466)
+
+[node name="HangingCaveLantern4" parent="." unique_id=1178480069 instance=ExtResource("15_p2cjr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4160353, 4.1609817, -2.3167233)
+
+[node name="HangingCaveLantern5" parent="." unique_id=1810736350 instance=ExtResource("15_p2cjr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.68785, 3.9204745, -15.462713)
+
+[node name="HangingCaveLantern6" parent="." unique_id=1767638109 instance=ExtResource("15_p2cjr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.068733, 4.58952, -3.4172297)
+
+[node name="HangingCaveLantern7" parent="." unique_id=1920446542 instance=ExtResource("15_p2cjr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.539883, 3.4050508, 5.669942)
+
+[node name="HangingCaveLantern11" parent="." unique_id=1836828191 instance=ExtResource("15_p2cjr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86.17519, 4.5658216, -14.982319)
+
+[node name="HangingCaveLantern13" parent="." unique_id=1233559359 instance=ExtResource("15_p2cjr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.13531, 10.159813, 34.00719)
+
+[node name="HangingCaveLantern14" parent="." unique_id=1147093506 instance=ExtResource("15_p2cjr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.305847, 10.159813, 27.93843)
+
+[node name="HangingCaveLantern16" parent="." unique_id=1966450816 instance=ExtResource("15_p2cjr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72.96688, 3.8926265, 48.192726)
+
+[node name="HangingCaveLantern20" parent="." unique_id=66642047 instance=ExtResource("15_p2cjr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.873276, 3.053329, 52.46487)
+
+[node name="HangingCaveLantern21" parent="." unique_id=1437098567 instance=ExtResource("15_p2cjr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -85.58967, 4.593685, -20.794764)
+
+[node name="HangingCaveLantern22" parent="." unique_id=999249853 instance=ExtResource("15_p2cjr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -81.40824, 5.032322, -24.056158)
+
+[node name="HangingCaveLantern23" parent="." unique_id=603668888 instance=ExtResource("15_p2cjr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80.47164, 5.62228, -31.110365)
+
+[node name="HangingCaveLantern24" parent="." unique_id=1442322631 instance=ExtResource("15_p2cjr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.850075, 5.62228, -29.602102)
+
+[node name="VineWall4" parent="." unique_id=1603966485 instance=ExtResource("14_3x0sg")]
+transform = Transform3D(0.44597018, 0, 0.8950479, 0, 1, 0, -0.8950479, 0, 0.44597018, -43.344036, -9.536743e-07, -20.27893)
+sizex = 6.15
+sizey = 8.265
+
+[node name="Ostro" parent="." unique_id=1462654301 instance=ExtResource("15_4hi4h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.82182, 0, 2.6530752)
+
+[node name="Table" parent="." unique_id=368406058 instance=ExtResource("22_l06du")]
+transform = Transform3D(-0.81803906, 0.57516265, 2.9802322e-08, 0, -4.371139e-08, -1, -0.5751626, -0.81803906, 2.9802322e-08, -53.794785, 0.56669104, -3.0541687)
+
+[node name="Floodlight" parent="." unique_id=321896928 instance=ExtResource("11_57h7b")]
+transform = Transform3D(-0.39887872, 0, 1.9598207, 0, 2, 0, -1.9598206, 0, -0.39887875, -52.348, 0.061544, 1.001)
+fake_light_zone_for_Ostro = true
+
+[node name="SleepingBag" parent="." unique_id=2140324012 instance=ExtResource("16_y4hqu")]
+transform = Transform3D(-0.9195611, 0, -0.39294705, 0, 1, 0, 0.39294705, 0, -0.9195611, -58.1633, 0, -7.7260966)
+
+[node name="Chair" parent="." unique_id=556218019 instance=ExtResource("23_klwmd")]
+transform = Transform3D(0.1933802, 0.9811239, 0, 0, -4.371139e-08, -1, -0.981124, 0.1933802, 0, -52.027416, 0.40908426, -2.8922396)
+
+[node name="VineWall" parent="." unique_id=950174839 instance=ExtResource("14_3x0sg")]
+transform = Transform3D(0.85215694, 0, -0.52328634, 0, 1, 0, 0.52328634, 0, 0.85215694, -81.129654, -9.536743e-07, 58.06864)
+ADJUST_IN_EDITOR = true
+sizex = 5.725
+sizey = 8.25
+
+[node name="StreetLight" parent="." unique_id=288438652 instance=ExtResource("3_lbv2w")]
+transform = Transform3D(0.95614326, 0, 0.2928996, 0, 1, 0, -0.2928996, 0, 0.95614326, -44.62143, 4.7683716e-07, 32.41226)
+delay_Until_On = 0.0
+On_For_Time = 3
+Off_For_Time = 5
+
+[node name="Cavein" parent="." unique_id=251564725 instance=ExtResource("10_y4hqu")]
+transform = Transform3D(-0.4084966, 0, 0.9127599, 0, 1, 0, -0.9127599, 0, -0.4084966, -58.08424, 0.082235456, 0.084786296)
+
+[node name="Cavein5" parent="." unique_id=1821962181 instance=ExtResource("10_y4hqu")]
+transform = Transform3D(-0.4084966, 0, 0.9127599, 0, 1, 0, -0.9127599, 0, -0.4084966, -55.014866, 0.082235456, 33.13707)
+
+[node name="Cavein2" parent="." unique_id=366482280 instance=ExtResource("10_y4hqu")]
+transform = Transform3D(-0.2808783, 0, 0.95974344, 0, 1, 0, -0.95974344, 0, -0.2808783, -66.69266, 0.08223593, 3.3374608)
+
+[node name="Cavein3" parent="." unique_id=2078372200 instance=ExtResource("10_y4hqu")]
+transform = Transform3D(-0.66763186, 0, 0.7444917, 0, 1, 0, -0.7444917, 0, -0.66763186, 6.734238, 0.0822345, -2.7110612)
+
+[node name="Cavein4" parent="." unique_id=1543626543 instance=ExtResource("10_y4hqu")]
+transform = Transform3D(-0.0972752, 0, 0.9952576, 0, 1, 0, -0.9952576, 0, -0.0972752, 10.430435, 0.0822345, -9.963498)
+
+[node name="VineWall2" parent="." unique_id=1629402557 instance=ExtResource("14_3x0sg")]
+transform = Transform3D(0.9999939, 0, -0.0034918785, 0, 1, 0, 0.0034918785, 0, 0.9999939, -41.447105, -4.7683716e-07, 36.01557)
+sizex = 6.32
+sizey = 7.845
+
+[node name="VineWall6" parent="." unique_id=1947498844 instance=ExtResource("14_3x0sg")]
+transform = Transform3D(0.7499019, 0, 0.6615492, 0, 1, 0, -0.6615492, 0, 0.7499019, -45.082615, -4.7683716e-07, 21.276735)
+sizex = 8.395
+sizey = 9.76
+
+[node name="Generator" parent="." unique_id=365445341 instance=ExtResource("11_ib453")]
+transform = Transform3D(-0.61310107, 0, 0.79000455, 0, 1, 0, -0.79000455, 0, -0.61310107, -85.704796, -2.3841858e-07, -0.88988733)
+connected_Nodes = Array[NodePath]([NodePath("../StreetLight"), NodePath("../StreetLight2"), NodePath("../StreetLight4"), NodePath("../StreetLight3"), NodePath("")])
+
+[node name="Fence" parent="Generator" unique_id=1607589738 instance=ExtResource("27_hxu2d")]
+transform = Transform3D(2.9802322e-08, 0, 1, 0, 1, 0, -1, 0, 2.9802322e-08, -1.8131866, -1.1920929e-07, -2.5166597)
+
+[node name="Fence2" parent="Generator" unique_id=371112267 instance=ExtResource("27_hxu2d")]
+transform = Transform3D(2.9802322e-08, 0, 1, 0, 1, 0, -1, 0, 2.9802322e-08, -1.8131868, -1.1920929e-07, -0.6271782)
+
+[node name="Fence3" parent="Generator" unique_id=635832778 instance=ExtResource("27_hxu2d")]
+transform = Transform3D(-1, 0, -1.3909066e-08, 0, 1, 0, 1.3909066e-08, 0, -1, -1.8131869, -1.1920929e-07, 1.3728218)
+
+[node name="Fence4" parent="Generator" unique_id=996350500 instance=ExtResource("27_hxu2d")]
+transform = Transform3D(-1, 0, -1.3909066e-08, 0, 1, 0, 1.3909066e-08, 0, -1, 0.18681312, -1.1920929e-07, 1.3728218)
+
+[node name="Fence5" parent="Generator" unique_id=615238641 instance=ExtResource("27_hxu2d")]
+transform = Transform3D(5.7620454e-08, 0, -1, 0, 1, 0, 1, 0, 5.7620454e-08, 2.186813, -1.1920929e-07, 1.3728218)
+
+[node name="Fence6" parent="Generator" unique_id=1507170380 instance=ExtResource("27_hxu2d")]
+transform = Transform3D(5.7620454e-08, 0, -1, 0, 1, 0, 1, 0, 5.7620454e-08, 2.186813, -1.1920929e-07, -0.6271782)
+
+[node name="VineWall5" parent="." unique_id=531070599 instance=ExtResource("14_3x0sg")]
+transform = Transform3D(0.81353045, 0, 0.5815224, 0, 1, 0, -0.5815224, 0, 0.81353045, -62.00889, 9.536743e-07, 45.71981)
+sizex = 7.72
+sizey = 11.445
+
+[node name="VineWall7" parent="." unique_id=1756565670 instance=ExtResource("14_3x0sg")]
+transform = Transform3D(0.28455737, 0, 0.958659, 0, 1, 0, -0.958659, 0, 0.28455737, -53.817184, 3.8146973e-06, 68.72026)
+sizex = 3.83
+sizey = 6.35
+
+[node name="VineWall8" parent="." unique_id=1610326393 instance=ExtResource("14_3x0sg")]
+transform = Transform3D(0.28455737, 0, 0.958659, 0, 1, 0, -0.958659, 0, 0.28455737, -58.88757, 3.8146973e-06, 59.94691)
+sizex = 3.83
+sizey = 6.35
+
+[node name="VineWall9" parent="." unique_id=790732468 instance=ExtResource("14_3x0sg")]
+transform = Transform3D(-0.7645718, 0, 0.6445385, 0, 1, 0, -0.6445385, 0, -0.7645718, -62.597206, 3.8146973e-06, 55.721428)
+sizex = 3.83
+sizey = 6.35
+
+[node name="StreetLight2" parent="." unique_id=531349472 instance=ExtResource("3_lbv2w")]
+transform = Transform3D(-0.35015035, 0, 0.93669355, 0, 1, 0, -0.93669355, 0, -0.35015035, -75.98284, 0, 30.774334)
+delay_Until_On = 5.0
+On_For_Time = 3
+Off_For_Time = 7
+
+[node name="StreetLight4" parent="." unique_id=1978680648 instance=ExtResource("3_lbv2w")]
+transform = Transform3D(-0.94756407, 0, 0.31956598, 0, 1, 0, -0.31956598, 0, -0.94756407, -78.87753, -4.7683716e-07, 14.628336)
+delay_Until_On = 9.0
+On_For_Time = 3
+Off_For_Time = 7
+
+[node name="StreetLight3" parent="." unique_id=1242752050 instance=ExtResource("3_lbv2w")]
+transform = Transform3D(-0.61679876, 0, 0.78712094, 0, 1, 0, -0.78712094, 0, -0.61679876, -62.42074, -9.536743e-07, 44.19048)
+delay_Until_On = 0.0
+On_For_Time = 3
+Off_For_Time = 7
+
+[node name="Firefly" parent="." unique_id=1476703218 instance=ExtResource("7_mfq1r")]
+transform = Transform3D(-0.3332317, 0, -0.942845, 0, 1, 0, 0.942845, 0, -0.3332317, -60.195095, 4.7683716e-07, 48.196953)
+
+[connection signal="area_entered" from="Cave/Detector" to="." method="_on_detector_area_entered"]
+[connection signal="area_exited" from="Cave/Detector" to="." method="_on_detector_area_exited"]
+[connection signal="body_entered" from="EasterEggCampfire/EasterEggDoorTrigger" to="EasterEggCampfire/EasterEggDoorTrigger" method="_on_body_entered"]

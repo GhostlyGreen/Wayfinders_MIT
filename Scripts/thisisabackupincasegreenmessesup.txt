@@ -1,0 +1,148 @@
+extends Node3D # Script that handles toggling lanturn and providing player protection from dark
+
+@onready var Player =  get_node("/root/Forest/Player")
+
+#@onready var lanternUI = $"../UI/lanturn_settings_GUI"
+@onready var lanternUI = get_node("/root/Forest/Player/UI/lanturn_settings_GUI")
+@onready var audio = $Clicks
+@onready var sfx = $AltSounds
+
+@onready var particles1 = $Sparks
+@onready var particles2 = $GPUParticles3D2
+
+@onready var fuel_timer: Timer = $LanturnTimer
+@onready var timer = $timeLeft
+#@onready var the_light: OmniLight3D = $PinJoint3D/RigidBody3D/Lantern/OmniLight3D$Lantern/OmniLight3D
+@onready var the_light: OmniLight3D = $Lantern/OmniLight3D
+signal toggle_lanturn(bool)
+
+var is_lanturn_on: bool = false
+
+var fuel_value_in_seconds = 1.5 #how long does 1 fuel last? IN MULTIPLE OF ! (1x, 2x, ect)
+
+@export var unlocked_fuel_amount := 12 #unlocked fuel via fireflies
+@export var current_fuel_amount := 1 #current fuel used
+const max_fuel_amount = 12.0 #Max fuel, locked at 12
+
+@export var light_Energy = 7
+
+signal next_sound
+
+var UI_Percent : float
+
+### ---------------------------------------- CRITICAL BUG ---------------------------------------- ###
+# When using drain_lantern(), desync causes jittering in the fuel amount
+# Desync is between timer (float) and current fuel amount (int)
+# We need to fix this somehow
+# - Green
+
+
+
+func drain_lantern(amount):
+	var new_amount = fuel_timer.time_left - amount
+	if new_amount > 0.0:
+		fuel_timer.start(new_amount)
+	else:
+		deactivate_lanturn()
+
+func _ready() -> void:
+	fuel_value_in_seconds = fuel_timer.wait_time  #Set timer to set fuel value (::
+	#fuel_timer.start()
+	#fuel_timer.paused = true 
+	pass
+
+func _input(_event): #Debug input for turning on lanturn
+	if(!is_lanturn_on):
+		if Input.is_action_just_pressed("Test_Activate_Lanturn"):
+			if get_fuel_amount() > 0:
+				activate_lanturn()
+			#else:
+				#play sound for lanturn failing
+		pass
+	else:
+		if Input.is_action_just_pressed("Test_Activate_Lanturn"):
+			#turning off lanturn, to conserve fuel
+			deactivate_lanturn()
+
+func _physics_process(_delta: float) -> void:
+	UI_Percent = (get_fuel_amount_forUI() / (unlocked_fuel_amount * fuel_value_in_seconds)) * 100
+	lanternUI.lantern.value = UI_Percent
+
+func get_fuel_amount_forUI() -> float: #ONLY USE FOR METER
+	var result = fuel_timer.time_left + (current_fuel_amount * fuel_value_in_seconds)
+	return result
+	
+func get_fuel_amount() -> float: #USE FOR RETURNING FUEL LEVEL
+	var result = fuel_timer.time_left + current_fuel_amount #Works for 1 second fuel
+	return result
+
+func adjust_fuel(amount):
+	var new_amount = fuel_timer.time_left + amount
+	fuel_timer.wait_time = new_amount
+
+	#var new_amount = fuel_timer.time_left - amount
+	#if new_amount > 0.0:
+		#fuel_timer.start(new_amount)
+
+func activate_lanturn(): #Turn on
+	if fuel_timer.is_stopped(): 
+		fuel_timer.start()
+		
+	if(current_fuel_amount == unlocked_fuel_amount):#When turning on lanturn after a reset then deduct the first fuel point!!
+		audio.play_for_fuel(current_fuel_amount) #Play first dial noise
+		current_fuel_amount -=1
+
+	toggle_lanturn.emit(true)
+	sfx.play_sound(sfx.start)
+	#audio.play_loop(unlocked_fuel_amount) #Moved
+	is_lanturn_on = true
+	the_light.light_energy = light_Energy
+	
+	particles1.restart()
+	particles1.emitting = true
+	particles2.emitting = true
+	fuel_timer.paused = false
+	
+	#play sound for lanturn turning on
+	
+func deactivate_lanturn(): #Turn off lanturn
+	toggle_lanturn.emit(false)
+	particles2.emitting = false
+	particles1.emitting = false
+	is_lanturn_on = false
+	the_light.light_energy = 0
+	fuel_timer.paused = true
+	sfx.play_sound(sfx.extinguish)
+	#play sound for lanturn turning off
+
+
+func _on_lanturn_timer_timeout(): #Fuel ticks down every second then restarts timer if there is more fuel
+	if (current_fuel_amount >= 1):
+		audio.play_for_fuel(current_fuel_amount) #Play dial noise when starting the next fuel
+		current_fuel_amount -= 1
+		fuel_timer.start()
+	else:
+		deactivate_lanturn() #If no fuel left then turn off lantern
+
+func Refill_Lantern(): #call from campfire
+	if is_lanturn_on:
+		deactivate_lanturn()
+	
+	if current_fuel_amount < unlocked_fuel_amount:
+		if unlocked_fuel_amount -2 == current_fuel_amount: #Ignore this, it is just to patch a bug
+			current_fuel_amount += 1
+			audio.play_for_fuel(current_fuel_amount) 
+			current_fuel_amount += 1
+			print(current_fuel_amount)
+		elif  current_fuel_amount + 1 <= unlocked_fuel_amount:
+			current_fuel_amount += 1
+			audio.play_for_fuel(current_fuel_amount) #Play first dial noise
+			print(current_fuel_amount)
+
+	fuel_timer.start()
+	fuel_timer.paused = true
+
+func Add_Firefly():
+	if unlocked_fuel_amount + 1 <= 12:
+		unlocked_fuel_amount += 1
+		current_fuel_amount += 1

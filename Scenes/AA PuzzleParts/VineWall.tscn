@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://bfwmcdkadod7s"]
+
+[ext_resource type="Script" uid="uid://bnlvt8afmvsnu" path="res://Scripts/vine_wall.gd" id="1_hdofn"]
+[ext_resource type="Script" uid="uid://us3rthdesf1u" path="res://Scripts/audio_stream_player_3d.gd" id="2_p6qge"]
+[ext_resource type="Material" uid="uid://bfredofa2k110" path="res://Assets/Visual/Materials/Vines.tres" id="3_hdofn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dxoup"]
+size = Vector3(5.725, 8.25, 1.75)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1rqj2"]
+size = Vector3(5, 5, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hdofn"]
+size = Vector3(5.725, 8.25, 1.4970703)
+
+[node name="VineWall" type="Node3D" unique_id=1629402557]
+editor_description = "IF YOU ARE NOT CURRENTLY EDITING SIZE THEN TURN OF \"Adjust in editor\""
+script = ExtResource("1_hdofn")
+if_Custom_Size = true
+sizex = 1.01
+sizey = 0.67
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=1444882786]
+
+[node name="Shape" type="CollisionShape3D" parent="Collision" unique_id=759698273]
+shape = SubResource("BoxShape3D_dxoup")
+
+[node name="Vines" type="CSGBox3D" parent="." unique_id=1103732139]
+visibility_range_end = 35.0
+smoothing_angle = 0.0
+size = Vector3(1.01, 0.67, 0.5)
+material = ExtResource("3_hdofn")
+
+[node name="DetectionTimer" type="Timer" parent="." unique_id=1538481371]
+wait_time = 0.1
+autostart = true
+
+[node name="Detector" type="Area3D" parent="." unique_id=87072075]
+collision_layer = 0
+collision_mask = 4
+
+[node name="DetectorShape" type="CollisionShape3D" parent="Detector" unique_id=649546180]
+shape = SubResource("BoxShape3D_1rqj2")
+
+[node name="SFX" type="AudioStreamPlayer3D" parent="." unique_id=622512234]
+volume_db = -5.0
+max_db = 0.0
+bus = &"AmbientReverb"
+script = ExtResource("2_p6qge")
+
+[node name="ClogDetector" type="Area3D" parent="." unique_id=1740507960]
+collision_layer = 0
+collision_mask = 4
+
+[node name="DetectorShape" type="CollisionShape3D" parent="ClogDetector" unique_id=1089929669]
+shape = SubResource("BoxShape3D_hdofn")
+
+[connection signal="timeout" from="DetectionTimer" to="." method="_on_detection_timer_timeout"]
+[connection signal="area_entered" from="Detector" to="." method="_on_area_3d_area_entered"]
+[connection signal="area_exited" from="Detector" to="." method="_on_area_3d_area_exited"]
+[connection signal="child_exiting_tree" from="Detector/DetectorShape" to="." method="_on_collision_shape_3d_child_exiting_tree"]
+[connection signal="body_entered" from="ClogDetector" to="." method="_on_clog_detector_body_entered"]
+[connection signal="body_exited" from="ClogDetector" to="." method="_on_clog_detector_body_exited"]

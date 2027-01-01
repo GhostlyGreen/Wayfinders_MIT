@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cp1nveqkchvm2"]
+
+[ext_resource type="PackedScene" uid="uid://cu4tt43y7e318" path="res://Assets/Models/SleepingBag.gltf" id="1_dett2"]
+
+[node name="SleepingBag" type="Node3D" unique_id=1909504727]
+
+[node name="Model" parent="." unique_id=2099406078 instance=ExtResource("1_dett2")]

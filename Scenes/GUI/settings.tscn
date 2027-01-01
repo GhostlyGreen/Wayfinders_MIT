@@ -1,0 +1,226 @@
+[gd_scene format=3 uid="uid://cdqiau40gq3hn"]
+
+[ext_resource type="Script" uid="uid://d2ohwvbv8wyft" path="res://Scenes/GUI/settings.gd" id="1_0jr5w"]
+
+[node name="Settings" type="Control" unique_id=1691027521]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 501.5041
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0jr5w")
+
+[node name="Background" type="ColorRect" parent="." unique_id=25847414]
+show_behind_parent = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.679
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -0.66278076
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09320182, 0.086104214, 0.13816993, 0.5)
+
+[node name="TITLE" type="RichTextLabel" parent="." unique_id=2112208769]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6809767
+anchor_right = 0.9991667
+anchor_bottom = 0.0817852
+offset_left = -3.4666748
+offset_right = -2.5067139
+offset_bottom = -0.3280182
+theme_override_font_sizes/normal_font_size = 55
+text = "Settings"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Options" type="VBoxContainer" parent="." unique_id=976455916]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.679
+anchor_top = 0.119
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -0.66278076
+offset_top = -0.5200043
+offset_right = -3.4666748
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubTITLE" type="RichTextLabel" parent="Options" unique_id=344946596]
+custom_minimum_size = Vector2(0, 50)
+custom_maximum_size = Vector2(-1, 50)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 40
+text = "Volume"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Volume" type="VBoxContainer" parent="Options" unique_id=288759478]
+layout_mode = 2
+
+[node name="Master" type="Control" parent="Options/Volume" unique_id=1907014395]
+custom_minimum_size = Vector2(0, 40)
+custom_maximum_size = Vector2(-1, 40)
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Options/Volume/Master" unique_id=1415509772]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.04
+anchor_top = -0.0059259413
+anchor_right = 0.36
+anchor_bottom = 1.0014813
+offset_top = 0.23703766
+offset_bottom = -0.2370224
+theme_override_font_sizes/normal_font_size = 20
+text = "Master"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="HSlider" type="HSlider" parent="Options/Volume/Master" unique_id=575378928]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.36
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 8.0
+offset_right = -16.0
+offset_bottom = -8.0
+max_value = 1.0
+step = 0.1
+value = 1.0
+
+[node name="Music" type="Control" parent="Options/Volume" unique_id=2029135690]
+custom_minimum_size = Vector2(0, 40)
+custom_maximum_size = Vector2(-1, 40)
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Options/Volume/Music" unique_id=1935512625]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.04
+anchor_top = -0.0059259413
+anchor_right = 0.36
+anchor_bottom = 1.0014813
+offset_top = 0.23703766
+offset_bottom = -0.2370224
+theme_override_font_sizes/normal_font_size = 20
+text = "Music"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="HSlider" type="HSlider" parent="Options/Volume/Music" unique_id=1086414878]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.36
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 8.0
+offset_right = -16.0
+offset_bottom = -8.0
+max_value = 1.0
+step = 0.1
+value = 1.0
+
+[node name="SFX" type="Control" parent="Options/Volume" unique_id=562401181]
+custom_minimum_size = Vector2(0, 40)
+custom_maximum_size = Vector2(-1, 40)
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Options/Volume/SFX" unique_id=192394166]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.04
+anchor_top = -0.0059259413
+anchor_right = 0.36
+anchor_bottom = 1.0014813
+offset_top = 0.23703766
+offset_bottom = -0.2370224
+theme_override_font_sizes/normal_font_size = 20
+text = "SFX"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="HSlider" type="HSlider" parent="Options/Volume/SFX" unique_id=102862158]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.36
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 8.0
+offset_right = -16.0
+offset_bottom = -8.0
+max_value = 1.0
+step = 0.1
+value = 1.0
+
+[node name="SubTITLE2" type="RichTextLabel" parent="Options" unique_id=2114961520]
+custom_minimum_size = Vector2(0, 50)
+custom_maximum_size = Vector2(-1, 50)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 40
+text = "Sensitivity"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Input" type="VBoxContainer" parent="Options" unique_id=362416364]
+layout_mode = 2
+
+[node name="Sensitivity" type="Control" parent="Options/Input" unique_id=2096707668]
+custom_minimum_size = Vector2(0, 40)
+custom_maximum_size = Vector2(-1, 40)
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Options/Input/Sensitivity" unique_id=1252842958]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.04
+anchor_top = -0.0059259413
+anchor_right = 0.36
+anchor_bottom = 1.0014813
+offset_top = 0.23703766
+offset_bottom = -0.2370224
+theme_override_font_sizes/normal_font_size = 20
+text = "Sensitivity"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="HSlider" type="HSlider" parent="Options/Input/Sensitivity" unique_id=1611411189]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.36
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 8.0
+offset_right = -16.0
+offset_bottom = -8.0
+value = 50.0
+
+[connection signal="value_changed" from="Options/Volume/Master/HSlider" to="." method="_on_master_volume_changed"]
+[connection signal="value_changed" from="Options/Volume/Music/HSlider" to="." method="_on_music_volume_changed"]
+[connection signal="value_changed" from="Options/Volume/SFX/HSlider" to="." method="_on_sfx_volume_changed"]
+[connection signal="value_changed" from="Options/Input/Sensitivity/HSlider" to="." method="_on_sens_value_changed"]

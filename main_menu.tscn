@@ -1,0 +1,240 @@
+[gd_scene format=3 uid="uid://8chys23nmsnn"]
+
+[ext_resource type="Texture2D" uid="uid://2k6suxx4cst6" path="res://Assets/Sprites/Grass.png" id="1_fu7sn"]
+[ext_resource type="Script" uid="uid://bitlf2rjlmpnp" path="res://control.gd" id="1_j5v2v"]
+[ext_resource type="FontFile" uid="uid://dgld7cwrutuca" path="res://Assets/CabinSketch-Regular.ttf" id="2_iotk1"]
+[ext_resource type="Texture2D" uid="uid://clxmas6jvwd0d" path="res://Assets/Sprites/Water.png" id="2_jix8l"]
+[ext_resource type="Material" uid="uid://drb3icyynj7fc" path="res://Assets/Visual/Materials/Sand.tres" id="3_glbon"]
+[ext_resource type="Script" uid="uid://ogq18lssrl8m" path="res://world_environment.gd" id="4_jix8l"]
+[ext_resource type="PackedScene" uid="uid://b6lf0n8i3sbfp" path="res://Scenes/AA PuzzleParts/Campfire.tscn" id="5_0k4wn"]
+[ext_resource type="PackedScene" uid="uid://b171q5lndyf8b" path="res://Scenes/Forest/trunk.tscn" id="6_j5v2v"]
+[ext_resource type="PackedScene" uid="uid://dapr1yoi1llmu" path="res://Scenes/Forest/felled_tree.tscn" id="7_iotk1"]
+[ext_resource type="PackedScene" uid="uid://cdqwapp1ogj0v" path="res://Scenes/Objects/chair.tscn" id="8_w44g7"]
+[ext_resource type="PackedScene" uid="uid://bsys66i3qe4lp" path="res://Scenes/Objects/table.tscn" id="9_cm266"]
+[ext_resource type="PackedScene" uid="uid://cwpp1skr8gyor" path="res://Scenes/Objects/tent.tscn" id="10_g8g3n"]
+[ext_resource type="PackedScene" uid="uid://drn6cxmqml0ek" path="res://Scenes/Objects/journal.tscn" id="11_8u0te"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nlkkf"]
+diffuse_mode = 3
+albedo_texture = ExtResource("1_fu7sn")
+metallic_specular = 0.0
+metallic_texture_channel = 4
+uv1_scale = Vector3(0.45, 0.45, 0.45)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qe12f"]
+albedo_texture = ExtResource("2_jix8l")
+
+[sub_resource type="Environment" id="Environment_glbon"]
+background_mode = 1
+glow_enabled = true
+glow_levels/2 = 1.0
+glow_levels/3 = 1.0
+glow_levels/4 = 0.5
+glow_levels/5 = 0.2
+glow_normalized = true
+glow_intensity = 0.2
+glow_bloom = 0.25
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0, 0, 0, 1)
+fog_density = 1.0
+fog_depth_begin = 20.0
+fog_depth_end = 35.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.005
+volumetric_fog_anisotropy = 0.15
+volumetric_fog_length = 25.0
+volumetric_fog_detail_spread = 6.0
+
+[node name="MainMenu" type="Node3D" unique_id=1833245309]
+
+[node name="Control" type="Control" parent="." unique_id=1162476867]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_j5v2v")
+
+[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=527532271]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer" unique_id=199637813]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Control/MarginContainer/VBoxContainer" unique_id=897493044]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5882353, 0.6509804, 0.52156866, 1)
+theme_override_fonts/font = ExtResource("2_iotk1")
+theme_override_font_sizes/font_size = 128
+text = "WAYFINDERS"
+
+[node name="Version" type="Label" parent="Control/MarginContainer/VBoxContainer" unique_id=1578175149]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5882353, 0.6509804, 0.52156866, 1)
+theme_override_fonts/font = ExtResource("2_iotk1")
+theme_override_font_sizes/font_size = 32
+text = "Game Jam Edition"
+
+[node name="Spacer" type="Label" parent="Control/MarginContainer/VBoxContainer" unique_id=1856663740]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+
+[node name="Spacer2" type="Label" parent="Control/MarginContainer/VBoxContainer" unique_id=1691304547]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+
+[node name="Start" type="Button" parent="Control/MarginContainer/VBoxContainer" unique_id=841628534]
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.5882353, 0.6509804, 0.52156866, 1)
+theme_override_colors/font_hover_color = Color(0.58431375, 0.52156866, 0.6509804, 1)
+theme_override_fonts/font = ExtResource("2_iotk1")
+theme_override_font_sizes/font_size = 64
+text = "PLAY!"
+
+[node name="Spacer3" type="Label" parent="Control/MarginContainer/VBoxContainer" unique_id=1315429581]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+
+[node name="Credits" type="Button" parent="Control/MarginContainer/VBoxContainer" unique_id=632459829]
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.5882353, 0.6509804, 0.52156866, 1)
+theme_override_colors/font_hover_color = Color(0.58431375, 0.52156866, 0.6509804, 1)
+theme_override_fonts/font = ExtResource("2_iotk1")
+theme_override_font_sizes/font_size = 64
+text = "Credits"
+
+[node name="Spacer4" type="Label" parent="Control/MarginContainer/VBoxContainer" unique_id=576954425]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+
+[node name="Exit" type="Button" parent="Control/MarginContainer/VBoxContainer" unique_id=1198124123]
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.5882353, 0.6509804, 0.52156866, 1)
+theme_override_colors/font_hover_color = Color(0.58431375, 0.52156866, 0.6509804, 1)
+theme_override_fonts/font = ExtResource("2_iotk1")
+theme_override_font_sizes/font_size = 64
+text = "Exit"
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=645110151]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="Ground" type="CSGBox3D" parent="." unique_id=1956871750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+gi_lightmap_texel_scale = 0.1
+use_collision = true
+size = Vector3(430, 1, 430)
+material = SubResource("StandardMaterial3D_nlkkf")
+
+[node name="LakeCutout" type="CSGSphere3D" parent="Ground" unique_id=1694132639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107, 1, -29)
+material_override = SubResource("StandardMaterial3D_qe12f")
+operation = 2
+radius = 35.0
+radial_segments = 24
+rings = 8
+material = ExtResource("3_glbon")
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="Ground" unique_id=24014375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+size = Vector3(400, 0, 400)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Ground" unique_id=2034271377]
+unique_name_in_owner = true
+environment = SubResource("Environment_glbon")
+script = ExtResource("4_jix8l")
+
+[node name="Campfire" parent="Ground" unique_id=628242048 instance=ExtResource("5_0k4wn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2822628, 0.50038266, -0.6550541)
+plays_Music = false
+
+[node name="Trunk" parent="." unique_id=1964418855 instance=ExtResource("6_j5v2v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7735806, 0.24790168, -12.473803)
+
+[node name="Trunk2" parent="." unique_id=1363009165 instance=ExtResource("6_j5v2v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.09678, 0.24790168, -12.473803)
+
+[node name="Trunk3" parent="." unique_id=1020081745 instance=ExtResource("6_j5v2v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.252289, 0.24789977, -10.070093)
+
+[node name="Trunk4" parent="." unique_id=2006598422 instance=ExtResource("6_j5v2v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.593395, 0.24790168, 5.537346)
+
+[node name="Trunk5" parent="." unique_id=1755469845 instance=ExtResource("6_j5v2v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.365654, 0.24790168, -7.222624)
+
+[node name="Trunk6" parent="." unique_id=1700396822 instance=ExtResource("6_j5v2v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.077316, 0.24790168, 17.203142)
+
+[node name="Trunk7" parent="." unique_id=280659824 instance=ExtResource("6_j5v2v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.930195, 0.24790168, 21.523874)
+
+[node name="Fallen Tree" parent="." unique_id=712665824 instance=ExtResource("7_iotk1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4688077, 0.9390316, -5.5385046)
+
+[node name="Chair" parent="." unique_id=556218019 instance=ExtResource("8_w44g7")]
+transform = Transform3D(0.71964115, 0, -0.69434613, 0, 1, 0, 0.69434613, 0, 0.71964115, -0.29739785, 0.01802652, 3.029671)
+
+[node name="Chair2" parent="." unique_id=1791668972 instance=ExtResource("8_w44g7")]
+transform = Transform3D(-0.69093484, 0, 0.7229171, 0, 1, 0, -0.7229171, 0, -0.69093484, -1.8017495, 0.018026043, 1.412444)
+
+[node name="Table" parent="." unique_id=368406058 instance=ExtResource("9_cm266")]
+transform = Transform3D(0.69388735, 0, -0.7200836, 0, 1, 0, 0.7200836, 0, 0.69388735, -0.9516046, 0, 2.3664517)
+
+[node name="Tent" parent="." unique_id=1242495189 instance=ExtResource("10_g8g3n")]
+transform = Transform3D(0.67517996, 0, 0.73765314, 0, 1, 0, -0.73765314, 0, 0.67517996, -4.045313, -0.15289187, 4.9187593)
+
+[node name="Journal" parent="." unique_id=1260968502 instance=ExtResource("11_8u0te")]
+transform = Transform3D(0.7592313, 0, 0.65082085, 0, 1, 0, -0.65082085, 0, 0.7592313, -1.1135854, 0.99775267, 2.2726042)
+
+[node name="Journal2" parent="." unique_id=1777757346 instance=ExtResource("11_8u0te")]
+transform = Transform3D(0.9999832, -0.005799204, -4.3710656e-08, -4.371139e-08, 1.9106855e-15, -1, 0.005799204, 0.9999832, -2.534879e-10, 0.06930685, 0.75367785, -4.3948703)
+is_notepad = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1710058075]
+transform = Transform3D(0.7217603, 0.34607157, 0.5994136, 0, 0.8660254, -0.50000006, -0.69214314, 0.36088014, 0.62506276, 2.8836927, 0.57234406, 4.2701106)
+fov = 90.0
+
+[node name="AudioListener3D" type="AudioListener3D" parent="Camera3D" unique_id=442745968]
+transform = Transform3D(1.0000001, -1.4901161e-08, -5.9604645e-08, 0, 1, -1.4901161e-08, 0, 0, 1, 0.7568134, -1.864048, -3.2286255)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=291683266]
+transform = Transform3D(0.55806583, -0.36340398, 0.74598956, 0.22381033, 0.9316045, 0.28639528, -0.7990444, 0.0071327277, 0.60123014, 7.11079, 3.202186, 8.245207)
+light_color = Color(0.2036809, 0.20368093, 0.2036809, 1)
+light_volumetric_fog_energy = 0.25
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1780442604]
+volume_db = -12.0
+
+[connection signal="mouse_entered" from="Control/MarginContainer/VBoxContainer/Start" to="Control" method="_StartButton_on_button_mouse_entered"]
+[connection signal="pressed" from="Control/MarginContainer/VBoxContainer/Start" to="Control" method="_on_start_button_pressed"]
+[connection signal="mouse_entered" from="Control/MarginContainer/VBoxContainer/Credits" to="Control" method="_on_creditsButton_mouse_entered"]
+[connection signal="pressed" from="Control/MarginContainer/VBoxContainer/Credits" to="Control" method="_on_credits_button_pressed"]
+[connection signal="mouse_entered" from="Control/MarginContainer/VBoxContainer/Exit" to="Control" method="_on_exitButton_mouse_entered"]
+[connection signal="pressed" from="Control/MarginContainer/VBoxContainer/Exit" to="Control" method="_on_exit_button_pressed"]

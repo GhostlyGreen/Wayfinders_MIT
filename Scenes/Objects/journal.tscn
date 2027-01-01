@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://drn6cxmqml0ek"]
+
+[ext_resource type="Script" uid="uid://dirqsgpy31t8q" path="res://Scripts/journal.gd" id="1_wlylb"]
+[ext_resource type="PackedScene" uid="uid://3d8ti3yon611" path="res://Assets/Models/Journal.gltf" id="1_yi77b"]
+[ext_resource type="Script" uid="uid://do1e3j3hmke0o" path="res://Scripts/collider.gd" id="2_2kutu"]
+[ext_resource type="PackedScene" uid="uid://cmbx6grxfdck8" path="res://Assets/Models/Notepad.gltf" id="3_olcj5"]
+[ext_resource type="PackedScene" uid="uid://bunfgg5afgcuc" path="res://Scenes/GUI/journal.tscn" id="4_olcj5"]
+[ext_resource type="Script" uid="uid://ca1o56klvg0i7" path="res://Scripts/book.gd" id="6_42ano"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yi77b"]
+size = Vector3(1, 0.50024414, 1)
+
+[node name="Journal" type="Node3D" unique_id=1260968502]
+script = ExtResource("1_wlylb")
+
+[node name="Collider" type="StaticBody3D" parent="." unique_id=1519083886 groups=["Interact_Journal"]]
+collision_layer = 65
+collision_mask = 65
+script = ExtResource("2_2kutu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collider" unique_id=793942659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24987793, 0)
+shape = SubResource("BoxShape3D_yi77b")
+
+[node name="JournalModel" parent="." unique_id=1031101004 instance=ExtResource("1_yi77b")]
+
+[node name="Notepad" parent="." unique_id=707257626 instance=ExtResource("3_olcj5")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.5017778, 0, 0.24056405)
+visible = false
+
+[node name="Journal" parent="." unique_id=1867658987 instance=ExtResource("4_olcj5")]
+mouse_filter = 1
+
+[node name="Book" type="AudioStreamPlayer3D" parent="." unique_id=2014498464]
+volume_db = 12.0
+max_db = 0.0
+bus = &"SFX"
+script = ExtResource("6_42ano")

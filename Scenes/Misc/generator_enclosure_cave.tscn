@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cakw3mh3a6xnf"]
+
+[ext_resource type="PackedScene" uid="uid://dkvd1dy1vomh0" path="res://Scenes/Objects/fence.tscn" id="1_j3sdg"]
+
+[node name="GeneratorEnclosureCave" type="Node3D" unique_id=1266958869]
+
+[node name="Fence" parent="." unique_id=1607589738 instance=ExtResource("1_j3sdg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+
+[node name="Fence2" parent="." unique_id=557706292 instance=ExtResource("1_j3sdg")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -5)

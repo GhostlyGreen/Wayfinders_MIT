@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://d0tov84qbmr3v"]
+
+[ext_resource type="Script" uid="uid://dkffkyivjq0y" path="res://credits.gd" id="1_obosj"]
+[ext_resource type="Texture2D" uid="uid://bybfk6no7x285" path="res://Assets/Sprites/WayfinderCredits.png" id="1_ynf4x"]
+[ext_resource type="FontFile" uid="uid://dh08b12p3eleb" path="res://Assets/VT323-Regular.ttf" id="3_k2yj5"]
+[ext_resource type="AudioStream" uid="uid://dshkjyreebkt5" path="res://Assets/Audio/SFX/KeyPress.wav" id="4_k2yj5"]
+
+[node name="Control" type="Control" unique_id=161001285]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_obosj")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=26713392]
+texture_filter = 1
+custom_minimum_size = Vector2(1080, 720)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ynf4x")
+
+[node name="MarginContainer" type="MarginContainer" parent="TextureRect" unique_id=662682775]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 140
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TextureRect/MarginContainer" unique_id=1678303938]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="TextureRect/MarginContainer/HBoxContainer" unique_id=424443831]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.019607844, 0.09803922, 0.11764706, 1)
+theme_override_fonts/normal_font = ExtResource("3_k2yj5")
+theme_override_font_sizes/normal_font_size = 40
+text = "Last login: Mon Aug 31 6:16:32 on console
+
+Wayfinders@DCF ~ % Team
+WarrenPeace 
+Loaka 
+GhostlyGreen
+Flez
+
+Wayfinders@DCF ~ % Programming
+WarrenPeace
+GhostlyGreen
+
+Wayfinders@DCF ~ % Art
+WarrenPeace
+Flez
+
+Wayfinders@DCF ~ % Music
+Loaka
+GhostlyGreen
+
+
+"
+scroll_active = false
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="TextureRect/MarginContainer/HBoxContainer" unique_id=395702522]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.019607844, 0.09803922, 0.11764706, 1)
+theme_override_fonts/normal_font = ExtResource("3_k2yj5")
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "Wayfinders@DCF ~ % Story
+GhostlyGreen
+WarrenPeace
+
+Wayfinders@DCF ~ % Playtesters
+Deltinum
+
+Wayfinders@DCF ~ % Farewell
+Thank you for playing!
+
+Wayfinders@DCF ~ % Inspired by
+Outer Wilds
+Silent Hill 2
+A Short Hike
+Fallout New Vegas
+Subnuatica
+
+Wayfinders@DCF ~ % cd
+Wayfinders@DCF ~ % ||"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1423274524]
+stream = ExtResource("4_k2yj5")
+volume_db = -18.0
+bus = &"SFX"

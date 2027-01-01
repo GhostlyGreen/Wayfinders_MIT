@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dqb1elkbo8icn"]
+
+[ext_resource type="PackedScene" uid="uid://byhhaxol6qtsy" path="res://Assets/Models/Marshmello Can.gltf" id="1_kx65u"]
+
+[node name="Marshmello_Can" type="Node3D" unique_id=1941315578]
+
+[node name="blockbench_export" parent="." unique_id=1656021481 instance=ExtResource("1_kx65u")]

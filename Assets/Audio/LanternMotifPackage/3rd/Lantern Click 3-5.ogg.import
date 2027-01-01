@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://oj3gb6aimy0j"
+path="res://.godot/imported/Lantern Click 3-5.ogg-45ecbc44eb2eb6ded406bd110a7af3ad.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/LanternMotifPackage/3rd/Lantern Click 3-5.ogg"
+dest_files=["res://.godot/imported/Lantern Click 3-5.ogg-45ecbc44eb2eb6ded406bd110a7af3ad.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

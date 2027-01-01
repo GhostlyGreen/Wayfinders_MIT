@@ -1,0 +1,11 @@
+[gd_resource type="AnimatedTexture" format=3 uid="uid://bjlckgcrqhxi4"]
+
+[ext_resource type="Texture2D" uid="uid://b111pkii42g0g" path="res://Assets/Sprites/Interact_RMB1.png" id="1_2ey2i"]
+[ext_resource type="Texture2D" uid="uid://dui53qda4n1lq" path="res://Assets/Sprites/Interact_RMB2.png" id="2_p3wk4"]
+
+[resource]
+frames = 2
+frame_0/texture = ExtResource("1_2ey2i")
+frame_0/duration = 0.25
+frame_1/texture = ExtResource("2_p3wk4")
+frame_1/duration = 0.25

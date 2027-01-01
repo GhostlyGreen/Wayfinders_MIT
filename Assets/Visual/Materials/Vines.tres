@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bfredofa2k110"]
+
+[ext_resource type="Texture2D" uid="uid://bl8chq1bil7hf" path="res://Assets/Sprites/MovingVines/Moving_Vines.tres" id="1_2cv4b"]
+
+[resource]
+transparency = 1
+disable_ambient_light = true
+albedo_texture = ExtResource("1_2cv4b")
+metallic_specular = 0.0
+uv1_scale = Vector3(0.45, 0.45, 0.45)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0

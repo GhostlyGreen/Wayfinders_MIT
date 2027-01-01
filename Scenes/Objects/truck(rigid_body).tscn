@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dbve0nirnolbe"]
+
+[ext_resource type="PackedScene" uid="uid://b0kfxov5apaki" path="res://Assets/Models/Truck.gltf" id="1_gmo4p"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m0iq1"]
+size = Vector3(4.9, 2.3, 1.9)
+
+[node name="Truck(RigidBody)" type="RigidBody3D" unique_id=1700512432]
+
+[node name="Model" parent="." unique_id=1639953211 instance=ExtResource("1_gmo4p")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=164392930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25000012, 1.0500001, 0)
+shape = SubResource("BoxShape3D_m0iq1")

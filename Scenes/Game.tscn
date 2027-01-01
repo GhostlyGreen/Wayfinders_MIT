@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://caf341uam855j"]
+
+[ext_resource type="PackedScene" uid="uid://dj4bt0e26xg5h" path="res://Scenes/Player/player.tscn" id="1_iukft"]
+
+[sub_resource type="Sky" id="Sky_yf5fn"]
+
+[sub_resource type="Environment" id="Environment_g4v7s"]
+background_mode = 2
+sky = SubResource("Sky_yf5fn")
+glow_enabled = true
+fog_enabled = true
+fog_light_color = Color(0, 0, 0, 1)
+
+[node name="scene" type="Node3D" unique_id=389991429]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=675199750]
+environment = SubResource("Environment_g4v7s")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1644392554]
+transform = Transform3D(0.52144194, 0.6303152, -0.5751532, 0.24840878, 0.5327143, 0.809017, 0.81632805, -0.56472844, 0.12120374, 0, 0, 0)
+
+[node name="Ground" type="CSGBox3D" parent="." unique_id=1095973495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48139268, 0)
+use_collision = true
+size = Vector3(10, 1, 10)
+
+[node name="Tent" type="CSGCombiner3D" parent="." unique_id=228508893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -0.4, -2)
+use_collision = true
+
+[node name="Tent" type="CSGCylinder3D" parent="Tent" unique_id=1410747726]
+transform = Transform3D(-1.3113416e-07, 3, 8.940695e-08, -3, -1.3113416e-07, -9.237172e-15, -5.32907e-15, -8.940695e-08, 3, 5, 0.5, 2)
+height = 1.0
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Tent/Tent" unique_id=1973163930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5942253, -1.773698e-08, 0)
+operation = 2
+size = Vector3(1, 3, 1)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Tent/Tent" unique_id=796246068]
+transform = Transform3D(-1, -8.742277e-08, 0, 8.742277e-08, -1, 0, 0, 0, 1, -0.029524803, -0.0050000018, 0)
+operation = 2
+radius = 0.339
+height = 2.5
+
+[node name="Player" parent="." unique_id=931815953 instance=ExtResource("1_iukft")]

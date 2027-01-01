@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://yok8rrh1xsab"]
+
+[ext_resource type="PackedScene" uid="uid://bp5n1tq05n8fi" path="res://Assets/Models/FloodLight (Flez).gltf" id="1_fteno"]
+
+[node name="blockbench_export" unique_id=155889466 instance=ExtResource("1_fteno")]

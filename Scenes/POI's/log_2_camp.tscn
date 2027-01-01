@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://olndgr22rd8x"]
+
+[ext_resource type="PackedScene" uid="uid://b6lf0n8i3sbfp" path="res://Scenes/AA PuzzleParts/Campfire.tscn" id="1_7jyyb"]
+[ext_resource type="PackedScene" uid="uid://cdqwapp1ogj0v" path="res://Scenes/Objects/chair.tscn" id="2_rls57"]
+[ext_resource type="PackedScene" uid="uid://bsys66i3qe4lp" path="res://Scenes/Objects/table.tscn" id="2_tr72b"]
+[ext_resource type="PackedScene" uid="uid://cwpp1skr8gyor" path="res://Scenes/Objects/tent.tscn" id="3_tr72b"]
+
+[node name="Log2Camp" type="Node3D" unique_id=387879973]
+
+[node name="Campfire" parent="." unique_id=628242048 instance=ExtResource("1_7jyyb")]
+lit = false
+
+[node name="Chair" parent="Campfire" unique_id=556218019 instance=ExtResource("2_rls57")]
+transform = Transform3D(-0.25881907, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.25881907, -3.1000001, 0, -2.3)
+
+[node name="Table" parent="." unique_id=368406058 instance=ExtResource("2_tr72b")]
+transform = Transform3D(0.98480785, 0, 0.17364821, 0, 1, 0, -0.17364821, 0, 0.98480785, -3.1, 0, -3.3)
+
+[node name="Tent" parent="." unique_id=1242495189 instance=ExtResource("3_tr72b")]
+transform = Transform3D(-0.25881904, 0, -0.96592593, 0, 1, 0, 0.96592593, 0, -0.25881904, -4, 0, 3)

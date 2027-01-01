@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://tv7hncyip4qd"]
+
+[ext_resource type="PackedScene" uid="uid://b6lf0n8i3sbfp" path="res://Scenes/AA PuzzleParts/Campfire.tscn" id="1_ajfku"]
+[ext_resource type="PackedScene" uid="uid://cdqwapp1ogj0v" path="res://Scenes/Objects/chair.tscn" id="2_0gikm"]
+[ext_resource type="PackedScene" uid="uid://cp1nveqkchvm2" path="res://Scenes/Objects/sleeping_bag.tscn" id="3_o2c6u"]
+[ext_resource type="PackedScene" uid="uid://cwpp1skr8gyor" path="res://Scenes/Objects/tent.tscn" id="4_x2a7m"]
+[ext_resource type="PackedScene" uid="uid://drn6cxmqml0ek" path="res://Scenes/Objects/journal.tscn" id="5_o2c6u"]
+[ext_resource type="PackedScene" uid="uid://dapr1yoi1llmu" path="res://Scenes/Forest/felled_tree.tscn" id="6_x2a7m"]
+[ext_resource type="PackedScene" uid="uid://b171q5lndyf8b" path="res://Scenes/Forest/trunk.tscn" id="7_noimg"]
+[ext_resource type="PackedScene" uid="uid://k56r5or7sna4" path="res://Scenes/AA PuzzleParts/truck.tscn" id="8_jpy8j"]
+[ext_resource type="PackedScene" uid="uid://bsys66i3qe4lp" path="res://Scenes/Objects/table.tscn" id="9_3b7b1"]
+
+[node name="WayfindersCamp" type="Node3D" unique_id=1574213416]
+
+[node name="Campfire" parent="." unique_id=628242048 instance=ExtResource("1_ajfku")]
+lit = false
+
+[node name="Chair" parent="." unique_id=556218019 instance=ExtResource("2_0gikm")]
+transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, -2, 0, 2)
+
+[node name="Chair2" parent="." unique_id=858469424 instance=ExtResource("2_0gikm")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -3, 0, 0)
+
+[node name="Chair3" parent="." unique_id=729823845 instance=ExtResource("2_0gikm")]
+transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, -1, 0, -2)
+
+[node name="SleepingBag" parent="." unique_id=1909504727 instance=ExtResource("3_o2c6u")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2, 0, 6)
+
+[node name="SleepingBag2" parent="." unique_id=1344768516 instance=ExtResource("3_o2c6u")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 6)
+
+[node name="SleepingBag3" parent="." unique_id=1734529625 instance=ExtResource("3_o2c6u")]
+transform = Transform3D(0.5, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.5, 4.2, 0, -4.8)
+
+[node name="Tent" parent="." unique_id=1242495189 instance=ExtResource("4_x2a7m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -5)
+
+[node name="Tent2" parent="." unique_id=2062167337 instance=ExtResource("4_x2a7m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 0)
+
+[node name="Tent3" parent="." unique_id=726745487 instance=ExtResource("4_x2a7m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 5)
+
+[node name="Fallen Tree" parent="." unique_id=712665824 instance=ExtResource("6_x2a7m")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, 0.7, 0)
+
+[node name="Fallen Tree2" parent="." unique_id=616687959 instance=ExtResource("6_x2a7m")]
+transform = Transform3D(-0.9396925, 0, 0.34202, 0, 1, 0, -0.34202, 0, -0.9396925, -1.1, 0.5, 13)
+
+[node name="Trunk" parent="." unique_id=1964418855 instance=ExtResource("7_noimg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -8)
+
+[node name="Trunk2" parent="." unique_id=951068985 instance=ExtResource("7_noimg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 7)
+
+[node name="Journal2" parent="." unique_id=791501007 instance=ExtResource("5_o2c6u")]
+transform = Transform3D(-0.50000006, 0, 0.8660253, 0, 0.9999999, 0, -0.8660254, 0, -0.5, 2.1636238, 0.8711664, -1.4981306)
+id = "wayfinder3"
+is_notepad = true
+author = 3
+
+[node name="Truck" parent="." unique_id=1479347269 instance=ExtResource("8_jpy8j")]
+transform = Transform3D(-0.7071068, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.7071068, -0.39999998, 0, -7.4)
+
+[node name="Chair" parent="Truck" unique_id=308895794 instance=ExtResource("2_0gikm")]
+transform = Transform3D(-0.7071068, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.7071068, -6.363961, 0, -0.9899497)
+
+[node name="Table" parent="." unique_id=368406058 instance=ExtResource("9_3b7b1")]
+transform = Transform3D(-0.25881904, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25881904, 2, 0, -2)

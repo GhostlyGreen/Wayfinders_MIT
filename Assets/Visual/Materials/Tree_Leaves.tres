@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b0y5re5hb2qms"]
+
+[ext_resource type="Texture2D" uid="uid://d2r4608p5oexx" path="res://Assets/Sprites/LeafCover.png" id="1_ci3vr"]
+
+[resource]
+transparency = 1
+albedo_texture = ExtResource("1_ci3vr")
+metallic_specular = 0.0
+uv1_scale = Vector3(0.45, 0.45, 0.45)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+grow = true
+grow_amount = -0.24
+stencil_flags = 2
+stencil_color = Color(0.49354547, 0.49354553, 0.49354553, 1)
+stencil_outline_thickness = 0.375

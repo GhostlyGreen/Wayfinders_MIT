@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cdqwapp1ogj0v"]
+
+[ext_resource type="PackedScene" uid="uid://cael3hy4c6w3b" path="res://Assets/Models/CampingFoldingChair.gltf" id="1_p1o37"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(0.97875977, 1.3269043, 0.7415161)
+
+[node name="Chair" type="Node3D" unique_id=556218019]
+
+[node name="Model" parent="." unique_id=865189855 instance=ExtResource("1_p1o37")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=421324483]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1700352059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.024536133, 0.66345215, -0.0317688)
+shape = SubResource("BoxShape3D_g4v7s")

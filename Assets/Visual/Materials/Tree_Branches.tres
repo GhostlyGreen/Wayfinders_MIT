@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://jf32fqnh2qoj"]
+
+[ext_resource type="Texture2D" uid="uid://b1r0vmyh3efdj" path="res://Assets/Sprites/LeafCover1.png" id="1_dntul"]
+
+[resource]
+transparency = 1
+albedo_texture = ExtResource("1_dntul")
+uv1_scale = Vector3(0.45, 0.45, 0.45)
+uv1_triplanar = true
+texture_filter = 0
+texture_repeat = false
+grow_amount = -0.186

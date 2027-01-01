@@ -1,0 +1,251 @@
+[gd_scene format=3 uid="uid://brm4yui7cboos"]
+
+[ext_resource type="Script" uid="uid://doaw567nkq88x" path="res://Scenes/Player/lantern.gd" id="1_b08bf"]
+[ext_resource type="Script" uid="uid://y2isvndiqpvh" path="res://Scripts/Player/clicks.gd" id="2_33kpi"]
+[ext_resource type="PackedScene" uid="uid://bsng1oedd4e8a" path="res://Scenes/Misc/Lantern_Model_Inherited.tscn" id="2_eq6ir"]
+[ext_resource type="Script" uid="uid://db0rohoqtj51d" path="res://Scripts/Player/alt_sounds.gd" id="3_7ck4b"]
+
+[sub_resource type="Gradient" id="Gradient_b08bf"]
+offsets = PackedFloat32Array(0, 0.510929, 1)
+colors = PackedColorArray(0, 0.22745098, 0.9019608, 1, 0.09411765, 0.5921569, 0.9490196, 1, 0.2, 0.93333334, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_33kpi"]
+gradient = SubResource("Gradient_b08bf")
+
+[sub_resource type="Curve" id="Curve_7ck4b"]
+_data = [Vector2(0.018518522, 1), 0.0, 0.0, 0, 0, Vector2(0.39351854, 0.0625), -9.1071415, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_eq6ir"]
+curve = SubResource("Curve_7ck4b")
+
+[sub_resource type="Curve" id="Curve_l4dbd"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.6346152, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_pny0f"]
+curve = SubResource("Curve_l4dbd")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sdrhu"]
+particle_flag_align_y = true
+spread = 30.0
+initial_velocity_min = 4.0
+initial_velocity_max = 6.5
+scale_min = 0.14999999
+scale_max = 0.25
+scale_curve = SubResource("CurveTexture_pny0f")
+color_initial_ramp = SubResource("GradientTexture1D_33kpi")
+emission_curve = SubResource("CurveTexture_eq6ir")
+collision_mode = 1
+collision_friction = 0.0
+collision_bounce = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uf81o"]
+vertex_color_use_as_albedo = true
+emission_enabled = true
+emission = Color(0.23529412, 0.6862745, 1, 1)
+emission_energy_multiplier = 5.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lirkl"]
+material = SubResource("StandardMaterial3D_uf81o")
+top_radius = 0.1
+bottom_radius = 0.0
+height = 1.0
+radial_segments = 16
+
+[sub_resource type="Gradient" id="Gradient_33kpi"]
+offsets = PackedFloat32Array(0.0027322404, 0.9972678)
+colors = PackedColorArray(0.56078434, 0.95686275, 1, 1, 0, 0.26666668, 0.9411765, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_7ck4b"]
+gradient = SubResource("Gradient_33kpi")
+
+[sub_resource type="Curve" id="Curve_eq6ir"]
+_data = [Vector2(0.7453704, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.017857194), -12.122453, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_l4dbd"]
+curve = SubResource("Curve_eq6ir")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pny0f"]
+particle_flag_align_y = true
+emission_shape_scale = Vector3(1.5, 1, 1.5)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 1.0
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+gravity = Vector3(0, 0.6, 0)
+linear_accel_min = -2.2351742e-06
+linear_accel_max = 1.9999977
+radial_accel_min = -2.2351742e-06
+radial_accel_max = 0.79999775
+tangential_accel_min = -2.2351742e-06
+tangential_accel_max = 0.79999775
+scale_min = 0.099999994
+scale_max = 0.099999994
+scale_curve = SubResource("CurveTexture_l4dbd")
+color_initial_ramp = SubResource("GradientTexture1D_7ck4b")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sdrhu"]
+vertex_color_use_as_albedo = true
+emission_enabled = true
+emission = Color(0.24313726, 0.6117647, 1, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_uf81o"]
+material = SubResource("StandardMaterial3D_sdrhu")
+height = 0.85
+
+[sub_resource type="GDScript" id="GDScript_htcer"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dxoup"]
+radius = 0.1274414
+height = 0.44018555
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eq6ir"]
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_keep_scale = true
+
+[sub_resource type="Gradient" id="Gradient_l4dbd"]
+colors = PackedColorArray(0, 0.7921569, 0.8901961, 1, 0, 0.08235294, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_eq6ir"]
+gradient = SubResource("Gradient_l4dbd")
+
+[sub_resource type="Curve" id="Curve_sdrhu"]
+_data = [Vector2(0.018518522, 1), 0.0, 0.0, 0, 0, Vector2(0.39351854, 0.0625), -9.1071415, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_sdrhu"]
+curve = SubResource("Curve_sdrhu")
+
+[sub_resource type="Curve" id="Curve_lirkl"]
+_data = [Vector2(0, 0), 0.0, 3.270187, 0, 0, Vector2(0.49074075, 1), 0.98480254, -1.4555254, 0, 0, Vector2(0.6851852, 0.66964287), -1.5779204, -5.0625033, 0, 0, Vector2(1, 0), -3.6346152, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_uf81o"]
+curve = SubResource("Curve_lirkl")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rc5dd"]
+emission_shape_scale = Vector3(0.01, 0.01, 0.01)
+emission_shape = 1
+emission_sphere_radius = 1.0
+spread = 20.0
+initial_velocity_min = 0.099999994
+initial_velocity_max = 0.19999999
+angular_velocity_min = -90.000015
+angular_velocity_max = 89.999985
+gravity = Vector3(0, 1, 0)
+scale_min = 0.049999997
+scale_max = 0.08
+scale_curve = SubResource("CurveTexture_uf81o")
+color_ramp = SubResource("GradientTexture1D_eq6ir")
+emission_curve = SubResource("CurveTexture_sdrhu")
+turbulence_noise_scale = 0.0
+collision_mode = 1
+collision_friction = 0.0
+collision_bounce = 1.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_v2lpt"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_dxoup"]
+height = 1.5246582
+radius = 3.6513672
+
+[node name="Lantern" type="Node3D" unique_id=1984866298]
+script = ExtResource("1_b08bf")
+unlocked_fuel_amount = 0.0
+current_fuel_amount = 0.0
+
+[node name="LanturnTimer" type="Timer" parent="." unique_id=382687329]
+process_callback = 0
+wait_time = 2.5
+one_shot = true
+
+[node name="Sparks" type="GPUParticles3D" parent="." unique_id=264890359]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, -0.111797914, 0)
+cast_shadow = 0
+emitting = false
+amount_ratio = 0.5
+lifetime = 1.5
+one_shot = true
+explosiveness = 0.95
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_sdrhu")
+draw_pass_1 = SubResource("CylinderMesh_lirkl")
+
+[node name="GPUParticles3D2" type="GPUParticles3D" parent="." unique_id=400931098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6683705, 0)
+cast_shadow = 0
+emitting = false
+lifetime = 1.5
+randomness = 0.95
+process_material = SubResource("ParticleProcessMaterial_pny0f")
+draw_pass_1 = SubResource("SphereMesh_uf81o")
+
+[node name="Clicks" type="AudioStreamPlayer3D" parent="." unique_id=1550457617]
+volume_db = -24.0
+bus = &"LanternSFX"
+script = ExtResource("2_33kpi")
+
+[node name="AltSounds" type="AudioStreamPlayer3D" parent="." unique_id=1697001258]
+volume_db = -24.0
+bus = &"AmbientReverb"
+script = ExtResource("3_7ck4b")
+
+[node name="Lantern" parent="." unique_id=681899972 instance=ExtResource("2_eq6ir")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Lantern" unique_id=216931753]
+process_priority = 100
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.056277677, 0)
+light_color = Color(0.60489666, 0.8375849, 1, 1)
+light_energy = 0.0
+light_volumetric_fog_energy = 0.5
+light_size = 1.0
+shadow_enabled = true
+omni_range = 4.0
+omni_attenuation = 0.25
+script = SubResource("GDScript_htcer")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1542184322]
+collision_layer = 32
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1384283107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07019043, 0)
+shape = SubResource("CapsuleShape3D_dxoup")
+
+[node name="timeLeft" type="Timer" parent="." unique_id=1531426422]
+
+[node name="fire" type="GPUParticles3D" parent="." unique_id=639979929]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, -0.08306728, 0)
+material_override = SubResource("StandardMaterial3D_eq6ir")
+cast_shadow = 0
+emitting = false
+amount = 10
+lifetime = 0.3
+randomness = 0.8
+trail_lifetime = 3.25
+process_material = SubResource("ParticleProcessMaterial_rc5dd")
+draw_pass_1 = SubResource("SphereMesh_v2lpt")
+
+[node name="Light" type="Area3D" parent="." unique_id=1893958790 groups=["light_sensitive"]]
+collision_layer = 4
+collision_mask = 0
+
+[node name="Colision" type="CollisionShape3D" parent="Light" unique_id=181416221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2376709, 0)
+shape = SubResource("CylinderShape3D_dxoup")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=236525498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+visible = false
+size = Vector3(9.702881, 1, 5.4611816)
+
+[connection signal="timeout" from="LanturnTimer" to="." method="_on_lanturn_timer_timeout"]
+[connection signal="timeout" from="timeLeft" to="." method="_on_time_left_timeout"]

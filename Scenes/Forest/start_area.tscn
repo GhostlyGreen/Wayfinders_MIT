@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://dacdwanhcr065"]
+
+[ext_resource type="Texture2D" uid="uid://bfy6rpt4sl61q" path="res://Assets/Visual/Texture/Test.png" id="1_4768j"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ce5hv"]
+height = 8.838074
+radius = 9.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8og12"]
+transparency = 1
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_texture = ExtResource("1_4768j")
+emission_enabled = true
+emission = Color(0.2, 0.93333334, 1, 1)
+emission_energy_multiplier = 4.0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_41udq"]
+colors = PackedColorArray(0.2, 0.93333334, 1, 1, 0, 0.22745098, 0.9019608, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_k2e7m"]
+gradient = SubResource("Gradient_41udq")
+
+[sub_resource type="Curve" id="Curve_c2kio"]
+_data = [Vector2(0.7453704, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.017857194), -12.122453, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_xrsbx"]
+curve = SubResource("Curve_c2kio")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0mlw0"]
+particle_flag_align_y = true
+emission_shape_scale = Vector3(2, 10, 2)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 1.0
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+gravity = Vector3(0, -0.6, 0)
+linear_accel_min = -2.2351742e-06
+linear_accel_max = 1.9999977
+radial_accel_min = -2.2351742e-06
+radial_accel_max = 0.79999775
+tangential_accel_min = -2.2351742e-06
+tangential_accel_max = 0.79999775
+scale_min = 1.5
+scale_max = 2.5
+scale_curve = SubResource("CurveTexture_xrsbx")
+color_initial_ramp = SubResource("GradientTexture1D_k2e7m")
+
+[sub_resource type="QuadMesh" id="QuadMesh_uv4e0"]
+size = Vector2(0.5, 0.5)
+
+[node name="Start Area" type="Node3D" unique_id=2067323634]
+
+[node name="LightZoneArea3D" type="Area3D" parent="." unique_id=271323996 groups=["light_zone"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LightZoneArea3D" unique_id=735957456]
+shape = SubResource("CylinderShape3D_ce5hv")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1687801839]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.076, 9.586457, 0)
+light_color = Color(0.22484979, 0.5504673, 1, 1)
+light_energy = 6.0
+shadow_enabled = true
+spot_range = 15.0
+spot_attenuation = 0.25
+spot_angle = 46.23371
+spot_angle_attenuation = 1.2745609
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=20916080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.702334, 0)
+material_override = SubResource("StandardMaterial3D_8og12")
+cast_shadow = 0
+visibility_range_end = 40.0
+amount = 4
+lifetime = 3.0
+randomness = 0.95
+process_material = SubResource("ParticleProcessMaterial_0mlw0")
+draw_pass_1 = SubResource("QuadMesh_uv4e0")

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bsys66i3qe4lp"]
+
+[ext_resource type="PackedScene" uid="uid://di2qi6ynsmq3m" path="res://Assets/Models/Table.gltf" id="1_4r5oj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(2, 0.90000004, 1)
+
+[node name="Table" type="Node3D" unique_id=368406058]
+
+[node name="Model" parent="." unique_id=625601160 instance=ExtResource("1_4r5oj")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1967755928]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1228359957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44999996, 0)
+shape = SubResource("BoxShape3D_g4v7s")

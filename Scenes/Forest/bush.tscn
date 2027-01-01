@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c5vlhv12cyo4l"]
+
+[ext_resource type="Material" uid="uid://b0y5re5hb2qms" path="res://Assets/Visual/Materials/Tree_Leaves.tres" id="1_4faqn"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
+radius = 2.0511036
+
+[node name="Bush" type="Node3D" unique_id=364123610]
+
+[node name="Bush" type="CSGSphere3D" parent="." unique_id=501058204]
+visibility_range_end = 40.0
+radius = 2.3136759
+radial_segments = 8
+rings = 4
+material = ExtResource("1_4faqn")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1171349998]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=478208318]
+shape = SubResource("SphereShape3D_g4v7s")

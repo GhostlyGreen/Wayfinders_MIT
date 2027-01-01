@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c836m31mn10wq"]
+
+[ext_resource type="Texture2D" uid="uid://cxmtrw8i8epvj" path="res://Assets/Sprites/Trunk.png" id="1_r5gvb"]
+
+[resource]
+albedo_texture = ExtResource("1_r5gvb")
+metallic_specular = 0.0
+normal_scale = 5.09
+uv1_scale = Vector3(0.45, 0.45, 0.45)
+uv1_triplanar = true
+texture_filter = 0

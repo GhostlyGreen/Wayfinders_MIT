@@ -1,0 +1,20 @@
+[gd_resource type="AnimatedTexture" format=3 uid="uid://sq8304s8emhr"]
+
+[ext_resource type="Texture2D" uid="uid://375ine2fl2vx" path="res://Assets/Sprites/Vines1.png" id="1_pka4c"]
+[ext_resource type="Texture2D" uid="uid://cbs7xxnkvxhqv" path="res://Assets/Sprites/Vines2.png" id="2_n647u"]
+[ext_resource type="Texture2D" uid="uid://cjunm85ghhd7r" path="res://Assets/Sprites/Vines3.png" id="3_kb7fu"]
+[ext_resource type="Texture2D" uid="uid://di4emt5mtlby0" path="res://Assets/Sprites/Vines4.png" id="4_5qu3r"]
+[ext_resource type="Texture2D" uid="uid://32hmg7fiuawx" path="res://Assets/Sprites/Vines5.png" id="5_3kust"]
+
+[resource]
+frames = 5
+frame_0/texture = ExtResource("1_pka4c")
+frame_0/duration = 0.2
+frame_1/texture = ExtResource("2_n647u")
+frame_1/duration = 0.2
+frame_2/texture = ExtResource("3_kb7fu")
+frame_2/duration = 0.2
+frame_3/texture = ExtResource("4_5qu3r")
+frame_3/duration = 0.2
+frame_4/texture = ExtResource("5_3kust")
+frame_4/duration = 0.2

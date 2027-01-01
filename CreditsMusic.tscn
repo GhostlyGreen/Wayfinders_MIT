@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bu5utedrsxiy0"]
+
+[ext_resource type="AudioStream" uid="uid://cot8x2rf8colj" path="res://Assets/Audio/Music/Meadows.mp3" id="1_4q6r7"]
+[ext_resource type="Script" uid="uid://qqw3u0gjkey" path="res://credits_music.gd" id="1_n2dyo"]
+
+[node name="CreditsMusic" type="Node" unique_id=1955437018]
+script = ExtResource("1_n2dyo")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1221667017]
+stream = ExtResource("1_4q6r7")
+volume_db = -5.0

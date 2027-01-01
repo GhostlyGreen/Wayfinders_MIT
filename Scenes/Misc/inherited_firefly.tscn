@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://do8dqfmsocbui"]
+
+[ext_resource type="PackedScene" uid="uid://dvjmph81mo0ko" path="res://Assets/Models/Firefly(Warren).gltf" id="1_8fo84"]
+
+[node name="Inherited_Firefly" unique_id=1407187297 instance=ExtResource("1_8fo84")]
+
+[node name="Bulb#OmniLight3D" type="OmniLight3D" parent="." index="0" unique_id=1250644600]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15417129, 0)
+light_color = Color(0.2784314, 0.72156864, 0.972549, 1)
+light_energy = 2.0
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.0
+omni_range = 2.0
+omni_attenuation = 0.385
+
+[node name="AnimationPlayer" parent="." index="7" unique_id=629024662]
+autoplay = &"Idle"

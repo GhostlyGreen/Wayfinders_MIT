@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cynhmtjclpf4c"]
+
+[ext_resource type="Texture2D" uid="uid://bfy6rpt4sl61q" path="res://Assets/Visual/Texture/Test.png" id="1_8p3wx"]
+
+[resource]
+render_priority = 10
+transparency = 1
+disable_fog = true
+albedo_texture = ExtResource("1_8p3wx")
+emission_enabled = true
+emission = Color(0.55652493, 0.7409944, 0.30319664, 1)
+billboard_mode = 1
+grow = true

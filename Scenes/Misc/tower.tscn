@@ -1,0 +1,498 @@
+[gd_scene format=3 uid="uid://y3brw4p2xsgb"]
+
+[ext_resource type="Script" uid="uid://icq1ljrni1um" path="res://Scripts/tower.gd" id="1_0pe5q"]
+[ext_resource type="PackedScene" uid="uid://d3p184t8evm3h" path="res://Assets/Models/ElectricTower.gltf" id="1_w13vb"]
+[ext_resource type="Texture2D" uid="uid://bfy6rpt4sl61q" path="res://Assets/Visual/Texture/Test.png" id="3_12sf3"]
+[ext_resource type="Material" uid="uid://cynhmtjclpf4c" path="res://Assets/Visual/Materials/Tower_Progress_Light.tres" id="4_hcr8u"]
+[ext_resource type="AudioStream" uid="uid://bldrf8lhk1rla" path="res://Assets/Audio/SFX/Siren.wav" id="5_dymnt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_34c8u"]
+render_priority = 10
+transparency = 1
+disable_fog = true
+albedo_texture = ExtResource("3_12sf3")
+emission_enabled = true
+emission = Color(0.80784315, 0, 0.09803922, 1)
+emission_energy_multiplier = 4.0
+billboard_mode = 1
+grow = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dymnt"]
+render_priority = 10
+transparency = 1
+disable_fog = true
+albedo_texture = ExtResource("3_12sf3")
+emission_enabled = true
+emission = Color(0.19215687, 0.39607844, 0.827451, 1)
+emission_energy_multiplier = 4.0
+billboard_mode = 1
+grow = true
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_x8xyc"]
+load_path = "res://.godot/imported/Test.png-45a14a950f1603fae0df47c0ef6f21b2.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lhest"]
+render_priority = 10
+transparency = 1
+disable_fog = true
+albedo_texture = ExtResource("3_12sf3")
+emission_enabled = true
+emission = Color(0.1916067, 0.39774936, 0.8279231, 1)
+emission_energy_multiplier = 4.0
+billboard_mode = 1
+grow = true
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_saa3u"]
+load_path = "res://.godot/imported/Test.png-45a14a950f1603fae0df47c0ef6f21b2.s3tc.ctex"
+
+[node name="Tower" type="Node3D" unique_id=2112192698]
+script = ExtResource("1_0pe5q")
+
+[node name="Model" parent="." unique_id=535750341 instance=ExtResource("1_w13vb")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+
+[node name="cylinder1" parent="Model/Base" parent_id_path=PackedInt32Array(535750341, 1177913939) index="0" unique_id=953927153]
+layers = 524289
+
+[node name="cylinder2" parent="Model/Base" parent_id_path=PackedInt32Array(535750341, 1177913939) index="1" unique_id=1697026830]
+layers = 524289
+
+[node name="cylinder3" parent="Model/Base" parent_id_path=PackedInt32Array(535750341, 1177913939) index="2" unique_id=840062744]
+layers = 524289
+
+[node name="cylinder4" parent="Model/Base" parent_id_path=PackedInt32Array(535750341, 1177913939) index="3" unique_id=1445908928]
+layers = 524289
+
+[node name="S1" parent="Model/Base" parent_id_path=PackedInt32Array(535750341, 1177913939) index="4" unique_id=311847198]
+layers = 524289
+
+[node name="S2" parent="Model/Base" parent_id_path=PackedInt32Array(535750341, 1177913939) index="5" unique_id=20907221]
+layers = 524289
+
+[node name="S4" parent="Model/Base" parent_id_path=PackedInt32Array(535750341, 1177913939) index="6" unique_id=2135125051]
+layers = 524289
+
+[node name="S3" parent="Model/Base" parent_id_path=PackedInt32Array(535750341, 1177913939) index="7" unique_id=354336868]
+layers = 524289
+
+[node name="cylinder" parent="Model/Segment2/Braces/side1/side2" parent_id_path=PackedInt32Array(535750341, 1852943528) index="0" unique_id=673653412]
+layers = 524289
+
+[node name="cylinder5" parent="Model/Segment2/Braces/side1/side2" parent_id_path=PackedInt32Array(535750341, 1852943528) index="1" unique_id=587506023]
+layers = 524289
+
+[node name="cylinder6" parent="Model/Segment2/Braces/side1/side2" parent_id_path=PackedInt32Array(535750341, 1852943528) index="2" unique_id=335847704]
+layers = 524289
+
+[node name="cylinder7" parent="Model/Segment2/Braces/side1/side2" parent_id_path=PackedInt32Array(535750341, 1852943528) index="3" unique_id=1386972933]
+layers = 524289
+
+[node name="cylinder8" parent="Model/Segment2/Braces/side1/side2" parent_id_path=PackedInt32Array(535750341, 1852943528) index="4" unique_id=1637518253]
+layers = 524289
+
+[node name="cylinder9" parent="Model/Segment2/Braces/side1/side2" parent_id_path=PackedInt32Array(535750341, 1852943528) index="5" unique_id=1655026602]
+layers = 524289
+
+[node name="cylinder10" parent="Model/Segment2/Braces/side1/side3" parent_id_path=PackedInt32Array(535750341, 1751154896) index="0" unique_id=65396151]
+layers = 524289
+
+[node name="cylinder11" parent="Model/Segment2/Braces/side1/side3" parent_id_path=PackedInt32Array(535750341, 1751154896) index="1" unique_id=609011773]
+layers = 524289
+
+[node name="cylinder12" parent="Model/Segment2/Braces/side1/side3" parent_id_path=PackedInt32Array(535750341, 1751154896) index="2" unique_id=1736007942]
+layers = 524289
+
+[node name="cylinder13" parent="Model/Segment2/Braces/side1/side3" parent_id_path=PackedInt32Array(535750341, 1751154896) index="3" unique_id=1157661817]
+layers = 524289
+
+[node name="cylinder14" parent="Model/Segment2/Braces/side1/side3" parent_id_path=PackedInt32Array(535750341, 1751154896) index="4" unique_id=467161421]
+layers = 524289
+
+[node name="cylinder15" parent="Model/Segment2/Braces/side1/side3" parent_id_path=PackedInt32Array(535750341, 1751154896) index="5" unique_id=1822112321]
+layers = 524289
+
+[node name="cylinder16" parent="Model/Segment2/Braces/side1/side4" parent_id_path=PackedInt32Array(535750341, 336173449) index="0" unique_id=672129895]
+layers = 524289
+
+[node name="cylinder17" parent="Model/Segment2/Braces/side1/side4" parent_id_path=PackedInt32Array(535750341, 336173449) index="1" unique_id=550540248]
+layers = 524289
+
+[node name="cylinder18" parent="Model/Segment2/Braces/side1/side4" parent_id_path=PackedInt32Array(535750341, 336173449) index="2" unique_id=355070985]
+layers = 524289
+
+[node name="cylinder19" parent="Model/Segment2/Braces/side1/side4" parent_id_path=PackedInt32Array(535750341, 336173449) index="3" unique_id=110776010]
+layers = 524289
+
+[node name="cylinder20" parent="Model/Segment2/Braces/side1/side4" parent_id_path=PackedInt32Array(535750341, 336173449) index="4" unique_id=512634344]
+layers = 524289
+
+[node name="cylinder21" parent="Model/Segment2/Braces/side1/side4" parent_id_path=PackedInt32Array(535750341, 336173449) index="5" unique_id=525709869]
+layers = 524289
+
+[node name="cylinder22" parent="Model/Segment2/Braces/side1" parent_id_path=PackedInt32Array(535750341, 976565196) index="3" unique_id=1753751754]
+layers = 524289
+
+[node name="cylinder23" parent="Model/Segment2/Braces/side1" parent_id_path=PackedInt32Array(535750341, 976565196) index="4" unique_id=1035475683]
+layers = 524289
+
+[node name="cylinder24" parent="Model/Segment2/Braces/side1" parent_id_path=PackedInt32Array(535750341, 976565196) index="5" unique_id=858157588]
+layers = 524289
+
+[node name="cylinder25" parent="Model/Segment2/Braces/side1" parent_id_path=PackedInt32Array(535750341, 976565196) index="6" unique_id=341798173]
+layers = 524289
+
+[node name="cylinder26" parent="Model/Segment2/Braces/side1" parent_id_path=PackedInt32Array(535750341, 976565196) index="7" unique_id=1386959061]
+layers = 524289
+
+[node name="cylinder27" parent="Model/Segment2/Braces/side1" parent_id_path=PackedInt32Array(535750341, 976565196) index="8" unique_id=1229600236]
+layers = 524289
+
+[node name="Long1" parent="Model/Segment2" parent_id_path=PackedInt32Array(535750341, 1043434115) index="1" unique_id=1525260833]
+layers = 524289
+
+[node name="Long2" parent="Model/Segment2" parent_id_path=PackedInt32Array(535750341, 1043434115) index="2" unique_id=860276479]
+layers = 524289
+
+[node name="Long3" parent="Model/Segment2" parent_id_path=PackedInt32Array(535750341, 1043434115) index="3" unique_id=748544541]
+layers = 524289
+
+[node name="Long4" parent="Model/Segment2" parent_id_path=PackedInt32Array(535750341, 1043434115) index="4" unique_id=1121508217]
+layers = 524289
+
+[node name="Stand1" parent="Model/BaseBox" parent_id_path=PackedInt32Array(535750341, 792706998) index="0" unique_id=2010220646]
+layers = 524289
+
+[node name="S22" parent="Model/BaseBox" parent_id_path=PackedInt32Array(535750341, 792706998) index="1" unique_id=1545746285]
+layers = 524289
+
+[node name="S32" parent="Model/BaseBox" parent_id_path=PackedInt32Array(535750341, 792706998) index="2" unique_id=326987985]
+layers = 524289
+
+[node name="S42" parent="Model/BaseBox" parent_id_path=PackedInt32Array(535750341, 792706998) index="3" unique_id=1688970484]
+layers = 524289
+
+[node name="S43" parent="Model/BaseBox" parent_id_path=PackedInt32Array(535750341, 792706998) index="4" unique_id=200666638]
+layers = 524289
+
+[node name="S12" parent="Model/BaseBox" parent_id_path=PackedInt32Array(535750341, 792706998) index="5" unique_id=2090724835]
+layers = 524289
+
+[node name="S23" parent="Model/BaseBox" parent_id_path=PackedInt32Array(535750341, 792706998) index="6" unique_id=2139590425]
+layers = 524289
+
+[node name="S33" parent="Model/BaseBox" parent_id_path=PackedInt32Array(535750341, 792706998) index="7" unique_id=1183384473]
+layers = 524289
+
+[node name="S13" parent="Model/BaseBox" parent_id_path=PackedInt32Array(535750341, 792706998) index="8" unique_id=797449563]
+layers = 524289
+
+[node name="Stand2" parent="Model/BaseBox" parent_id_path=PackedInt32Array(535750341, 792706998) index="9" unique_id=752711269]
+layers = 524289
+
+[node name="Stand3" parent="Model/BaseBox" parent_id_path=PackedInt32Array(535750341, 792706998) index="10" unique_id=1371136900]
+layers = 524289
+
+[node name="Stand4" parent="Model/BaseBox" parent_id_path=PackedInt32Array(535750341, 792706998) index="11" unique_id=1474114267]
+layers = 524289
+
+[node name="Brace1" parent="Model/BaseBox" parent_id_path=PackedInt32Array(535750341, 792706998) index="12" unique_id=1708030360]
+layers = 524289
+
+[node name="Brace2" parent="Model/BaseBox" parent_id_path=PackedInt32Array(535750341, 792706998) index="13" unique_id=48042907]
+layers = 524289
+
+[node name="Brace3" parent="Model/BaseBox" parent_id_path=PackedInt32Array(535750341, 792706998) index="14" unique_id=1093915472]
+layers = 524289
+
+[node name="Brace4" parent="Model/BaseBox" parent_id_path=PackedInt32Array(535750341, 792706998) index="15" unique_id=1894353356]
+layers = 524289
+
+[node name="Stand12" parent="Model/BaseBox2" parent_id_path=PackedInt32Array(535750341, 1296325362) index="0" unique_id=700880523]
+layers = 524289
+
+[node name="Stand22" parent="Model/BaseBox2" parent_id_path=PackedInt32Array(535750341, 1296325362) index="1" unique_id=2047692646]
+layers = 524289
+
+[node name="Brace12" parent="Model/BaseBox2" parent_id_path=PackedInt32Array(535750341, 1296325362) index="2" unique_id=1993698415]
+layers = 524289
+
+[node name="Brace22" parent="Model/BaseBox2" parent_id_path=PackedInt32Array(535750341, 1296325362) index="3" unique_id=1628495685]
+layers = 524289
+
+[node name="Brace32" parent="Model/BaseBox2" parent_id_path=PackedInt32Array(535750341, 1296325362) index="4" unique_id=1568841209]
+layers = 524289
+
+[node name="Brace42" parent="Model/BaseBox2" parent_id_path=PackedInt32Array(535750341, 1296325362) index="5" unique_id=463327054]
+layers = 524289
+
+[node name="Stand32" parent="Model/BaseBox2" parent_id_path=PackedInt32Array(535750341, 1296325362) index="6" unique_id=2000091984]
+layers = 524289
+
+[node name="Stand42" parent="Model/BaseBox2" parent_id_path=PackedInt32Array(535750341, 1296325362) index="7" unique_id=170788736]
+layers = 524289
+
+[node name="S34" parent="Model/BaseBox2" parent_id_path=PackedInt32Array(535750341, 1296325362) index="8" unique_id=826833791]
+layers = 524289
+
+[node name="S24" parent="Model/BaseBox2" parent_id_path=PackedInt32Array(535750341, 1296325362) index="9" unique_id=764994032]
+layers = 524289
+
+[node name="S14" parent="Model/BaseBox2" parent_id_path=PackedInt32Array(535750341, 1296325362) index="10" unique_id=1232457558]
+layers = 524289
+
+[node name="S44" parent="Model/BaseBox2" parent_id_path=PackedInt32Array(535750341, 1296325362) index="11" unique_id=539736917]
+layers = 524289
+
+[node name="Brace33" parent="Model/Cap" parent_id_path=PackedInt32Array(535750341, 813338564) index="0" unique_id=906865878]
+layers = 524289
+
+[node name="Brace43" parent="Model/Cap" parent_id_path=PackedInt32Array(535750341, 813338564) index="1" unique_id=1023301013]
+layers = 524289
+
+[node name="Brace5" parent="Model/Cap" parent_id_path=PackedInt32Array(535750341, 813338564) index="2" unique_id=1750078229]
+layers = 524289
+
+[node name="Brace6" parent="Model/Cap" parent_id_path=PackedInt32Array(535750341, 813338564) index="3" unique_id=1312043159]
+layers = 524289
+
+[node name="S45" parent="Model/Cap" parent_id_path=PackedInt32Array(535750341, 813338564) index="4" unique_id=1855399523]
+layers = 524289
+
+[node name="cylinder28" parent="Model/Top Mount" parent_id_path=PackedInt32Array(535750341, 1747641255) index="0" unique_id=1462914414]
+layers = 524289
+
+[node name="S46" parent="Model/Top Mount" parent_id_path=PackedInt32Array(535750341, 1747641255) index="1" unique_id=1921987860]
+layers = 524289
+
+[node name="S5" parent="Model/Top Mount" parent_id_path=PackedInt32Array(535750341, 1747641255) index="2" unique_id=1387460154]
+layers = 524289
+
+[node name="cylinder29" parent="Model/Top Mount" parent_id_path=PackedInt32Array(535750341, 1747641255) index="3" unique_id=41024140]
+layers = 524289
+
+[node name="S47" parent="Model/Top Mount" parent_id_path=PackedInt32Array(535750341, 1747641255) index="4" unique_id=882343231]
+layers = 524289
+
+[node name="S52" parent="Model/Top Mount" parent_id_path=PackedInt32Array(535750341, 1747641255) index="5" unique_id=797091385]
+layers = 524289
+
+[node name="cylinder30" parent="Model/Top_Mount2" parent_id_path=PackedInt32Array(535750341, 341523688) index="0" unique_id=313213806]
+layers = 524289
+
+[node name="S53" parent="Model/Top_Mount2" parent_id_path=PackedInt32Array(535750341, 341523688) index="1" unique_id=937494441]
+layers = 524289
+
+[node name="S54" parent="Model/Top_Mount2" parent_id_path=PackedInt32Array(535750341, 341523688) index="2" unique_id=2065807380]
+layers = 524289
+
+[node name="S6" parent="Model/Top_Mount2" parent_id_path=PackedInt32Array(535750341, 341523688) index="3" unique_id=924360594]
+layers = 524289
+
+[node name="cylinder31" parent="Model/Top_Mount2" parent_id_path=PackedInt32Array(535750341, 341523688) index="4" unique_id=1295938118]
+layers = 524289
+
+[node name="S55" parent="Model/Top_Mount2" parent_id_path=PackedInt32Array(535750341, 341523688) index="5" unique_id=519154438]
+layers = 524289
+
+[node name="Light1" type="OmniLight3D" parent="." unique_id=1937211988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.060546, 32.432396, 0)
+light_color = Color(0.52156866, 0, 0.047058824, 1)
+light_energy = 3.0
+light_volumetric_fog_energy = 20.0
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 45.0
+omni_attenuation = 0.305
+
+[node name="Sprite3D" type="Sprite3D" parent="Light1" unique_id=1366752985]
+material_override = SubResource("StandardMaterial3D_34c8u")
+transparency = 0.45
+modulate = Color(0.80784315, 0, 0.09803922, 1)
+pixel_size = 0.1
+billboard = 1
+texture = ExtResource("3_12sf3")
+
+[node name="Light2" type="OmniLight3D" parent="." unique_id=2134707887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.0605, 32.4325, 0)
+light_color = Color(0.52156866, 0, 0.047058824, 1)
+light_energy = 3.0
+light_volumetric_fog_energy = 20.0
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 45.0
+omni_attenuation = 0.305
+
+[node name="Sprite3D" type="Sprite3D" parent="Light2" unique_id=1001837773]
+material_override = SubResource("StandardMaterial3D_34c8u")
+transparency = 0.45
+modulate = Color(2.196666, 0, 0.3861638, 1)
+pixel_size = 0.1
+billboard = 1
+render_priority = 10
+texture = ExtResource("3_12sf3")
+
+[node name="Light3" type="OmniLight3D" parent="." unique_id=1349660225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.060546, 32.432396, 0)
+visible = false
+light_color = Color(0, 0.2685376, 0.5063488, 1)
+light_energy = 3.0
+light_volumetric_fog_energy = 20.0
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 45.0
+omni_attenuation = 0.305
+
+[node name="Sprite3D" type="Sprite3D" parent="Light3" unique_id=572230872]
+material_override = SubResource("StandardMaterial3D_dymnt")
+transparency = 0.45
+modulate = Color(0.43809378, 0.6355596, 1, 1)
+pixel_size = 0.1
+billboard = 1
+texture = SubResource("CompressedTexture2D_x8xyc")
+
+[node name="Light4" type="OmniLight3D" parent="." unique_id=301752858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.0605, 32.4325, 0)
+visible = false
+light_color = Color(0, 0.2685376, 0.5063488, 1)
+light_energy = 3.0
+light_volumetric_fog_energy = 20.0
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 45.0
+omni_attenuation = 0.305
+
+[node name="Sprite3D" type="Sprite3D" parent="Light4" unique_id=676485303]
+material_override = SubResource("StandardMaterial3D_lhest")
+transparency = 0.45
+modulate = Color(2.1969998, 2.1969998, 2.1969998, 1)
+pixel_size = 0.1
+billboard = 1
+render_priority = 10
+texture = SubResource("CompressedTexture2D_saa3u")
+
+[node name="StatusLights" type="Node3D" parent="." unique_id=1664742030]
+
+[node name="1" type="OmniLight3D" parent="StatusLights" unique_id=185970952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0939455, 36.94324, -6.700001)
+visible = false
+light_color = Color(0.33361742, 0.6249186, 0.22312918, 1)
+light_volumetric_fog_energy = 10.0
+omni_range = 4.0
+omni_attenuation = 0.305
+
+[node name="Sprite3D" type="Sprite3D" parent="StatusLights/1" unique_id=98476485]
+material_override = ExtResource("4_hcr8u")
+transparency = 0.35
+cast_shadow = 0
+pixel_size = 0.1
+billboard = 1
+texture = ExtResource("3_12sf3")
+
+[node name="2" type="OmniLight3D" parent="StatusLights" unique_id=651614121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0939455, 36.94324, -6.700001)
+visible = false
+light_color = Color(0.33361742, 0.6249186, 0.22312918, 1)
+light_volumetric_fog_energy = 10.0
+omni_range = 4.0
+omni_attenuation = 0.305
+
+[node name="Sprite3D" type="Sprite3D" parent="StatusLights/2" unique_id=1533977852]
+material_override = ExtResource("4_hcr8u")
+transparency = 0.35
+cast_shadow = 0
+pixel_size = 0.1
+billboard = 1
+texture = ExtResource("3_12sf3")
+
+[node name="3" type="OmniLight3D" parent="StatusLights" unique_id=602077582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9060545, 36.94324, -6.700001)
+visible = false
+light_color = Color(0.33361742, 0.6249186, 0.22312918, 1)
+light_volumetric_fog_energy = 10.0
+omni_range = 4.0
+omni_attenuation = 0.305
+
+[node name="Sprite3D" type="Sprite3D" parent="StatusLights/3" unique_id=1370136387]
+material_override = ExtResource("4_hcr8u")
+transparency = 0.35
+cast_shadow = 0
+pixel_size = 0.1
+billboard = 1
+texture = ExtResource("3_12sf3")
+
+[node name="4" type="OmniLight3D" parent="StatusLights" unique_id=1723259556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9060545, 36.94324, -6.700001)
+visible = false
+light_color = Color(0.33361742, 0.6249186, 0.22312918, 1)
+light_volumetric_fog_energy = 10.0
+omni_range = 4.0
+omni_attenuation = 0.305
+
+[node name="Sprite3D" type="Sprite3D" parent="StatusLights/4" unique_id=164866896]
+material_override = ExtResource("4_hcr8u")
+transparency = 0.35
+cast_shadow = 0
+pixel_size = 0.1
+billboard = 1
+texture = ExtResource("3_12sf3")
+
+[node name="5" type="OmniLight3D" parent="StatusLights" unique_id=1489386747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0939455, 36.94324, -6.700001)
+visible = false
+light_color = Color(0.33361742, 0.6249186, 0.22312918, 1)
+light_volumetric_fog_energy = 10.0
+omni_range = 4.0
+omni_attenuation = 0.305
+
+[node name="Sprite3D" type="Sprite3D" parent="StatusLights/5" unique_id=783620496]
+material_override = ExtResource("4_hcr8u")
+transparency = 0.35
+cast_shadow = 0
+pixel_size = 0.1
+billboard = 1
+texture = ExtResource("3_12sf3")
+
+[node name="6" type="OmniLight3D" parent="StatusLights" unique_id=1384237258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0939455, 52.14324, -0.39999962)
+visible = false
+light_color = Color(0.33361742, 0.6249186, 0.22312918, 1)
+light_volumetric_fog_energy = 10.0
+omni_range = 4.0
+omni_attenuation = 0.305
+
+[node name="Sprite3D" type="Sprite3D" parent="StatusLights/6" unique_id=345768241]
+material_override = ExtResource("4_hcr8u")
+transparency = 0.35
+cast_shadow = 0
+pixel_size = 0.1
+billboard = 1
+texture = ExtResource("3_12sf3")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1996539850]
+transform = Transform3D(1, 0, 0, 0, 0.7933533, 0.6087614, 0, -0.6087614, 0.7933534, 4.1017857, 48.097385, 54.127213)
+light_color = Color(0.7224119, 0.93061477, 0.9230415, 1)
+light_energy = 0.25
+light_volumetric_fog_energy = 0.0
+light_specular = 0.0
+light_bake_mode = 1
+light_cull_mask = 4294443008
+shadow_enabled = true
+sky_mode = 1
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1142496891]
+transform = Transform3D(-1, -6.181724e-08, -6.181724e-08, 0, 0.70710677, -0.70710677, 8.742278e-08, -0.70710677, -0.70710677, -0.16891098, 0, -25.297213)
+light_color = Color(0.52912915, 0.56108564, 0.59608823, 1)
+light_energy = 0.25
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.5
+light_bake_mode = 1
+light_cull_mask = 4294443008
+sky_mode = 1
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=490129748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50.301575, 0)
+stream = ExtResource("5_dymnt")
+volume_db = 50.0
+bus = &"AmbientReverb"
+
+[editable path="Model"]

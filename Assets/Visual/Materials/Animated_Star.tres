@@ -1,0 +1,17 @@
+[gd_resource type="AnimatedTexture" format=3 uid="uid://bqj3gve3w0ql3"]
+
+[ext_resource type="Texture2D" uid="uid://dxf1urf5sqn6x" path="res://Assets/Sprites/Star1.png" id="1_h4a4p"]
+[ext_resource type="Texture2D" uid="uid://ddfrvedaay2hr" path="res://Assets/Sprites/Star2.png" id="2_wgocu"]
+[ext_resource type="Texture2D" uid="uid://ckxrio4le78u5" path="res://Assets/Sprites/Star3.png" id="3_aoah6"]
+[ext_resource type="Texture2D" uid="uid://b1wndeaqf1wv5" path="res://Assets/Sprites/Star4.png" id="4_yhkiv"]
+
+[resource]
+frames = 4
+frame_0/texture = ExtResource("1_h4a4p")
+frame_0/duration = 2.5
+frame_1/texture = ExtResource("2_wgocu")
+frame_1/duration = 2.5
+frame_2/texture = ExtResource("3_aoah6")
+frame_2/duration = 2.5
+frame_3/texture = ExtResource("4_yhkiv")
+frame_3/duration = 2.5

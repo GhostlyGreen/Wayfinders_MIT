@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://m00bvg2m42kn"]
+
+[ext_resource type="PackedScene" uid="uid://ce182gfmcb5k7" path="res://Assets/Models/HighFence.gltf" id="1_g1xke"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(6.2000003, 3.9, 1)
+
+[node name="High_Fence" type="Node3D" unique_id=1846647886]
+
+[node name="Model" parent="." unique_id=1291080372 instance=ExtResource("1_g1xke")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1700110918]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1568044084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8000004, 1.9064453, 0)
+shape = SubResource("BoxShape3D_g4v7s")

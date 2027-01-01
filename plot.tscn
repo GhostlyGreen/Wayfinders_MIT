@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://bpkaeun8uumkh"]
+
+[ext_resource type="Script" uid="uid://bmwuiqwnuqev1" path="res://Scripts/Intro/plot.gd" id="1_ctcuh"]
+[ext_resource type="Texture2D" uid="uid://bjlckgcrqhxi4" path="res://Assets/Sprites/Interact_Mouse.tres" id="1_r8nw5"]
+[ext_resource type="FontFile" uid="uid://r2hrb51n2u4" path="res://RumRaisin-Regular.ttf" id="1_ticr0"]
+
+[node name="Plot" type="Control" unique_id=1124469520]
+custom_minimum_size = Vector2(1080, 720)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ctcuh")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1615554356]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0022990857, 0.0038317305, 0.02767589, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1318552997]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1104295136]
+layout_mode = 2
+
+[node name="TextWall" type="Label" parent="CenterContainer/VBoxContainer" unique_id=518253221]
+custom_minimum_size = Vector2(1000, 400)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_ticr0")
+theme_override_font_sizes/font_size = 35
+text = "You're on the bus heading for Starkiss lake, where you will be for the summer. 
+Foric told you either to follow the main trail north, or head east and stop at ‘The Troop’ if you need more rest.
+
+…You remember just now Foric also said not to arrive too late, there have been strange occurrences at night recently. 
+(It's about 10:00PM)
+
+He also joked about how “The Eye of the forest will get you” (One of those Cryptid’s that may or may not exist), but you forgot to laugh and it was uncomfortable.
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CenterContainer" type="CenterContainer" parent="CenterContainer/VBoxContainer" unique_id=354967155]
+layout_mode = 2
+
+[node name="ClickPrompt" type="HBoxContainer" parent="CenterContainer/VBoxContainer/CenterContainer" unique_id=2048816007]
+layout_mode = 2
+
+[node name="prompt" type="Label" parent="CenterContainer/VBoxContainer/CenterContainer/ClickPrompt" unique_id=1901448206]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_ticr0")
+theme_override_font_sizes/font_size = 50
+text = "Click"
+
+[node name="TextureRect" type="TextureRect" parent="CenterContainer/VBoxContainer/CenterContainer/ClickPrompt" unique_id=1632878898]
+texture_filter = 1
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+texture = ExtResource("1_r8nw5")
+
+[node name="prompt2" type="Label" parent="CenterContainer/VBoxContainer/CenterContainer/ClickPrompt" unique_id=93890893]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_ticr0")
+theme_override_font_sizes/font_size = 50
+text = "to start"
+
+[node name="prompt3" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1648291235]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_ticr0")
+theme_override_font_sizes/font_size = 50
+text = "Loading..."
+horizontal_alignment = 1

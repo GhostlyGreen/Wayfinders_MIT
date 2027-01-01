@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://ci6cltqgapn5p"]
+
+[ext_resource type="PackedScene" uid="uid://dqb1elkbo8icn" path="res://Scenes/EasterEgg/marshmello_can.tscn" id="1_b48il"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_yf5fn"]
+height = 0.25402832
+radius = 0.12890625
+
+[node name="Marchmellow_Can_Rigidbody" type="RigidBody3D" unique_id=1043325353]
+mass = 0.4
+can_sleep = false
+
+[node name="Model" parent="." unique_id=1941315578 instance=ExtResource("1_b48il")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2132294165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12701416, 0)
+shape = SubResource("CylinderShape3D_yf5fn")

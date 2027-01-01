@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dxm1iciebv7ut"]
+
+[node name="Tree" type="Node3D" unique_id=240769888]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+
+[node name="Trunk" type="CSGCylinder3D" parent="." unique_id=493186507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+radius = 0.1
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=613609788]
+
+[node name="Leaves" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=509499991]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7805885, 0)
+radius = 0.67822266
+height = 1.9244995
+cone = true
+
+[node name="CSGTorus3D" type="CSGTorus3D" parent="CSGCombiner3D" unique_id=2073549346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.160851, 0)
+operation = 2
+inner_radius = 0.182
+outer_radius = 0.334
+sides = 5
+ring_sides = 4
+smooth_faces = false
+
+[node name="CSGTorus3D2" type="CSGTorus3D" parent="CSGCombiner3D" unique_id=1482372546]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.861865, 0)
+operation = 2
+inner_radius = 0.239
+outer_radius = 0.634
+sides = 5
+ring_sides = 4
+smooth_faces = false
+
+[node name="CSGTorus3D3" type="CSGTorus3D" parent="CSGCombiner3D" unique_id=789456405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4249634, 0)
+operation = 2
+inner_radius = 0.378
+outer_radius = 0.629
+sides = 5
+ring_sides = 4
+smooth_faces = false
+
+[node name="CSGTorus3D4" type="CSGTorus3D" parent="CSGCombiner3D" unique_id=1901046198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.039187, 0)
+operation = 2
+inner_radius = 0.546
+outer_radius = 0.834
+sides = 5
+ring_sides = 4
+smooth_faces = false

@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://b2hah67x5guxp"]
+
+[ext_resource type="Texture2D" uid="uid://7b26br3w0jxn" path="res://Assets/Sprites/Star_Main.png" id="1_4xjll"]
+[ext_resource type="Script" uid="uid://davsw4a3lo0ff" path="res://Scripts/audio.gd" id="2_61y15"]
+[ext_resource type="AudioStream" uid="uid://esltiu63n1it" path="res://Assets/Audio/SFX/Stars/C.wav" id="3_1e67q"]
+[ext_resource type="AudioStream" uid="uid://bgq1bxpqi6sd" path="res://Assets/Audio/SFX/Stars/E.wav" id="4_30v5k"]
+[ext_resource type="AudioStream" uid="uid://bvf8sbd7gbv64" path="res://Assets/Audio/SFX/Stars/G.wav" id="5_03eaw"]
+[ext_resource type="AudioStream" uid="uid://bjf62b6hmnnwp" path="res://Assets/Audio/SFX/Stars/B.wav" id="6_g8smr"]
+
+[sub_resource type="Curve" id="Curve_bcwet"]
+_data = [Vector2(0.004629627, 0), 0.0, 7.178572, 0, 0, Vector2(0.5092592, 1), -0.042856973, -0.042856973, 0, 0, Vector2(1, 0), -6.972526, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_ms2h7"]
+curve = SubResource("Curve_bcwet")
+
+[sub_resource type="Curve" id="Curve_hxgg5"]
+_limits = [-360.0, 351.91016, 0.0, 1.0]
+_data = [Vector2(0, -360), 0.0, 712.0841, 0, 0, Vector2(1, 351.91016), 714.51105, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_rbbux"]
+curve = SubResource("Curve_hxgg5")
+
+[sub_resource type="Gradient" id="Gradient_hxgg5"]
+colors = PackedColorArray(0.6961986, 0.84846795, 1.540184e-06, 1, 0.5657707, 0.57629657, 0.9968894, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_hxgg5"]
+gradient = SubResource("Gradient_hxgg5")
+
+[sub_resource type="Curve" id="Curve_rbbux"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.24725275, 1), 0.0, 0.0, 0, 0, Vector2(0.75274724, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_yed6o"]
+curve = SubResource("Curve_rbbux")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rbbux"]
+emission_shape_offset = Vector3(0, 0, -2.5)
+emission_shape_scale = Vector3(0.3, 0.95, 3)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 3.0
+emission_ring_radius = 26.26
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 45.0
+angle_min = -0.29998928
+angle_max = 0.30001074
+angle_curve = SubResource("CurveTexture_rbbux")
+direction = Vector3(0, 0, 0)
+spread = 10.0
+gravity = Vector3(0, 0, 0)
+scale_max = 10.0
+scale_curve = SubResource("CurveTexture_yed6o")
+color_ramp = SubResource("GradientTexture1D_hxgg5")
+alpha_curve = SubResource("CurveTexture_ms2h7")
+hue_variation_min = -0.25000003
+hue_variation_max = 0.24999997
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hxgg5"]
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 2
+shading_mode = 0
+disable_fog = true
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_4xjll")
+texture_filter = 1
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+grow_amount = 1.5
+
+[sub_resource type="QuadMesh" id="QuadMesh_hxgg5"]
+material = SubResource("StandardMaterial3D_hxgg5")
+size = Vector2(2, 2)
+
+[node name="StarField" type="Node3D" unique_id=1764285459]
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1898389238]
+transform = Transform3D(-1.0927847e-06, 9, -9.2799274e-07, 0, -3.934025e-07, -21.23, -25, -3.934025e-07, 4.0563852e-14, 0, 59, 0)
+layers = 16384
+cast_shadow = 0
+visibility_range_end = 150.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+amount = 4000
+lifetime = 15.0
+explosiveness = 0.1
+randomness = 0.75
+fixed_fps = 60
+visibility_aabb = AABB(-8, 25, -8, 16, -50, 25)
+transform_align = 1
+transform_align_channel_filter = 1
+process_material = SubResource("ParticleProcessMaterial_rbbux")
+draw_pass_1 = SubResource("QuadMesh_hxgg5")
+
+[node name="Audio" type="Node3D" parent="." unique_id=167724475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21, 0)
+script = ExtResource("2_61y15")
+
+[node name="Timer" type="Timer" parent="Audio" unique_id=603184962]
+wait_time = 5.0
+one_shot = true
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Audio" unique_id=1495048823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.57821465, 0)
+stream = ExtResource("3_1e67q")
+volume_db = 4.0
+bus = &"AmbientReverb"
+attenuation_filter_db = -8.0
+
+[node name="AudioStreamPlayer3D2" type="AudioStreamPlayer3D" parent="Audio" unique_id=1910040067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.57821465, 0)
+stream = ExtResource("4_30v5k")
+volume_db = 4.0
+bus = &"AmbientReverb"
+attenuation_filter_db = -8.0
+
+[node name="AudioStreamPlayer3D3" type="AudioStreamPlayer3D" parent="Audio" unique_id=2008392242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.57821465, 0)
+stream = ExtResource("5_03eaw")
+volume_db = 4.0
+bus = &"AmbientReverb"
+attenuation_filter_db = -8.0
+
+[node name="AudioStreamPlayer3D4" type="AudioStreamPlayer3D" parent="Audio" unique_id=1602650499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.57821465, 0)
+stream = ExtResource("6_g8smr")
+volume_db = 4.0
+bus = &"AmbientReverb"
+attenuation_filter_db = -8.0
+
+[connection signal="timeout" from="Audio/Timer" to="Audio" method="_on_timer_timeout"]
+[connection signal="timeout" from="Audio/Timer" to="Audio/AudioStreamPlayer3D" method="_on_timer_timeout"]
